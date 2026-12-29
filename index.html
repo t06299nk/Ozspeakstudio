@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OzSpeak Studio v2.8 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.0 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -241,7 +241,7 @@
             <div class="leading-tight">
               <div class="flex items-center gap-1.5">
                 <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slateink group-hover:text-eucalyptus transition-colors">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v2.8</span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.0</span>
               </div>
               <p class="text-[10px] font-medium text-stone-500 hidden sm:block">ホーム・90日ロードマップへ</p>
             </div>
@@ -255,6 +255,11 @@
               <button type="button" onclick="setThemeMode('dark')" data-theme-btn="dark" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ダークモード">🌙</button>
               <button type="button" onclick="setThemeMode('bedtime')" data-theme-btn="bedtime" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="Bedtime（おやすみ・ブルーライト軽減）">🕯️</button>
             </div>
+
+            <button type="button" onclick="openAiSettings()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-stone-200/90 text-[11px] font-bold text-slateink hover:border-eucalyptus transition-colors shadow-sm" title="AIコーチ設定">
+              <i data-lucide="settings" class="w-3.5 h-3.5 text-eucalyptus"></i>
+              <span class="hidden sm:inline">AI設定</span>
+            </button>
 
             <button type="button" onclick="showLanding()" class="text-[11px] font-semibold text-stone-500 hover:text-eucalyptus transition-colors hidden md:inline-flex items-center gap-1">
               <i data-lucide="home" class="w-3.5 h-3.5"></i>
@@ -472,13 +477,17 @@
                   <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> 自分の声
                 </button>
                 <button type="button" onclick="runShadowCoach()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-ochre hover:bg-ochre-dark text-white text-xs font-bold shadow-sm transition-colors">
-                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI診断
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 単語診断
+                </button>
+                <button type="button" id="geminiCoachBtn" onclick="runGeminiCoach()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-eucalyptus hover:bg-eucalyptus-light text-white text-xs font-bold shadow-sm transition-colors">
+                  <i data-lucide="bot" class="w-3.5 h-3.5"></i> 本格AIコーチ
                 </button>
               </div>
               <span id="recStatus" class="text-[11px] font-semibold text-stone-500">待機中</span>
             </div>
             <textarea id="shadowTranscript" rows="2" placeholder="録音すると音声認識テキストがここに入ります（直接入力してAI診断することもできます）" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs text-slateink focus:outline-none focus:ring-2 focus:ring-eucalyptus/30"></textarea>
             <div id="coachResult" class="hidden rounded-xl bg-white border border-eucalyptus/25 p-3.5 text-xs space-y-2.5"></div>
+            <div id="geminiCoachResult" class="hidden rounded-xl bg-eucalyptus-soft/40 border border-eucalyptus/30 p-3.5 text-xs space-y-2.5"></div>
           </div>
         </article>
       </section>
@@ -544,6 +553,31 @@
 
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slateink text-white text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <!-- AI Settings Modal -->
+  <div id="aiSettingsModal" class="hidden fixed inset-0 z-50 bg-slateink/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-stone-200 shadow-xl w-full max-w-md p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base font-extrabold text-slateink flex items-center gap-2">
+          <i data-lucide="bot" class="w-4 h-4 text-eucalyptus"></i> 本格AIコーチ設定（Gemini）
+        </h3>
+        <button type="button" onclick="closeAiSettings()" class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-xs text-stone-600 leading-relaxed">
+        Gemini APIキーを設定すると、<strong>「自然さ・言い換え・オージーらしさ・発音の弱点」</strong>までプロ講師レベルで添削できます。キーはこの端末のブラウザ内（localStorage）にのみ保存されます。
+      </p>
+      <div class="space-y-1.5">
+        <label for="geminiApiKeyInput" class="block text-[11px] font-bold text-slateink">Gemini API Key（任意）</label>
+        <input id="geminiApiKeyInput" type="password" placeholder="AIza..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-sand text-xs focus:outline-none focus:ring-2 focus:ring-eucalyptus/30" />
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="closeAiSettings()" class="px-4 py-2 rounded-full bg-stone-100 text-stone-600 text-xs font-bold hover:bg-stone-200">閉じる</button>
+        <button type="button" onclick="saveAiSettings()" class="px-5 py-2 rounded-full bg-eucalyptus text-white text-xs font-bold hover:bg-eucalyptus-light shadow-sm">保存する</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     // ---------------------------------------------------------
@@ -660,7 +694,8 @@
       indexLimit: 9,
       phraseCat: 'all',
       activeScenarioId: 'workshop',
-      chatHistory: {}
+      chatHistory: {},
+      geminiApiKey: ''      // 任意: 本格AIコーチ用APIキー
     };
 
     const STORAGE_KEY = 'ozspeak_studio_state_v2';
@@ -1212,6 +1247,136 @@
       new Audio(lastAudioUrl).play();
     }
 
+    // 短縮形・表記ゆれの正規化
+    const CONTRACTIONS = {
+      "im": "i am", "youre": "you are", "were": "we are", "theyre": "they are",
+      "hes": "he is", "shes": "she is", "its": "it is", "thats": "that is",
+      "ive": "i have", "weve": "we have", "youve": "you have", "theyve": "they have",
+      "dont": "do not", "doesnt": "does not", "didnt": "did not", "cant": "cannot",
+      "wont": "will not", "isnt": "is not", "arent": "are not", "lets": "let us",
+      "ill": "i will", "well": "we will", "gonna": "going to", "wanna": "want to"
+    };
+
+    function normalizeForCompare(str) {
+      return str
+        .toLowerCase()
+        .replace(/['’]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .split(/\s+/)
+        .filter(Boolean)
+        .map(w => CONTRACTIONS[w] || w)
+        .join(' ')
+        .split(/\s+/)
+        .filter(Boolean);
+    }
+
+    function openAiSettings() {
+      document.getElementById('geminiApiKeyInput').value = state.geminiApiKey || '';
+      document.getElementById('aiSettingsModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAiSettings() {
+      document.getElementById('aiSettingsModal').classList.add('hidden');
+    }
+
+    function saveAiSettings() {
+      state.geminiApiKey = (document.getElementById('geminiApiKeyInput').value || '').trim();
+      saveState();
+      closeAiSettings();
+      showToast(state.geminiApiKey ? 'AIコーチ設定を保存しました' : 'APIキーをクリアしました');
+    }
+
+    async function runGeminiCoach() {
+      const lesson = getCurrentLesson();
+      const actual = (document.getElementById('shadowTranscript').value || '').trim();
+      const box = document.getElementById('geminiCoachResult');
+      const btn = document.getElementById('geminiCoachBtn');
+      box.classList.remove('hidden');
+
+      if (!actual) {
+        box.innerHTML = `<div class="font-bold text-ochre-dark">まずは録音するか、下のテキスト欄に発話内容を入力してから「本格AIコーチ」を押してください。</div>`;
+        return;
+      }
+
+      const apiKey = (state.geminiApiKey || '').trim();
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      box.innerHTML = `<div class="flex items-center gap-2 text-eucalyptus font-bold"><i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> AIコーチが添削中...</div>`;
+      if (window.lucide) lucide.createIcons();
+
+      const prompt = `あなたはオーストラリア英語とグローバルビジネスの専属スピーキングコーチです。
+学習者が「${state.practiceMode === 'oral' ? '口頭英作文' : 'シャドーイング'}」を行いました。
+
+【お手本】${lesson.script}
+【日本語の意味】${lesson.ja}
+【学習者の発話（音声認識）】${actual}
+
+以下を簡潔で励みになる日本語で返してください：
+1. 良かった点（1〜2行）
+2. 改善ポイント・発音のコツ（1〜2行）
+3. より自然なオージー/グローバル表現の言い換え例（1文＋簡単な解説）`;
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  praise: { type: 'STRING' },
+                  fix: { type: 'STRING' },
+                  naturalAlt: { type: 'STRING' },
+                  score: { type: 'NUMBER' }
+                },
+                required: ['praise', 'fix', 'naturalAlt', 'score']
+              }
+            }
+          })
+        });
+        const data = await res.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error('empty');
+        const parsed = JSON.parse(rawText);
+
+        state.xp += 10;
+        updateHeaderGamification();
+        saveState();
+
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-eucalyptus flex items-center gap-1.5"><i data-lucide="bot" class="w-4 h-4"></i> Gemini 本格コーチ添削</span>
+            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-eucalyptus text-white tabular-nums">実践度 ${Math.round(parsed.score || 80)}点</span>
+          </div>
+          <div class="space-y-2 text-slateink leading-relaxed">
+            <div class="p-2.5 rounded-xl bg-white border border-stone-200/80"><strong class="text-emerald-700">👍 良かった点：</strong>${parsed.praise}</div>
+            <div class="p-2.5 rounded-xl bg-white border border-stone-200/80"><strong class="text-ochre-dark">🎯 次の1ポイント：</strong>${parsed.fix}</div>
+            <div class="p-2.5 rounded-xl bg-white border border-eucalyptus/25"><strong class="text-eucalyptus">🇦🇺 さらに自然な言い換え：</strong>${parsed.naturalAlt}</div>
+          </div>
+          <div class="text-[10px] text-eucalyptus font-bold text-right">✨ 本格添削ボーナス +10 XP</div>
+        `;
+        showToast('本格AIコーチ添削完了！ +10 XP');
+      } catch (e) {
+        box.innerHTML = `
+          <div class="space-y-2">
+            <div class="font-bold text-rose-700">AIコーチへの接続ができませんでした。</div>
+            <p class="text-stone-600">ヘッダーの「AI設定」から有効な Gemini APIキーを設定すると本格添削が使えます（通常の「単語診断」はオフラインでもそのまま使えます）。</p>
+            <button type="button" onclick="openAiSettings()" class="px-3 py-1.5 rounded-full bg-eucalyptus text-white text-[11px] font-bold">AI設定を開く</button>
+          </div>
+        `;
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
     function runShadowCoach() {
       const lesson = getCurrentLesson();
       const target = lesson.script;
@@ -1234,17 +1399,18 @@
       }
 
       const clean = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-      const aSet = new Set(actual.split(/\s+/).map(clean).filter(Boolean));
+      const aSet = new Set(normalizeForCompare(actual));
       const tokens = target.split(/\s+/).filter(Boolean);
 
       let total = 0;
       let hit = 0;
       let missedWords = [];
       const highlighted = tokens.map(tok => {
-        const key = clean(tok);
-        if (!key) return tok;
+        const keyWords = normalizeForCompare(tok);
+        if (!keyWords.length) return tok;
         total += 1;
-        if (aSet.has(key)) {
+        const matched = keyWords.every(w => aSet.has(w));
+        if (matched) {
           hit += 1;
           return `<span class="px-1 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">${tok}</span>`;
         }
