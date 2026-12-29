@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OzSpeak Studio v2.2 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v2.7 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -133,7 +133,7 @@
         <div class="leading-tight">
           <div class="flex items-center gap-1.5">
             <span class="text-base font-extrabold tracking-tight text-slateink">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v2.2</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v2.7</span>
           </div>
           <span class="block text-[10px] font-medium text-stone-500">Australian Native Fluency Engine</span>
         </div>
@@ -159,15 +159,16 @@
       <div class="space-y-5 max-w-2xl">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-eucalyptus-soft text-eucalyptus text-xs font-bold border border-eucalyptus/20">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-          90日 → 180日（ワークショップ進行）→ 365日（定着）
+          シャドーイング × 口頭英作文 × AI単語診断
         </span>
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slateink leading-tight">
           教科書英語から、<br class="hidden sm:inline" />
           <span class="text-eucalyptus">現場で通じるオージー＆<br class="hidden sm:inline" />グローバル英語</span>へ。
         </h1>
         <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
-          毎日「<strong>王道2本（仕事＋日常・子育て）</strong>」＋「<strong>若者0〜1本（理解専用）</strong>」の現実的なバランス。<br />
-          ディスカッションの言い切り力・ワークショップのファシリテーション・Atsueigo的頻出構文までまとめて鍛えます。
+          毎日「<strong>王道2本（仕事＋日常・子育て）</strong>」＋「<strong>若者0〜1本（理解専用）</strong>」を、<br />
+          <strong>聞く（シャドーイング）→ 10秒で出す（口頭英作文）→ AIで抜けを可視化</strong>の1サイクルで完結。<br />
+          ディスカッションの言い切り力とワークショップ進行までまとめて鍛えます。
         </p>
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <button type="button" onclick="enterApp()" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-eucalyptus hover:bg-eucalyptus-light text-white font-bold text-sm shadow-md transition-all">
@@ -183,31 +184,40 @@
 
       <!-- 3 Feature Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-white rounded-3xl border border-stone-200/90 p-5 shadow-sm space-y-2">
-          <div class="w-9 h-9 rounded-xl bg-eucalyptus-soft text-eucalyptus flex items-center justify-center">
-            <i data-lucide="globe" class="w-4 h-4"></i>
+        <div class="bg-white rounded-3xl border border-stone-200/90 p-5 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-9 h-9 rounded-xl bg-eucalyptus-soft text-eucalyptus flex items-center justify-center">
+              <i data-lucide="globe" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus">OzSpeak独自</span>
           </div>
           <h3 class="text-sm font-bold text-slateink">通用度バッジで迷わない</h3>
           <p class="text-xs text-stone-500 leading-relaxed">
-            <strong>🌐 世界共通 / 🇬🇧🇦🇺 英豪寄り / 🇦🇺 豪州限定</strong> を明示。仕事で安心して使える王道と、聞き取り専用のローカル表現を切り分けます。
+            <strong>🌐 世界共通 / 🇬🇧🇦🇺 英豪寄り / 🇦🇺 豪州限定</strong> を明示。職場で安心して使える王道と、聞き取り専用のローカル表現をクリアに切り分けます。
           </p>
         </div>
-        <div class="bg-white rounded-3xl border border-stone-200/90 p-5 shadow-sm space-y-2">
-          <div class="w-9 h-9 rounded-xl bg-ochre-light text-ochre-dark flex items-center justify-center">
-            <i data-lucide="users" class="w-4 h-4"></i>
+        <div class="bg-white rounded-3xl border border-stone-200/90 p-5 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-9 h-9 rounded-xl bg-ochre-light text-ochre-dark flex items-center justify-center">
+              <i data-lucide="zap" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ochre-light text-ochre-dark">定着＆瞬発力</span>
           </div>
-          <h3 class="text-sm font-bold text-slateink">ファシリ＆頻出構文</h3>
+          <h3 class="text-sm font-bold text-slateink">シャドーイング × 口頭英作文</h3>
           <p class="text-xs text-stone-500 leading-relaxed">
-            <code>Given that...</code> / <code>Knowing...</code> / <code>You know how...?</code> などの高効率構文と、ワークショップの場回し表現を収録。
+            同じDayの表現を<strong>「聞いてマネる」→「10秒タイマーで日本語から瞬時に出す」</strong>の順で回転。記憶の定着率と会話の瞬発力を同時に引き上げます。
           </p>
         </div>
-        <div class="bg-white rounded-3xl border border-stone-200/90 p-5 shadow-sm space-y-2">
-          <div class="w-9 h-9 rounded-xl bg-stone-100 text-slateink flex items-center justify-center">
-            <i data-lucide="moon" class="w-4 h-4"></i>
+        <div class="bg-white rounded-3xl border border-stone-200/90 p-5 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-9 h-9 rounded-xl bg-stone-100 text-slateink flex items-center justify-center">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-slateink">AI診断＆実践</span>
           </div>
-          <h3 class="text-sm font-bold text-slateink">ダーク＆Bedtimeモード</h3>
+          <h3 class="text-sm font-bold text-slateink">単語別AI診断＆ファシリ表現</h3>
           <p class="text-xs text-stone-500 leading-relaxed">
-            昼は爽やかなライト、夜は目に優しいダーク、就寝前はブルーライトを抑えた <strong>Bedtime（おやすみ）</strong> にワンタップ切替。
+            言えた語（緑）と抜けた語（赤）を可視化し、<strong>自己ベスト更新＆XP</strong>で継続を後押し。会議の場回しや<code>Given that...</code>等の頻出構文も収録。
           </p>
         </div>
       </div>
@@ -231,7 +241,7 @@
             <div class="leading-tight">
               <div class="flex items-center gap-1.5">
                 <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slateink group-hover:text-eucalyptus transition-colors">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v2.2</span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v2.7</span>
               </div>
               <p class="text-[10px] font-medium text-stone-500 hidden sm:block">ホーム・90日ロードマップへ</p>
             </div>
@@ -400,7 +410,27 @@
 
           <!-- Script Box -->
           <div class="bg-sand rounded-2xl border border-stone-200/80 p-4 sm:p-5 space-y-3">
+            <!-- Step Mode Switcher (Shadowing vs Oral Composition) -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+              <div class="inline-flex items-center bg-white rounded-full p-1 border border-stone-200/80">
+                <button type="button" id="modeBtnShadow" onclick="setPracticeMode('shadow')" class="px-3 py-1 rounded-full text-[11px] font-bold transition-all bg-eucalyptus text-white shadow-sm">
+                  Step 1: シャドーイング
+                </button>
+                <button type="button" id="modeBtnOral" onclick="setPracticeMode('oral')" class="px-3 py-1 rounded-full text-[11px] font-bold transition-all text-stone-600">
+                  Step 2: 口頭英作文
+                </button>
+              </div>
+              <div id="oralTimerWrap" class="hidden items-center gap-2">
+                <span id="oralTimerBadge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-ochre-light text-ochre-dark tabular-nums">⏱ 10s</span>
+                <button type="button" onclick="startOralTimer(10)" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-stone-200 hover:border-ochre text-slateink">タイマー開始</button>
+              </div>
+            </div>
+
             <p id="shScript" class="text-base sm:text-lg font-semibold text-slateink leading-relaxed"></p>
+            <div id="oralHiddenBox" class="hidden rounded-xl border border-dashed border-eucalyptus/40 bg-white/80 p-3 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-eucalyptus">🎯 日本語を見て、10秒以内に英語で声に出してみましょう！</span>
+              <button type="button" onclick="revealOralAnswer()" class="text-[11px] font-bold px-3 py-1 rounded-full bg-eucalyptus text-white hover:bg-eucalyptus-light transition-colors">答えを見る</button>
+            </div>
             <p id="shTranslation" class="text-xs sm:text-sm text-stone-600 border-t border-stone-200/70 pt-3"></p>
             <div id="shPhoneticNote" class="text-[11px] text-eucalyptus bg-eucalyptus-soft/70 px-3 py-2 rounded-xl border border-eucalyptus/15"></div>
           </div>
@@ -448,7 +478,7 @@
               <span id="recStatus" class="text-[11px] font-semibold text-stone-500">待機中</span>
             </div>
             <textarea id="shadowTranscript" rows="2" placeholder="録音すると音声認識テキストがここに入ります（直接入力してAI診断することもできます）" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs text-slateink focus:outline-none focus:ring-2 focus:ring-eucalyptus/30"></textarea>
-            <div id="coachResult" class="hidden rounded-xl bg-white border border-eucalyptus/25 p-3.5 text-xs space-y-1.5"></div>
+            <div id="coachResult" class="hidden rounded-xl bg-white border border-eucalyptus/25 p-3.5 text-xs space-y-2.5"></div>
           </div>
         </article>
       </section>
@@ -618,9 +648,14 @@
       activeTimeSlot: 'morning',
       shadowSpeed: 1.0,
       speakerType: 'std',
+      practiceMode: 'shadow', // 'shadow' | 'oral'
+      oralRevealed: false,
       completedIds: [],
       xp: 0,
+      bestScores: {},       // レッスンIDごとの自己ベスト一致率
       streak: 1,
+      startDate: null,      // 初回利用日 (YYYY-MM-DD)
+      lastVisitDate: null,  // 最終アクセス日 (YYYY-MM-DD)
       indexFilter: 'all',
       indexLimit: 9,
       phraseCat: 'all',
@@ -628,21 +663,18 @@
       chatHistory: {}
     };
 
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let lastAudioUrl = null;
-    let isRecording = false;
-    let recognition = null;
+    const STORAGE_KEY = 'ozspeak_studio_state_v2';
+    const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem('ozspeak_v2');
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) Object.assign(state, JSON.parse(raw));
-      } catch (e) {}
-    }
-
-    function saveState() {
-      try { localStorage.setItem('ozspeak_v2', JSON.stringify(state)); } catch (e) {}
+      } catch (_) {}
     }
 
     function showToast(msg) {
@@ -650,43 +682,72 @@
       if (!el) return;
       el.textContent = msg;
       el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2200);
+      window._toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
     }
 
-    // ---------------------------------------------------------
-    // THEME MODE (AUTO / LIGHT / DARK / BEDTIME)
-    // ---------------------------------------------------------
-    const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function diffDays(fromStr, toStr) {
+      const a = new Date(fromStr + 'T00:00:00');
+      const b = new Date(toStr + 'T00:00:00');
+      return Math.floor((b - a) / 86400000);
+    }
+
+    function syncDailyProgress() {
+      const today = getTodayStr();
+      if (!state.startDate) {
+        state.startDate = today;
+        state.lastVisitDate = today;
+        state.activeDayIndex = 0;
+        state.streak = 1;
+        saveState();
+        return;
+      }
+
+      if (state.lastVisitDate !== today) {
+        const gap = diffDays(state.lastVisitDate, today);
+        if (gap === 1) {
+          state.streak = (state.streak || 1) + 1;
+        } else if (gap > 1) {
+          state.streak = 1;
+        }
+        state.lastVisitDate = today;
+
+        const dayFromStart = Math.max(0, Math.min(89, diffDays(state.startDate, today)));
+        state.activeDayIndex = dayFromStart;
+        state.activeShadowId = getDailyPlan(dayFromStart).active1.id;
+        saveState();
+      }
+    }
 
     function applyResolvedTheme(mode) {
-      const resolved = mode === 'auto' ? (systemDarkQuery.matches ? 'dark' : 'light') : mode;
       document.body.classList.remove('theme-dark', 'theme-bedtime');
-      if (resolved === 'dark') document.body.classList.add('theme-dark');
-      if (resolved === 'bedtime') document.body.classList.add('theme-bedtime');
+      const effective = mode === 'auto' ? (systemDarkQuery.matches ? 'dark' : 'light') : mode;
+      if (effective === 'dark') document.body.classList.add('theme-dark');
+      if (effective === 'bedtime') document.body.classList.add('theme-bedtime');
     }
 
     function setThemeMode(mode, notify = true) {
-      const valid = ['auto', 'light', 'dark', 'bedtime'].includes(mode) ? mode : 'auto';
-      state.themeMode = valid;
-      applyResolvedTheme(valid);
-
+      state.themeMode = mode;
+      applyResolvedTheme(mode);
       document.querySelectorAll('.theme-pill').forEach(btn => {
-        const active = btn.dataset.themeBtn === valid;
+        const active = btn.dataset.themeBtn === mode;
         btn.className = active
           ? 'theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all bg-eucalyptus text-white shadow-sm'
-          : 'theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all opacity-70 hover:opacity-100';
+          : 'theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all text-stone-600 hover:bg-stone-100';
       });
-
       saveState();
       if (notify) {
-        const labels = {
-          auto: '💻 デバイス設定に自動連動',
-          light: '☀️ ライトモード',
-          dark: '🌙 ダークモード',
-          bedtime: '🕯️ Bedtime（おやすみ）モード'
-        };
-        showToast(`${labels[valid]} に切り替えました`);
+        const labels = { auto: '💻 デバイス設定に自動連動', light: '☀️ ライトモード', dark: '🌙 ダークモード', bedtime: '🕯️ Bedtimeモード' };
+        showToast(labels[mode] || mode);
       }
     }
 
@@ -695,6 +756,108 @@
       systemDarkQuery.addEventListener('change', () => {
         if (state.themeMode === 'auto') applyResolvedTheme('auto');
       });
+    }
+
+    // ---------------------------------------------------------
+    // SPEECH SYNTHESIS & RECORDING
+    // ---------------------------------------------------------
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let lastAudioUrl = null;
+    let isRecording = false;
+    let recognition = null;
+
+    function speakText(text, rate = 1.0) {
+      if (!('speechSynthesis' in window)) {
+        showToast('このブラウザは音声読み上げに対応していません');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const auVoice = voices.find(v => /en[-_]AU/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+      if (auVoice) utter.voice = auVoice;
+      utter.lang = auVoice ? auVoice.lang : 'en-AU';
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function playCurrentShadow() {
+      const t = getCurrentLesson();
+      const sp = SPEAKER_TYPES.find(s => s.id === state.speakerType) || SPEAKER_TYPES[0];
+      speakText(t.script, Math.max(0.7, Math.min(1.4, state.shadowSpeed + sp.rateOffset)));
+    }
+
+    function toggleCurrentDone() {
+      const t = getCurrentLesson();
+      const idx = state.completedIds.indexOf(t.id);
+      if (idx === -1) {
+        state.completedIds.push(t.id);
+        state.xp += 15;
+        showToast('+15 XP！完了にしました');
+      } else {
+        state.completedIds.splice(idx, 1);
+      }
+      updateHeaderGamification();
+      saveState();
+      renderShadowStage();
+      renderHome();
+    }
+
+    async function toggleRecording() {
+      const btnLabel = document.getElementById('recBtnLabel');
+      const status = document.getElementById('recStatus');
+      if (isRecording) {
+        isRecording = false;
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+        if (recognition) { try { recognition.stop(); } catch (_) {} }
+        btnLabel.textContent = '録音スタート';
+        status.textContent = '録音完了';
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('HTTPS環境でのみマイク録音が利用できます');
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: 'audio/webm' });
+          if (lastAudioUrl) URL.revokeObjectURL(lastAudioUrl);
+          lastAudioUrl = URL.createObjectURL(blob);
+          document.getElementById('playMyVoiceBtn').disabled = false;
+          stream.getTracks().forEach(tr => tr.stop());
+        };
+        mediaRecorder.start();
+        isRecording = true;
+        btnLabel.textContent = '録音ストップ';
+        status.textContent = '録音中...';
+
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SR) {
+          recognition = new SR();
+          recognition.lang = 'en-AU';
+          recognition.interimResults = true;
+          recognition.continuous = true;
+          recognition.onresult = ev => {
+            let txt = '';
+            for (let i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript + ' ';
+            document.getElementById('shadowTranscript').value = txt.trim();
+          };
+          try { recognition.start(); } catch (_) {}
+        }
+      } catch (err) {
+        showToast('マイク権限が許可されていません');
+      }
     }
 
     // ---------------------------------------------------------
@@ -934,7 +1097,7 @@
       document.getElementById('shScript').textContent = t.script;
       document.getElementById('shTranslation').textContent = t.ja;
       document.getElementById('shPhoneticNote').textContent = `💡 ポイント: ${t.note}`;
-
+      applyPracticeModeUI();
       document.getElementById('dailyPairBar').innerHTML = `
         <button type="button" onclick="openLesson('${plan.active1.id}', ${plan.dayNum})" class="flex-1 text-left px-3 py-2 rounded-xl text-xs font-bold border transition-all truncate ${t.id === plan.active1.id ? 'bg-eucalyptus text-white border-eucalyptus shadow-sm' : 'bg-white text-slateink border-stone-200 hover:border-eucalyptus/40'}">① 王道(仕事): ${plan.active1.title}</button>
         <button type="button" onclick="openLesson('${plan.active2.id}', ${plan.dayNum})" class="flex-1 text-left px-3 py-2 rounded-xl text-xs font-bold border transition-all truncate ${t.id === plan.active2.id ? 'bg-eucalyptus text-white border-eucalyptus shadow-sm' : 'bg-white text-slateink border-stone-200 hover:border-eucalyptus/40'}">② 王道(日常): ${plan.active2.title}</button>
@@ -968,94 +1131,74 @@
       renderShadowStage();
     }
 
-    function speakText(text, rate = 1.0) {
-      if (!('speechSynthesis' in window)) {
-        showToast('このブラウザは音声再生に非対応です');
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      const voices = window.speechSynthesis.getVoices();
-      const auVoice = voices.find(v => /en-AU/i.test(v.lang)) || voices.find(v => /en-GB/i.test(v.lang)) || voices.find(v => /en/i.test(v.lang));
-      if (auVoice) utter.voice = auVoice;
-      utter.lang = auVoice ? auVoice.lang : 'en-AU';
-      utter.rate = Math.max(0.6, Math.min(1.5, rate));
-      window.speechSynthesis.speak(utter);
-    }
-
-    function playCurrentShadow() {
-      const t = getCurrentLesson();
-      const st = SPEAKER_TYPES.find(x => x.id === state.speakerType) || SPEAKER_TYPES[0];
-      speakText(t.script, state.shadowSpeed + st.rateOffset);
-    }
-
-    function stopSpeech() {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    }
-
-    function toggleCurrentDone() {
-      const t = getCurrentLesson();
-      const idx = state.completedIds.indexOf(t.id);
-      if (idx >= 0) {
-        state.completedIds.splice(idx, 1);
-      } else {
-        state.completedIds.push(t.id);
-        state.xp += 15;
-        showToast('完了！ +15 XP');
-      }
-      saveState();
-      updateHeaderGamification();
-      renderShadowStage();
-    }
-
     // ---------------------------------------------------------
-    // RECORDING & LOCAL AI DIAGNOSTIC
+    // PRACTICE MODE: SHADOWING vs ORAL COMPOSITION (SUPIFUL STYLE)
     // ---------------------------------------------------------
-    async function toggleRecording() {
-      const btnLabel = document.getElementById('recBtnLabel');
-      const status = document.getElementById('recStatus');
-      if (isRecording) {
-        isRecording = false;
-        if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
-        if (recognition) { try { recognition.stop(); } catch (e) {} }
-        btnLabel.textContent = '録音スタート';
-        status.textContent = '録音完了';
-        return;
+    let oralTimerId = null;
+
+    function setPracticeMode(mode) {
+      state.practiceMode = mode;
+      state.oralRevealed = false;
+      stopOralTimer();
+      applyPracticeModeUI();
+    }
+
+    function applyPracticeModeUI() {
+      const isOral = state.practiceMode === 'oral';
+      const btnShadow = document.getElementById('modeBtnShadow');
+      const btnOral = document.getElementById('modeBtnOral');
+      const scriptEl = document.getElementById('shScript');
+      const hiddenBox = document.getElementById('oralHiddenBox');
+      const timerWrap = document.getElementById('oralTimerWrap');
+      const noteEl = document.getElementById('shPhoneticNote');
+
+      if (btnShadow && btnOral) {
+        btnShadow.className = !isOral
+          ? 'px-3 py-1 rounded-full text-[11px] font-bold transition-all bg-eucalyptus text-white shadow-sm'
+          : 'px-3 py-1 rounded-full text-[11px] font-bold transition-all text-stone-600';
+        btnOral.className = isOral
+          ? 'px-3 py-1 rounded-full text-[11px] font-bold transition-all bg-ochre text-white shadow-sm'
+          : 'px-3 py-1 rounded-full text-[11px] font-bold transition-all text-stone-600';
       }
+      if (timerWrap) {
+        timerWrap.classList.toggle('hidden', !isOral);
+        timerWrap.classList.toggle('flex', isOral);
+      }
+      if (scriptEl && hiddenBox) {
+        const showAnswer = !isOral || state.oralRevealed;
+        scriptEl.classList.toggle('hidden', !showAnswer);
+        hiddenBox.classList.toggle('hidden', showAnswer);
+      }
+      if (noteEl) {
+        noteEl.classList.toggle('hidden', isOral && !state.oralRevealed);
+      }
+    }
 
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = [];
-        const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
-        mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
-        mediaRecorder.onstop = () => {
-          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
-          if (lastAudioUrl) URL.revokeObjectURL(lastAudioUrl);
-          lastAudioUrl = URL.createObjectURL(blob);
-          document.getElementById('playMyVoiceBtn').disabled = false;
-          stream.getTracks().forEach(tr => tr.stop());
-        };
-        mediaRecorder.start();
-        isRecording = true;
-        btnLabel.textContent = '録音停止';
-        status.textContent = '録音中...';
+    function revealOralAnswer() {
+      state.oralRevealed = true;
+      stopOralTimer();
+      applyPracticeModeUI();
+    }
 
-        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (SR) {
-          recognition = new SR();
-          recognition.lang = 'en-AU';
-          recognition.interimResults = true;
-          recognition.onresult = (ev) => {
-            const txt = Array.from(ev.results).map(r => r[0].transcript).join(' ');
-            document.getElementById('shadowTranscript').value = txt;
-          };
-          recognition.onerror = () => {};
-          try { recognition.start(); } catch (e) {}
+    function startOralTimer(seconds = 10) {
+      stopOralTimer();
+      let remain = seconds;
+      const badge = document.getElementById('oralTimerBadge');
+      if (badge) badge.textContent = `⏱ ${remain}s`;
+      oralTimerId = setInterval(() => {
+        remain -= 1;
+        if (badge) badge.textContent = `⏱ ${Math.max(0, remain)}s`;
+        if (remain <= 0) {
+          stopOralTimer();
+          showToast('時間です！答えを見て発音してみましょう');
         }
-      } catch (err) {
-        showToast('マイク権限を確認してください（HTTPS推奨）');
-        status.textContent = 'マイク取得失敗';
+      }, 1000);
+    }
+
+    function stopOralTimer() {
+      if (oralTimerId) {
+        clearInterval(oralTimerId);
+        oralTimerId = null;
       }
     }
 
@@ -1065,7 +1208,8 @@
     }
 
     function runShadowCoach() {
-      const target = getCurrentLesson().script;
+      const lesson = getCurrentLesson();
+      const target = lesson.script;
       const actual = (document.getElementById('shadowTranscript').value || '').trim();
       const box = document.getElementById('coachResult');
       box.classList.remove('hidden');
@@ -1075,28 +1219,91 @@
         return;
       }
 
-      const norm = s => s.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
-      const tWords = norm(target);
-      const aSet = new Set(norm(actual));
-      const matched = tWords.filter(w => aSet.has(w));
-      const missing = [...new Set(tWords.filter(w => !aSet.has(w)))].slice(0, 6);
-      const score = tWords.length ? Math.round((matched.length / tWords.length) * 100) : 0;
+      const clean = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const aSet = new Set(actual.split(/\s+/).map(clean).filter(Boolean));
+      const tokens = target.split(/\s+/).filter(Boolean);
 
-      let advice = '素晴らしい再現度です！次は 1.25x で音の連結を意識して挑戦しましょう。';
-      if (score < 60) advice = 'まずは 0.85x で「文頭と核になる名詞・動詞」をリズムよく拾ってみましょう。';
-      else if (score < 85) advice = 'かなり近いです！抜けたキーワードを1回だけ単独で口に出してから通しで言うと定着します。';
+      let total = 0;
+      let hit = 0;
+      let missedWords = [];
+      const highlighted = tokens.map(tok => {
+        const key = clean(tok);
+        if (!key) return tok;
+        total += 1;
+        if (aSet.has(key)) {
+          hit += 1;
+          return `<span class="px-1 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">${tok}</span>`;
+        }
+        missedWords.push(tok.replace(/[^a-zA-Z0-9'-]/g, ''));
+        return `<span class="px-1 py-0.5 rounded bg-rose-100 text-rose-700 font-bold underline decoration-rose-400 decoration-2">${tok}</span>`;
+      }).join(' ');
+
+      const score = total ? Math.round((hit / total) * 100) : 0;
+      if (!state.bestScores) state.bestScores = {};
+      const prevBest = typeof state.bestScores[lesson.id] === 'number' ? state.bestScores[lesson.id] : null;
+      let xpGain = 5;
+      let growthBadge = '';
+
+      if (prevBest === null) {
+        state.bestScores[lesson.id] = score;
+        growthBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus">✨ 初回スコア記録！ +${xpGain} XP</span>`;
+      } else if (score > prevBest) {
+        const diff = score - prevBest;
+        state.bestScores[lesson.id] = score;
+        xpGain = 15;
+        growthBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ochre-light text-ochre-dark">🏆 自己ベスト更新 (+${diff}%)！ +${xpGain} XP</span>`;
+      } else {
+        growthBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">自己ベスト ${prevBest}% / +${xpGain} XP</span>`;
+      }
+
+      state.xp += xpGain;
+      updateHeaderGamification();
+      saveState();
+
+      let advice = '完璧に近いです！次は 1.25x で音の連結を意識して挑戦しましょう。';
+      let badgeCls = 'bg-emerald-100 text-emerald-800';
+      let rank = 'A・とても自然！';
+
+      if (score < 60) {
+        rank = 'C・まずはリズムから';
+        badgeCls = 'bg-rose-100 text-rose-700';
+        advice = '赤く表示された語が抜けています。まずは 0.85x で聞いて、赤の単語だけを口に出してから通しで言いましょう。';
+      } else if (score < 85) {
+        rank = 'B・もう少しで定着';
+        badgeCls = 'bg-amber-100 text-amber-800';
+        advice = 'よく言えています！赤く表示された単語の「つながり（リンキング）」を意識してもう1回録音してみましょう。';
+      }
+
+      const focusWord = missedWords.find(w => w.length >= 4) || missedWords[0];
+      const focusTip = focusWord
+        ? `<div class="rounded-xl bg-ochre-light/50 border border-ochre/20 px-3 py-2 text-[11px] text-ochre-dark font-semibold">🎯 <strong>今日ここだけ直せばOK：</strong> 「<span class="underline">${focusWord}</span>」を口に出してから通しで言いましょう！</div>`
+        : `<div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-[11px] text-emerald-800 font-semibold">🌟 全単語クリア！ネイティブらしいリズムで言えています。</div>`;
 
       box.innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="font-extrabold text-eucalyptus">AI単語レベル診断</span>
-          <span class="text-sm font-extrabold text-slateink">一致率 ${score}%</span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-eucalyptus">AI単語レベル診断</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${rank}</span>
+            ${growthBadge}
+          </div>
+          <span class="text-sm font-extrabold text-slateink tabular-nums">一致率 ${score}%</span>
         </div>
         <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
-          <div class="h-full bg-eucalyptus rounded-full" style="width:${score}%"></div>
+          <div class="h-full ${score >= 85 ? 'bg-emerald-500' : (score >= 60 ? 'bg-amber-500' : 'bg-rose-500')} rounded-full transition-all duration-500" style="width:${score}%"></div>
         </div>
-        <p class="text-stone-700">${advice}</p>
-        ${missing.length ? `<p class="text-[11px] text-stone-500"><strong>抜けた語:</strong> ${missing.join(', ')}</p>` : ''}
+        ${focusTip}
+        <div class="rounded-xl bg-sand p-3 border border-stone-200/80 leading-relaxed text-xs sm:text-sm">${highlighted}</div>
+        <div class="flex flex-wrap items-center gap-3 text-[10px] text-stone-500">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-200 inline-block"></span>言えた単語</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-200 inline-block"></span>抜けた／認識されなかった単語</span>
+        </div>
+        <p class="text-stone-700 leading-relaxed">${advice}</p>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button type="button" onclick="setShadowSpeed(0.85); playCurrentShadow();" class="px-3 py-1.5 rounded-full bg-eucalyptus-soft text-eucalyptus font-bold text-[11px] hover:bg-eucalyptus hover:text-white transition-colors">0.85xで聞き直す</button>
+          <button type="button" onclick="toggleRecording()" class="px-3 py-1.5 rounded-full bg-stone-100 text-slateink font-bold text-[11px] hover:bg-stone-200 transition-colors">もう一度録音</button>
+        </div>
       `;
+      showToast(prevBest !== null && score > prevBest ? `🏆 自己ベスト更新！ +${xpGain} XP` : `診断完了！ +${xpGain} XP`);
     }
 
     // ---------------------------------------------------------
@@ -1239,6 +1446,7 @@
     // ---------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
+      syncDailyProgress();
       setThemeMode(state.themeMode || 'auto', false);
       updateHeaderGamification();
       if (!state.activeTimeSlot) state.activeTimeSlot = detectTimeSlotId();
