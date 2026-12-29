@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OzSpeak Studio v2.7 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v2.8 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -133,7 +133,7 @@
         <div class="leading-tight">
           <div class="flex items-center gap-1.5">
             <span class="text-base font-extrabold tracking-tight text-slateink">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v2.7</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v2.8</span>
           </div>
           <span class="block text-[10px] font-medium text-stone-500">Australian Native Fluency Engine</span>
         </div>
@@ -241,7 +241,7 @@
             <div class="leading-tight">
               <div class="flex items-center gap-1.5">
                 <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slateink group-hover:text-eucalyptus transition-colors">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v2.7</span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v2.8</span>
               </div>
               <p class="text-[10px] font-medium text-stone-500 hidden sm:block">ホーム・90日ロードマップへ</p>
             </div>
@@ -816,7 +816,12 @@
         if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
         if (recognition) { try { recognition.stop(); } catch (_) {} }
         btnLabel.textContent = '録音スタート';
-        status.textContent = '録音完了';
+        status.textContent = '自動診断中...';
+        setTimeout(() => {
+          const txt = (document.getElementById('shadowTranscript').value || '').trim();
+          runShadowCoach();
+          status.textContent = txt ? '診断完了' : '録音完了（文字起こしなし）';
+        }, 700);
         return;
       }
 
@@ -1215,7 +1220,16 @@
       box.classList.remove('hidden');
 
       if (!actual) {
-        box.innerHTML = `<div class="font-bold text-ochre-dark">まずは録音するか、発話した英文をテキスト欄に入力してください。</div>`;
+        box.innerHTML = `
+          <div class="space-y-2">
+            <div class="font-bold text-ochre-dark">音声の文字起こしが空でした（スマホの環境によってはマイク認識が走らないことがあります）。</div>
+            <p class="text-stone-600">下のテキスト欄に直接入力するか、まずは動作確認用にサンプル文を入れて「AI診断」を試してみてください。</p>
+            <button type="button" onclick="document.getElementById('shadowTranscript').value = getCurrentLesson().script; runShadowCoach();" class="px-3 py-1.5 rounded-full bg-eucalyptus text-white font-bold text-[11px] hover:bg-eucalyptus-light transition-colors">
+              お手本を入れて診断を試す
+            </button>
+          </div>
+        `;
+        showToast('文字起こしが空です。直接入力するかテストボタンをお試しください');
         return;
       }
 
