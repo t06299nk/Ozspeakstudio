@@ -1,0 +1,1113 @@
+```html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OzSpeak Studio v2.0 — Australian Native Fluency Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            sand: '#FAF8F5',
+            slateink: '#1C2526',
+            eucalyptus: {
+              DEFAULT: '#1F5E5B',
+              light: '#2B7A76',
+              soft: '#EBF4F3'
+            },
+            ochre: {
+              DEFAULT: '#D97706',
+              light: '#FEF3C7',
+              dark: '#92400E'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FAF8F5; color: #1C2526; font-family: 'Inter', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       1. LANDING PAGE (First View)
+       ========================================================= -->
+  <div id="landingPage" class="min-h-screen flex flex-col bg-sand">
+    <header class="w-full max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-eucalyptus text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="waves" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="text-base font-extrabold tracking-tight text-slateink">OzSpeak <span class="text-eucalyptus">Studio</span></span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v2.0</span>
+          </div>
+          <span class="block text-[10px] font-medium text-stone-500">Australian Native Fluency Engine</span>
+        </div>
+      </div>
+      <button type="button" onclick="enterApp()" class="text-xs font-bold px-4 py-2 rounded-full bg-white border border-stone-200 text-slateink hover:border-eucalyptus transition-colors shadow-sm">
+        アプリを開く
+      </button>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-6 pt-8 pb-20 sm:py-16 flex flex-col justify-start sm:justify-center gap-10 sm:gap-12">
+      <!-- Hero -->
+      <div class="space-y-5 max-w-2xl">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-eucalyptus-soft text-eucalyptus text-xs font-bold border border-eucalyptus/20">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          90日 → 180日（ワークショップ進行）→ 365日（定着）
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slateink leading-tight">
+          教科書英語から、<br class="hidden sm:inline" />
+          <span class="text-eucalyptus">現場で通じるオージー＆<br class="hidden sm:inline" />グローバル英語</span>へ。
+        </h1>
+        <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+          毎日「<strong>王道2本（仕事＋日常・子育て）</strong>」＋「<strong>若者0〜1本（理解専用）</strong>」の現実的なバランス。<br />
+          ディスカッションの言い切り力・ワークショップのファシリテーション・Atsueigo的頻出構文までまとめて鍛えます。
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button type="button" onclick="enterApp()" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-eucalyptus hover:bg-eucalyptus-light text-white font-bold text-sm shadow-md transition-all">
+            <span>トレーニングをはじめる</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="enterApp('shadowing')" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-stone-50 text-slateink font-bold text-sm border border-stone-200 shadow-sm transition-all">
+            <i data-lucide="headphones" class="w-4 h-4 text-eucalyptus"></i>
+            <span>今日の1トレへ直行</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Feature Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-3xl border border-stone-200/90 p-5 shadow-sm space-y-2">
+          <div class="w-9 h-9 rounded-xl bg-eucalyptus-soft text-eucalyptus flex items-center justify-center">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-sm font-bold text-slateink">通用度バッジで迷わない</h3>
+          <p class="text-xs text-stone-500 leading-relaxed">
+            <strong>🌐 世界共通 / 🇬🇧🇦🇺 英豪寄り / 🇦🇺 豪州限定</strong> を明示。仕事で安心して使える王道と、聞き取り専用のローカル表現を切り分けます。
+          </p>
+        </div>
+        <div class="bg-white rounded-3xl border border-stone-200/90 p-5 shadow-sm space-y-2">
+          <div class="w-9 h-9 rounded-xl bg-ochre-light text-ochre-dark flex items-center justify-center">
+            <i data-lucide="users" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-sm font-bold text-slateink">ファシリ＆頻出構文</h3>
+          <p class="text-xs text-stone-500 leading-relaxed">
+            <code>Given that...</code> / <code>Knowing...</code> / <code>You know how...?</code> などの高効率構文と、ワークショップの場回し表現を収録。
+          </p>
+        </div>
+        <div class="bg-white rounded-3xl border border-stone-200/90 p-5 shadow-sm space-y-2">
+          <div class="w-9 h-9 rounded-xl bg-stone-100 text-slateink flex items-center justify-center">
+            <i data-lucide="mic" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-sm font-bold text-slateink">録音＆単語レベルAI診断</h3>
+          <p class="text-xs text-stone-500 leading-relaxed">
+            シャドーイングをその場で録音・聴き比べ。一致率％や抜けた重要キーワードを自動診断して反射神経を磨きます。
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       2. MAIN APP SHELL
+       ========================================================= -->
+  <div id="appShell" class="hidden min-h-screen flex flex-col">
+
+    <!-- STICKY HEADER -->
+    <header class="sticky top-0 z-30 bg-sand/95 backdrop-blur border-b border-stone-200/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <!-- Top Row: Brand + Gamification Badges -->
+        <div class="h-14 flex items-center justify-between gap-3">
+          <button type="button" onclick="openHome()" class="flex items-center gap-2.5 shrink-0 text-left group" title="ホーム（90日インデックス）を開く">
+            <div class="w-8 h-8 rounded-xl bg-eucalyptus group-hover:bg-eucalyptus-light text-white flex items-center justify-center shadow-sm transition-colors">
+              <i data-lucide="waves" class="w-4 h-4"></i>
+            </div>
+            <div class="leading-tight">
+              <div class="flex items-center gap-1.5">
+                <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slateink group-hover:text-eucalyptus transition-colors">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v2.0</span>
+              </div>
+              <p class="text-[10px] font-medium text-stone-500 hidden sm:block">ホーム・90日ロードマップへ</p>
+            </div>
+          </button>
+
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="showLanding()" class="text-[11px] font-semibold text-stone-500 hover:text-eucalyptus transition-colors hidden sm:inline-flex items-center gap-1">
+              <i data-lucide="home" class="w-3.5 h-3.5"></i>
+              <span>トップ</span>
+            </button>
+            <div class="flex items-center gap-2 bg-white px-2.5 py-1 rounded-full border border-stone-200/90 shadow-sm">
+              <span class="text-[11px] font-bold text-ochre-dark flex items-center gap-1">
+                <i data-lucide="flame" class="w-3.5 h-3.5 text-ochre"></i>
+                <span id="streakCount">1</span>日
+              </span>
+              <div class="w-14 sm:w-20 h-1.5 bg-stone-100 rounded-full overflow-hidden">
+                <div id="headerXpBar" class="h-full bg-eucalyptus rounded-full transition-all duration-500" style="width: 10%"></div>
+              </div>
+              <span id="headerXpText" class="text-[10px] font-bold text-stone-500 tabular-nums">0 XP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Pill Navigation Bar (5 Tabs) -->
+        <nav class="flex items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar" role="tablist">
+          <button type="button" data-tab="home" onclick="switchTab('home')" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5">
+            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> ホーム
+          </button>
+          <button type="button" data-tab="shadowing" onclick="switchTab('shadowing')" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5">
+            <i data-lucide="headphones" class="w-3.5 h-3.5"></i> 今日の1トレ
+          </button>
+          <button type="button" data-tab="phrases" onclick="switchTab('phrases')" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i> フレーズ帳
+          </button>
+          <button type="button" data-tab="chat" onclick="switchTab('chat')" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5">
+            <i data-lucide="message-square" class="w-3.5 h-3.5"></i> AI実践会話
+          </button>
+          <button type="button" data-tab="converter" onclick="switchTab('converter')" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5">
+            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Gmail・英文変換
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+      <!-- TAB 1: HOME (DASHBOARD + 90-DAY INDEX) -->
+      <section id="tab-home" class="tab-panel space-y-5">
+        <!-- Quick Start Today's Set -->
+        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slateink">今日のセット（Day <span id="homeDayNum">1</span>）</h2>
+              <p class="text-xs text-stone-500">毎日「王道2本（使う）」＋「若者0〜1本（理解専用）」の現実的な構成</p>
+            </div>
+            <div class="inline-flex items-center gap-1 bg-sand rounded-full p-1 border border-stone-200/80">
+              <button type="button" onclick="stepActiveDay(-1)" class="w-7 h-7 rounded-full hover:bg-white text-stone-600 flex items-center justify-center"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <span id="homeDayBadge" class="text-xs font-extrabold text-eucalyptus px-2 tabular-nums">Day 1 / 90</span>
+              <button type="button" onclick="stepActiveDay(1)" class="w-7 h-7 rounded-full hover:bg-white text-stone-600 flex items-center justify-center"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+          <div id="homeTodayCards" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Roadmap: 90 / 180 / 270 / 365 days -->
+        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-slateink">全体ロードマップ（90日・180日・365日）</h2>
+              <p class="text-xs text-stone-500">Gaba / プログリット級の段階設計で到達点を明確化</p>
+            </div>
+            <span id="indexProgressLabel" class="text-xs font-bold px-3 py-1 rounded-full bg-eucalyptus-soft text-eucalyptus">完了 0 / 270 本</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-eucalyptus-soft/60 border border-eucalyptus/20 space-y-1">
+              <div class="font-extrabold text-eucalyptus">1ヶ月目（Day 1–30）</div>
+              <p class="text-stone-600 leading-relaxed">脱・教科書英語。堅い会議・日常表現を短い句動詞やフラットなオージー表現へ書き換え。</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-eucalyptus-soft/60 border border-eucalyptus/20 space-y-1">
+              <div class="font-extrabold text-eucalyptus">2ヶ月目（Day 31–60）</div>
+              <p class="text-stone-600 leading-relaxed">角を立てずに断る・リスケする距離感調整。急な誘いやBanterにも笑顔で乗れる。</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-ochre-light/50 border border-ochre/30 space-y-1">
+              <div class="font-extrabold text-ochre-dark">3ヶ月目（Day 61–90）〜半年</div>
+              <p class="text-stone-600 leading-relaxed">瞬発力と自動化。<strong>180日目標</strong>：オージー同僚相手のワークショップ進行を回す。</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-stone-100 border border-stone-200 space-y-1">
+              <div class="font-extrabold text-slateink">Phase 3–4（〜365日）</div>
+              <p class="text-stone-600 leading-relaxed">専門外の雑談・即興議論・早口（1.25x〜1.4x）を字幕なしで処理する完全ネイティブ定着。</p>
+            </div>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-2">
+            <button type="button" onclick="setIndexFilter('all')" data-idx="all" class="idx-filter px-3 py-1.5 rounded-full text-xs font-bold border transition-all">すべて（90日）</button>
+            <button type="button" onclick="setIndexFilter('youth_on')" data-idx="youth_on" class="idx-filter px-3 py-1.5 rounded-full text-xs font-bold border transition-all">若者ありの日（王道2+若者1）</button>
+            <button type="button" onclick="setIndexFilter('active_only')" data-idx="active_only" class="idx-filter px-3 py-1.5 rounded-full text-xs font-bold border transition-all">王道集中日（王道2のみ）</button>
+            <button type="button" onclick="setIndexFilter('m1')" data-idx="m1" class="idx-filter px-3 py-1.5 rounded-full text-xs font-bold border transition-all">1ヶ月目</button>
+            <button type="button" onclick="setIndexFilter('m2')" data-idx="m2" class="idx-filter px-3 py-1.5 rounded-full text-xs font-bold border transition-all">2ヶ月目</button>
+            <button type="button" onclick="setIndexFilter('m3')" data-idx="m3" class="idx-filter px-3 py-1.5 rounded-full text-xs font-bold border transition-all">3ヶ月目</button>
+          </div>
+
+          <!-- 90-Day Grid -->
+          <div id="shadowIndexGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          <div class="flex justify-center pt-2">
+            <button type="button" id="loadMoreIdxBtn" onclick="loadMoreIndexItems()" class="px-5 py-2 rounded-full bg-white border border-stone-200 hover:border-eucalyptus text-xs font-bold text-slateink shadow-sm transition-colors">
+              さらに表示する
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SHADOWING (INDIVIDUAL LESSON VIEW) -->
+      <section id="tab-shadowing" class="tab-panel hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button type="button" onclick="switchTab('home')" class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-eucalyptus transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> ホーム（一覧）へ戻る
+          </button>
+          <!-- Compact Time-of-Day Pill Switcher -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <div id="timeSlotBar" class="flex items-center gap-1.5"></div>
+            <button type="button" onclick="applyAutoTimeMode(true)" class="text-[11px] font-semibold text-ochre-dark hover:text-ochre px-2 py-1 rounded-full hover:bg-ochre-light/50 flex items-center gap-1 shrink-0" title="現在時刻に合わせる">
+              <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Pair Switcher Bar -->
+        <div id="dailyPairBar" class="flex flex-col sm:flex-row gap-2"></div>
+
+        <!-- Shadowing Stage Card -->
+        <article class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-5">
+          <!-- Meta Badges -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="shCatBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-eucalyptus-soft text-eucalyptus"></span>
+              <span id="shSlangBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border"></span>
+              <span id="shScopeBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border"></span>
+              <span id="shDistanceBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stone-100 text-stone-600"></span>
+            </div>
+            <span id="shWpmBadge" class="text-[11px] font-semibold text-stone-400">~150 WPM</span>
+          </div>
+
+          <!-- Title & Day Stepper -->
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 id="shTitle" class="text-lg sm:text-xl font-extrabold text-slateink"></h2>
+              <div class="inline-flex items-center gap-1 bg-sand rounded-full p-1 border border-stone-200/80 shrink-0">
+                <button type="button" onclick="stepActiveDay(-1)" class="w-6 h-6 rounded-full hover:bg-white text-stone-600 flex items-center justify-center"><i data-lucide="chevron-left" class="w-3.5 h-3.5"></i></button>
+                <span id="activeDayLabel" class="text-[11px] font-extrabold text-eucalyptus px-1.5 tabular-nums">Day 1</span>
+                <button type="button" onclick="stepActiveDay(1)" class="w-6 h-6 rounded-full hover:bg-white text-stone-600 flex items-center justify-center"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+            <p id="shContext" class="text-xs sm:text-sm text-stone-500"></p>
+          </div>
+
+          <!-- Script Box -->
+          <div class="bg-sand rounded-2xl border border-stone-200/80 p-4 sm:p-5 space-y-3">
+            <p id="shScript" class="text-base sm:text-lg font-semibold text-slateink leading-relaxed"></p>
+            <p id="shTranslation" class="text-xs sm:text-sm text-stone-600 border-t border-stone-200/70 pt-3"></p>
+            <div id="shPhoneticNote" class="text-[11px] text-eucalyptus bg-eucalyptus-soft/70 px-3 py-2 rounded-xl border border-eucalyptus/15"></div>
+          </div>
+
+          <!-- Speaker & Playback Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="playCurrentShadow()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-eucalyptus hover:bg-eucalyptus-light text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+                <i data-lucide="play" class="w-4 h-4"></i> お手本を再生
+              </button>
+              <button type="button" onclick="stopSpeech()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition-colors">
+                <i data-lucide="square" class="w-3.5 h-3.5"></i> 停止
+              </button>
+              <div class="inline-flex items-center bg-sand rounded-full p-1 border border-stone-200">
+                <button type="button" onclick="setShadowSpeed(0.85)" data-spd="0.85" class="spd-btn px-2.5 py-1 rounded-full text-[11px] font-bold">0.85x</button>
+                <button type="button" onclick="setShadowSpeed(1.0)" data-spd="1.0" class="spd-btn px-2.5 py-1 rounded-full text-[11px] font-bold">1.0x</button>
+                <button type="button" onclick="setShadowSpeed(1.25)" data-spd="1.25" class="spd-btn px-2.5 py-1 rounded-full text-[11px] font-bold">1.25x</button>
+              </div>
+            </div>
+            <button type="button" id="markDoneBtn" onclick="toggleCurrentDone()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border text-xs font-bold transition-all">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i> 完了にする
+            </button>
+          </div>
+
+          <!-- Speaker Type Comparison -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-stone-100">
+            <span class="text-[11px] font-semibold text-stone-400 mr-1">話者タイプ:</span>
+            <div id="speakerTypeBar" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Recording & AI Coaching -->
+          <div class="bg-stone-50 rounded-2xl border border-stone-200/80 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="recBtn" onclick="toggleRecording()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition-colors">
+                  <i data-lucide="mic" class="w-3.5 h-3.5"></i> <span id="recBtnLabel">録音スタート</span>
+                </button>
+                <button type="button" id="playMyVoiceBtn" onclick="playMyRecording()" disabled class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-stone-200 text-xs font-bold text-slateink disabled:opacity-40">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> 自分の声
+                </button>
+                <button type="button" onclick="runShadowCoach()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-ochre hover:bg-ochre-dark text-white text-xs font-bold shadow-sm transition-colors">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI診断
+                </button>
+              </div>
+              <span id="recStatus" class="text-[11px] font-semibold text-stone-500">待機中</span>
+            </div>
+            <textarea id="shadowTranscript" rows="2" placeholder="録音すると音声認識テキストがここに入ります（直接入力してAI診断することもできます）" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs text-slateink focus:outline-none focus:ring-2 focus:ring-eucalyptus/30"></textarea>
+            <div id="coachResult" class="hidden rounded-xl bg-white border border-eucalyptus/25 p-3.5 text-xs space-y-1.5"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 3: PHRASES (Atsueigo Chunks + Workshop Facilitation + Aussie) -->
+      <section id="tab-phrases" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="setPhraseCat('all')" data-pcat="all" class="pcat-btn px-3 py-1.5 rounded-full text-xs font-bold border">すべて</button>
+            <button type="button" onclick="setPhraseCat('chunk')" data-pcat="chunk" class="pcat-btn px-3 py-1.5 rounded-full text-xs font-bold border">頻出構文(Atsueigo的)</button>
+            <button type="button" onclick="setPhraseCat('facil')" data-pcat="facil" class="pcat-btn px-3 py-1.5 rounded-full text-xs font-bold border">ワークショップ進行</button>
+            <button type="button" onclick="setPhraseCat('business')" data-pcat="business" class="pcat-btn px-3 py-1.5 rounded-full text-xs font-bold border">Business</button>
+            <button type="button" onclick="setPhraseCat('parenting')" data-pcat="parenting" class="pcat-btn px-3 py-1.5 rounded-full text-xs font-bold border">子育て・日常</button>
+            <button type="button" onclick="setPhraseCat('youth')" data-pcat="youth" class="pcat-btn px-3 py-1.5 rounded-full text-xs font-bold border">若者(理解用)</button>
+          </div>
+          <input id="phraseSearch" oninput="renderPhrases()" type="text" placeholder="検索（例: Given, park, flat out）" class="w-full sm:w-56 px-3 py-1.5 rounded-full border border-stone-200 bg-sand text-xs focus:outline-none focus:ring-2 focus:ring-eucalyptus/30" />
+        </div>
+        <div id="phrasesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- TAB 4: AI ROLEPLAY CHAT -->
+      <section id="tab-chat" class="tab-panel hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-4 space-y-2.5 h-fit">
+            <h3 class="text-xs font-extrabold text-stone-500 uppercase tracking-wider px-1">シナリオ選択</h3>
+            <div id="scenarioList" class="space-y-2"></div>
+          </div>
+          <div class="lg:col-span-2 bg-white rounded-3xl border border-stone-200/90 shadow-sm flex flex-col h-[520px] overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between gap-2 bg-sand/50">
+              <div>
+                <h3 id="chatScenarioTitle" class="text-sm font-extrabold text-slateink"></h3>
+                <p id="chatScenarioSub" class="text-[11px] text-stone-500"></p>
+              </div>
+              <button type="button" onclick="resetChat()" class="text-[11px] font-bold text-stone-500 hover:text-eucalyptus">リセット</button>
+            </div>
+            <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+            <div class="p-3 border-t border-stone-100 bg-sand/40 flex items-center gap-2">
+              <input id="chatInput" type="text" onkeydown="if(event.key==='Enter') sendChat()" placeholder="英語で返答してみましょう（例: Given our timeline, let's park that...）" class="flex-1 px-4 py-2.5 rounded-full border border-stone-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-eucalyptus/30" />
+              <button type="button" onclick="sendChat()" class="px-4 py-2.5 rounded-full bg-eucalyptus hover:bg-eucalyptus-light text-white text-xs font-bold shadow-sm transition-colors">送信</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: GMAIL / TEXT CONVERTER -->
+      <section id="tab-converter" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slateink">Gmail・堅い英文 → 自然なオージー＆グローバル表現に変換</h2>
+            <p class="text-xs text-stone-500">IELTS的な硬い文を、フラットで親しみやすい現場表現へリライトします。</p>
+          </div>
+          <textarea id="convInput" rows="3" placeholder="例: Because we do not have enough time, I think we should discuss this later. Thank you very much." class="w-full rounded-2xl border border-stone-200 bg-sand p-4 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-eucalyptus/30"></textarea>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="convertText()" class="px-5 py-2.5 rounded-full bg-eucalyptus hover:bg-eucalyptus-light text-white text-xs font-bold shadow-sm transition-colors">自然に変換する</button>
+            <button type="button" onclick="document.getElementById('convInput').value='Because we are very busy, I think we should postpone this meeting. Thank you very much.'" class="px-3.5 py-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold">サンプル挿入</button>
+          </div>
+          <div id="convOutput" class="hidden rounded-2xl bg-eucalyptus-soft/60 border border-eucalyptus/20 p-4 space-y-2 text-xs sm:text-sm"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slateink text-white text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script>
+    // ---------------------------------------------------------
+    // DATA DEFINITIONS
+    // ---------------------------------------------------------
+    const SLANG_META = {
+      1: { label: 'Lv1 クリーン', ja: '職場・初対面OK', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+      2: { label: 'Lv2 カジュアル', ja: '同僚・友人向け', cls: 'bg-sky-50 text-sky-700 border-sky-200' },
+      3: { label: 'Lv3 スラング', ja: '理解推奨', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+      4: { label: 'Lv4 強め', ja: '仲良い同士のみ', cls: 'bg-orange-50 text-orange-800 border-orange-200' },
+      5: { label: 'Lv5 Cワード注意', ja: '理解専用・職場NG', cls: 'bg-rose-50 text-rose-800 border-rose-200' }
+    };
+
+    const SCOPE_META = {
+      global: { label: '🌐 世界共通', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
+      commonwealth: { label: '🇬🇧🇦🇺 英豪寄り', cls: 'bg-teal-50 text-teal-700 border-teal-200' },
+      aussie: { label: '🇦🇺 豪州限定', cls: 'bg-amber-50 text-amber-800 border-amber-200' }
+    };
+
+    function inferScope(item) {
+      if (item.scope && SCOPE_META[item.scope]) return item.scope;
+      if (item.cat === 'youth' || (item.slangLv && item.slangLv >= 3)) return 'aussie';
+      if (item.cat === 'casual' || (item.slangLv && item.slangLv === 2)) return 'commonwealth';
+      return 'global';
+    }
+
+    const TIME_SLOTS = [
+      { id: 'morning', title: '朝・仕事', range: '6–11', icon: 'sun', cat: 'business', scenarioId: 'workshop' },
+      { id: 'day', title: '昼・日常', range: '11–17', icon: 'coffee', cat: 'parenting', scenarioId: 'park' },
+      { id: 'evening', title: '夕・友人', range: '17–21', icon: 'sunset', cat: 'casual', scenarioId: 'pub' },
+      { id: 'night', title: '夜・若者耳', range: '21–6', icon: 'moon', cat: 'youth', scenarioId: 'workshop' }
+    ];
+
+    const SPEAKER_TYPES = [
+      { id: 'std', label: '標準 (AU)', rateOffset: 0 },
+      { id: 'fast', label: '早口・会議', rateOffset: 0.12 },
+      { id: 'warm', label: '丁寧・ゆっくり', rateOffset: -0.1 }
+    ];
+
+    // Base Templates for generating 90-Day Plan (2 Active + 0 or 1 Youth)
+    const BIZ_TEMPLATES = [
+      { title: 'Given the tight timeline', script: "Given the tight timeline, let's lock in our top two priorities today and park the rest for Friday.", ja: 'スケジュールがタイトなことを踏まえて、今日は優先順位トップ2だけ決めて残りは金曜に回そう。', note: 'Given the... は Because からの脱・単調の切り札。park = いったん脇に置く。', scope: 'global', slangLv: 1, distance: 'Germanic・近め' },
+      { title: 'Building on Sarah’s point', script: "Building on what Sarah just flagged, I reckon we could simplify the handover before Monday.", ja: 'さっきサラが挙げてくれたことを踏まえると、月曜までに引き継ぎをシンプルにできると思う。', note: 'reckon = think の英豪版。Building on... で議論に自然に乗れる。', scope: 'commonwealth', slangLv: 2, distance: 'フラット・協調' },
+      { title: 'Conscious of time (ファシリ)', script: "Conscious of time—let's zoom back out and do a quick temperature check on this direction.", ja: '時間もあるから、一度引きで見直してこの方向でみんながOKか温度感を見よう。', note: 'ワークショップの脱線を笑顔で戻す定番ファシリ表現。', scope: 'global', slangLv: 1, distance: '丁寧・プロ' },
+      { title: 'Knowing him, he’s on it', script: "Knowing Mark, he's probably already half-done with the deck. No worries, I'll flick him a quick ping.", ja: 'マークのことだから、たぶんもう資料は半分終わらせてるよ。大丈夫、軽くチャットしとくね。', note: 'Knowing + 人 = 〜の性格を知っているからこそ。flick = さっと送る。', scope: 'commonwealth', slangLv: 2, distance: '親しみ・信頼' },
+      { title: 'It comes down to trust', script: "At the end of the day, it comes down to whether the team feels heard during the workshop.", ja: '結局のところ、ワークショップ中にチームが「話を聞いてもらえた」と感じるかに尽きるんだ。', note: 'It comes down to... = 結局〜に尽きる。プレゼンの締めに超強力。', scope: 'global', slangLv: 1, distance: '知的・本質的' }
+    ];
+
+    const DAILY_TEMPLATES = [
+      { cat: 'parenting', catLabel: '子育て・日常', title: 'You know how kids get...', script: "You know how kids suddenly get super chatty right at bedtime? That was us for an hour last night.", ja: '寝る時間になった瞬間に子どもって急にめっちゃ喋りだすじゃん？昨晩のウチがまさに1時間それだったよ。', note: 'You know how...? は共感を一瞬で作るネイティブ魔法構文。', scope: 'global', slangLv: 1, distance: '共感・フラット' },
+      { cat: 'casual', catLabel: '友人・雑談', title: 'Flat out this week', script: "I've been flat out all week, so I'm keen to grab a coffee this arvo if you're free.", ja: '今週ずっと超忙しかったから、もし空いてたら今日の午後コーヒーでも行きたいな。', note: 'flat out = 超忙しい / keen = 乗り気 / arvo = 午後。', scope: 'aussie', slangLv: 2, distance: '近い・カジュアル' },
+      { cat: 'parenting', catLabel: '子育て・日常', title: 'Good on ya for trying', script: "Good on ya for giving it a go, mate. You don't have to get it right on the first try.", ja: '挑戦しただけですごいよ。最初から完璧にできなくていいんだからね。', note: 'Good on ya = よくやったね（オーストラリア定番の温かい褒め言葉）。', scope: 'aussie', slangLv: 2, distance: '温かい・応援' },
+      { cat: 'casual', catLabel: '友人・雑談', title: 'Take a rain check', script: "I'd love to swing by tonight, but I'm a bit cooked. Mind if I take a rain check until next week?", ja: '今夜顔を出したいのは山々なんだけど、ちょっとヘトヘトでさ。来週にまたリスケしてもいい？', note: 'take a rain check = また今度にする（世界共通の丁寧な断り方）。', scope: 'global', slangLv: 2, distance: '丁寧・気遣い' }
+    ];
+
+    const YOUTH_TEMPLATES = [
+      { title: 'Dead set cooked', script: "Nah, I'm dead set cooked after that shift—gonna head straight to bed, no cap.", ja: 'マジであのシフトのあと完全にヘトヘトだわ。直で寝る。', note: 'dead set = マジで / cooked = 疲れ切った。職場では理解専用に留めるのが無難。', scope: 'aussie', slangLv: 3 },
+      { title: 'So devo about it', script: "Mate, I was so devo when the gig got cancelled last minute.", ja: '直前でライブが中止になったとき、マジで超ショックだったわ。', note: 'devo = devastated の短縮。若者の日常会話で超頻出。', scope: 'aussie', slangLv: 3 }
+    ];
+
+    // Generate 90 days deterministically (Every 3rd day is "active only" = no youth slang)
+    function getDailyPlan(dayIdx) {
+      const b = BIZ_TEMPLATES[dayIdx % BIZ_TEMPLATES.length];
+      const d = DAILY_TEMPLATES[dayIdx % DAILY_TEMPLATES.length];
+      const hasYouth = (dayIdx % 3 !== 2);
+      const y = hasYouth ? YOUTH_TEMPLATES[dayIdx % YOUTH_TEMPLATES.length] : null;
+      return {
+        dayNum: dayIdx + 1,
+        active1: { id: `d${dayIdx + 1}_b`, cat: 'business', catLabel: 'Business', ...b, title: `${b.title} (Day ${dayIdx + 1})` },
+        active2: { id: `d${dayIdx + 1}_d`, ...d, title: `${d.title} (Day ${dayIdx + 1})` },
+        youth: y ? { id: `d${dayIdx + 1}_y`, cat: 'youth', catLabel: '若者(理解専用)', ...y, distance: '理解専用・近すぎ注意', title: `${y.title} (Day ${dayIdx + 1})` } : null
+      };
+    }
+
+    const PHRASES = [
+      { id: 'p1', cat: 'chunk', catLabel: '頻出構文', scope: 'global', slangLv: 1, tone: '知的・脱単調', aussie: 'Given (that) ...,', plain: 'Because ...,', ja: '〜ということを踏まえると', ex: "Given the tight timeline, let's lock in the top two priorities." },
+      { id: 'p2', cat: 'chunk', catLabel: '頻出構文', scope: 'global', slangLv: 1, tone: '共感・導入', aussie: 'You know how ...?', plain: 'Sometimes ... happens, right?', ja: '〜ってあるじゃん？', ex: 'You know how kids suddenly get super chatty right at bedtime?' },
+      { id: 'p3', cat: 'chunk', catLabel: '頻出構文', scope: 'global', slangLv: 1, tone: '洞察・信頼', aussie: 'Knowing [人], ...', plain: 'Because I know [人], ...', ja: '〜のことだから（性格を知っているから）', ex: "Knowing Sarah, she's probably already half-done with it." },
+      { id: 'p4', cat: 'chunk', catLabel: '頻出構文', scope: 'global', slangLv: 1, tone: '本質・締め', aussie: 'It comes down to ...', plain: 'The most important thing is ...', ja: '結局のところ〜に尽きる', ex: 'At the end of the day, it comes down to trust.' },
+      { id: 'p5', cat: 'facil', catLabel: 'ワークショップ進行', scope: 'global', slangLv: 1, tone: '場回し・笑顔', aussie: "Let's park that for a sec", plain: "Let's talk about that later", ja: 'いったん脇に置いて後で戻ろう', ex: "That's a juicy topic—let's park that for a sec and zoom back out." },
+      { id: 'p6', cat: 'facil', catLabel: 'ワークショップ進行', scope: 'global', slangLv: 1, tone: '合意形成', aussie: 'Do a quick temperature check', plain: 'Ask everyone if they agree', ja: '軽くみんなの温度感を見る', ex: "Let's do a quick temperature check—thumbs up if you're happy with this." },
+      { id: 'p7', cat: 'facil', catLabel: 'ワークショップ進行', scope: 'global', slangLv: 1, tone: '協調・発展', aussie: 'Building on what X said...', plain: 'Adding to what X said...', ja: 'Xさんの意見を踏まえると', ex: "Building on what Sarah flagged, we could simplify the flow." },
+      { id: 'p8', cat: 'business', catLabel: 'Business', scope: 'commonwealth', slangLv: 2, tone: 'フラット', aussie: 'I reckon ...', plain: 'I think ...', ja: '〜だと思うよ', ex: 'I reckon we can wrap this up by Friday.' },
+      { id: 'p9', cat: 'business', catLabel: 'Business', scope: 'commonwealth', slangLv: 2, tone: '軽快', aussie: 'Flat out', plain: 'Extremely busy', ja: '超忙しい・手一杯', ex: "Sorry for the slow reply—been flat out all morning." },
+      { id: 'p10', cat: 'parenting', catLabel: '子育て・日常', scope: 'aussie', slangLv: 2, tone: '温かい', aussie: 'Good on ya!', plain: 'Good job / Well done!', ja: 'よくやったね！えらいね！', ex: 'Good on ya for giving it a go.' },
+      { id: 'p11', cat: 'parenting', catLabel: '子育て・日常', scope: 'global', slangLv: 1, tone: '丁寧・柔軟', aussie: 'Take a rain check', plain: 'Reschedule for another time', ja: 'また今度にする', ex: "Mind if I take a rain check until next week?" },
+      { id: 'p12', cat: 'youth', catLabel: '若者(理解用)', scope: 'aussie', slangLv: 3, tone: '理解専用', aussie: 'Cooked / Devo', plain: 'Exhausted / Devastated', ja: 'ヘトヘト / 超ショック', ex: "I'm dead set cooked after that shift." }
+    ];
+
+    const SCENARIOS = [
+      { id: 'workshop', title: 'ワークショップのファシリテーション', sub: '脱線する同僚を優しく戻し、合意を取る練習', opener: "Hey! Before we jump into the priorities, can I quickly vent about our CRM tool? It's been driving everyone nuts all week..." },
+      { id: 'park', title: '公園・親同士の立ち話', sub: '朝の支度や子どもの話題で自然に会話を続ける', opener: "Morning! Oh man, you know how hard it is to get them out the door on a rainy Tuesday? How's your morning going?" },
+      { id: 'pub', title: '友人・同僚との金曜日 Banter', sub: '軽いイジりや急な誘いに笑顔で乗る／断る', opener: "Mate, you've been flat out all week! Keen to grab a quick schooner after work?" }
+    ];
+
+    // ---------------------------------------------------------
+    // STATE
+    // ---------------------------------------------------------
+    const state = {
+      activeTab: 'home',
+      activeDayIndex: 0,
+      activeShadowId: 'd1_b',
+      activeTimeSlot: 'morning',
+      shadowSpeed: 1.0,
+      speakerType: 'std',
+      completedIds: [],
+      xp: 0,
+      streak: 1,
+      indexFilter: 'all',
+      indexLimit: 9,
+      phraseCat: 'all',
+      activeScenarioId: 'workshop',
+      chatHistory: {}
+    };
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let lastAudioUrl = null;
+    let isRecording = false;
+    let recognition = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('ozspeak_v2');
+        if (raw) Object.assign(state, JSON.parse(raw));
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem('ozspeak_v2', JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2200);
+    }
+
+    // ---------------------------------------------------------
+    // LANDING / NAVIGATION
+    // ---------------------------------------------------------
+    function enterApp(targetTab = 'home') {
+      document.getElementById('landingPage').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      switchTab(targetTab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showLanding() {
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('landingPage').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openHome() {
+      enterApp('home');
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? 'tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 bg-eucalyptus text-white shadow-sm'
+          : 'tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 bg-white text-stone-600 border border-stone-200 hover:border-eucalyptus/40';
+      });
+      saveState();
+      if (tabId === 'home') renderHome();
+      if (tabId === 'shadowing') renderShadowStage();
+      if (tabId === 'phrases') renderPhrases();
+      if (tabId === 'chat') { renderScenarios(); renderChatMessages(); }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateHeaderGamification() {
+      document.getElementById('streakCount').textContent = state.streak;
+      document.getElementById('headerXpText').textContent = `${state.xp} XP`;
+      const pct = Math.min(100, (state.xp % 100));
+      document.getElementById('headerXpBar').style.width = `${Math.max(8, pct)}%`;
+    }
+
+    // ---------------------------------------------------------
+    // TIME-OF-DAY & DAY SWITCHER
+    // ---------------------------------------------------------
+    function detectTimeSlotId() {
+      const h = new Date().getHours();
+      if (h >= 6 && h < 11) return 'morning';
+      if (h >= 11 && h < 17) return 'day';
+      if (h >= 17 && h < 21) return 'evening';
+      return 'night';
+    }
+
+    function applyAutoTimeMode(notify = false) {
+      selectTimeSlot(detectTimeSlotId(), notify);
+    }
+
+    function selectTimeSlot(slotId, notify = true) {
+      const slot = TIME_SLOTS.find(s => s.id === slotId) || TIME_SLOTS[0];
+      state.activeTimeSlot = slot.id;
+      const plan = getDailyPlan(state.activeDayIndex || 0);
+      if (slot.cat === 'business') state.activeShadowId = plan.active1.id;
+      else if (slot.cat === 'youth' && plan.youth) state.activeShadowId = plan.youth.id;
+      else state.activeShadowId = plan.active2.id;
+      saveState();
+      renderTimeSlotBar();
+      renderShadowStage();
+      if (notify) showToast(`${slot.title} モードに切替`);
+    }
+
+    function renderTimeSlotBar() {
+      const autoId = detectTimeSlotId();
+      const bar = document.getElementById('timeSlotBar');
+      if (!bar) return;
+      bar.innerHTML = TIME_SLOTS.map(s => {
+        const active = s.id === state.activeTimeSlot;
+        const isAuto = s.id === autoId;
+        return `
+          <button type="button" onclick="selectTimeSlot('${s.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-all flex items-center gap-1 border ${active ? 'bg-eucalyptus text-white border-eucalyptus shadow-sm' : 'bg-white text-stone-600 border-stone-200 hover:border-eucalyptus/40'}">
+            <i data-lucide="${s.icon}" class="w-3 h-3"></i>
+            <span>${s.title}</span>
+            ${isAuto ? `<span class="text-[9px] px-1 rounded-full ${active ? 'bg-amber-400 text-slateink' : 'bg-ochre-light text-ochre-dark'}">今</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function stepActiveDay(delta) {
+      const next = Math.max(0, Math.min(89, (state.activeDayIndex || 0) + delta));
+      state.activeDayIndex = next;
+      state.activeShadowId = getDailyPlan(next).active1.id;
+      saveState();
+      renderHome();
+      renderShadowStage();
+    }
+
+    // ---------------------------------------------------------
+    // HOME / 90-DAY INDEX
+    // ---------------------------------------------------------
+    function setIndexFilter(f) {
+      state.indexFilter = f;
+      state.indexLimit = 12;
+      renderHome();
+    }
+
+    function loadMoreIndexItems() {
+      state.indexLimit += 18;
+      renderHome();
+    }
+
+    function openLesson(id, dayNum) {
+      state.activeDayIndex = Math.max(0, Math.min(89, dayNum - 1));
+      state.activeShadowId = id;
+      saveState();
+      switchTab('shadowing');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderHome() {
+      const dayIdx = state.activeDayIndex || 0;
+      const plan = getDailyPlan(dayIdx);
+      document.getElementById('homeDayNum').textContent = plan.dayNum;
+      document.getElementById('homeDayBadge').textContent = `Day ${plan.dayNum} / 90`;
+      document.getElementById('indexProgressLabel').textContent = `完了 ${state.completedIds.length} / 270 本`;
+
+      const todayItems = [plan.active1, plan.active2];
+      if (plan.youth) todayItems.push(plan.youth);
+
+      document.getElementById('homeTodayCards').innerHTML = todayItems.map((item, i) => {
+        const done = state.completedIds.includes(item.id);
+        const scope = SCOPE_META[inferScope(item)];
+        const badgeLabel = i === 0 ? '① 王道・仕事' : (i === 1 ? `② 王道・${item.catLabel}` : '③ 若者（理解専用）');
+        return `
+          <button type="button" onclick="openLesson('${item.id}', ${plan.dayNum})" class="text-left p-4 rounded-2xl border ${done ? 'bg-eucalyptus-soft/40 border-eucalyptus/40' : 'bg-sand/60 border-stone-200 hover:border-eucalyptus'} transition-all flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold ${i === 2 ? 'text-ochre-dark' : 'text-eucalyptus'}">${badgeLabel}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${scope.cls}">${scope.label}</span>
+            </div>
+            <div class="text-sm font-bold text-slateink leading-snug">${item.title}</div>
+            <div class="text-[11px] text-stone-500 flex items-center justify-between">
+              <span>${done ? '✓ 完了済み' : 'タップして練習'}</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-eucalyptus"></i>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Filter buttons
+      document.querySelectorAll('.idx-filter').forEach(btn => {
+        const active = btn.dataset.idx === state.indexFilter;
+        btn.className = active
+          ? 'idx-filter px-3 py-1.5 rounded-full text-xs font-bold border bg-eucalyptus text-white border-eucalyptus'
+          : 'idx-filter px-3 py-1.5 rounded-full text-xs font-bold border bg-white text-stone-600 border-stone-200 hover:border-eucalyptus/40';
+      });
+
+      const allPlans = Array.from({ length: 90 }, (_, i) => getDailyPlan(i));
+      const filtered = allPlans.filter(p => {
+        if (state.indexFilter === 'youth_on') return Boolean(p.youth);
+        if (state.indexFilter === 'active_only') return !p.youth;
+        if (state.indexFilter === 'm1') return p.dayNum <= 30;
+        if (state.indexFilter === 'm2') return p.dayNum > 30 && p.dayNum <= 60;
+        if (state.indexFilter === 'm3') return p.dayNum > 60;
+        return true;
+      });
+      const visible = filtered.slice(0, state.indexLimit);
+
+      document.getElementById('shadowIndexGrid').innerHTML = visible.map(p => {
+        const d1 = state.completedIds.includes(p.active1.id);
+        const d2 = state.completedIds.includes(p.active2.id);
+        const dy = p.youth ? state.completedIds.includes(p.youth.id) : false;
+        return `
+          <div class="p-3.5 rounded-2xl bg-sand/70 border border-stone-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slateink">Day ${p.dayNum}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${p.youth ? 'bg-ochre-light text-ochre-dark' : 'bg-eucalyptus-soft text-eucalyptus'}">${p.youth ? '王道2+若者1' : '王道2集中'}</span>
+            </div>
+            <div class="space-y-1.5">
+              <button type="button" onclick="openLesson('${p.active1.id}', ${p.dayNum})" class="w-full text-left p-2 rounded-xl bg-white border border-stone-200/80 hover:border-eucalyptus text-xs flex justify-between items-center gap-2">
+                <span class="truncate font-semibold">${p.active1.title}</span>${d1 ? '<span class="text-eucalyptus font-bold">✓</span>' : ''}
+              </button>
+              <button type="button" onclick="openLesson('${p.active2.id}', ${p.dayNum})" class="w-full text-left p-2 rounded-xl bg-white border border-stone-200/80 hover:border-eucalyptus text-xs flex justify-between items-center gap-2">
+                <span class="truncate font-semibold">${p.active2.title}</span>${d2 ? '<span class="text-eucalyptus font-bold">✓</span>' : ''}
+              </button>
+              ${p.youth ? `
+                <button type="button" onclick="openLesson('${p.youth.id}', ${p.dayNum})" class="w-full text-left p-2 rounded-xl bg-stone-50 border border-stone-200/70 hover:border-ochre text-[11px] flex justify-between items-center gap-2">
+                  <span class="truncate text-stone-600">③ ${p.youth.title}</span>${dy ? '<span class="text-ochre-dark font-bold">✓</span>' : ''}
+                </button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const moreBtn = document.getElementById('loadMoreIdxBtn');
+      if (moreBtn) moreBtn.classList.toggle('hidden', visible.length >= filtered.length);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ---------------------------------------------------------
+    // SHADOWING STAGE & SPEECH
+    // ---------------------------------------------------------
+    function getCurrentLesson() {
+      const plan = getDailyPlan(state.activeDayIndex || 0);
+      if (plan.active1.id === state.activeShadowId) return plan.active1;
+      if (plan.active2.id === state.activeShadowId) return plan.active2;
+      if (plan.youth && plan.youth.id === state.activeShadowId) return plan.youth;
+      return plan.active1;
+    }
+
+    function renderShadowStage() {
+      const dayIdx = state.activeDayIndex || 0;
+      const plan = getDailyPlan(dayIdx);
+      const t = getCurrentLesson();
+      const slang = SLANG_META[t.slangLv || 1] || SLANG_META[1];
+      const scope = SCOPE_META[inferScope(t)];
+
+      document.getElementById('activeDayLabel').textContent = `Day ${plan.dayNum}`;
+      document.getElementById('shCatBadge').textContent = t.catLabel;
+      const sb = document.getElementById('shSlangBadge');
+      sb.textContent = `${slang.label}・${slang.ja}`;
+      sb.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border ${slang.cls}`;
+      const scb = document.getElementById('shScopeBadge');
+      scb.textContent = scope.label;
+      scb.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border ${scope.cls}`;
+      document.getElementById('shDistanceBadge').textContent = t.distance || 'フラット';
+      document.getElementById('shTitle').textContent = t.title;
+      document.getElementById('shContext').textContent = `シチュエーション: ${t.catLabel}（Day ${plan.dayNum}）`;
+      document.getElementById('shScript').textContent = t.script;
+      document.getElementById('shTranslation').textContent = t.ja;
+      document.getElementById('shPhoneticNote').textContent = `💡 ポイント: ${t.note}`;
+
+      // Daily pair bar
+      document.getElementById('dailyPairBar').innerHTML = `
+        <button type="button" onclick="openLesson('${plan.active1.id}', ${plan.dayNum})" class="flex-1 text-left px-3 py-2 rounded-xl text-xs font-bold border transition-all truncate ${t.id === plan.active1.id ? 'bg-eucalyptus text-white border-eucalyptus shadow-sm' : 'bg-white text-slateink border-stone-200 hover:border-eucalyptus/40'}">① 王道(仕事): ${plan.active1.title}</button>
+        <button type="button" onclick="openLesson('${plan.active2.id}', ${plan.dayNum})" class="flex-1 text-left px-3 py-2 rounded-xl text-xs font-bold border transition-all truncate ${t.id === plan.active2.id ? 'bg-eucalyptus text-white border-eucalyptus shadow-sm' : 'bg-white text-slateink border-stone-200 hover:border-eucalyptus/40'}">② 王道(日常): ${plan.active2.title}</button>
+        ${plan.youth ? `<button type="button" onclick="openLesson('${plan.youth.id}', ${plan.dayNum})" class="flex-1 text-left px-3 py-2 rounded-xl text-xs font-bold border transition-all truncate ${t.id === plan.youth.id ? 'bg-ochre text-white border-ochre shadow-sm' : 'bg-white text-slateink border-stone-200 hover:border-ochre/40'}">③ 若者(理解): ${plan.youth.title}</button>` : ''}
+      `;
+
+      // Speed pills
+      document.querySelectorAll('.spd-btn').forEach(btn => {
+        const active = Number(btn.dataset.spd) === state.shadowSpeed;
+        btn.className = active
+          ? 'spd-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-eucalyptus text-white'
+          : 'spd-btn px-2.5 py-1 rounded-full text-[11px] font-bold text-stone-600';
+      });
+
+      // Speaker type bar
+      document.getElementById('speakerTypeBar').innerHTML = SPEAKER_TYPES.map(st => `
+        <button type="button" onclick="state.speakerType='${st.id}'; renderShadowStage();" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border ${state.speakerType === st.id ? 'bg-slateink text-white border-slateink' : 'bg-white text-stone-600 border-stone-200'}">${st.label}</button>
+      `).join('');
+
+      // Done button
+      const done = state.completedIds.includes(t.id);
+      const doneBtn = document.getElementById('markDoneBtn');
+      doneBtn.className = done
+        ? 'inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-eucalyptus bg-eucalyptus-soft text-eucalyptus text-xs font-bold'
+        : 'inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-200 bg-white text-slateink hover:border-eucalyptus text-xs font-bold';
+      doneBtn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i> ${done ? '完了済み' : '完了にする'}`;
+
+      renderTimeSlotBar();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setShadowSpeed(spd) {
+      state.shadowSpeed = spd;
+      renderShadowStage();
+    }
+
+    function speakText(text, rate = 1.0) {
+      if (!('speechSynthesis' in window)) {
+        showToast('このブラウザは音声再生に非対応です');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const auVoice = voices.find(v => /en-AU/i.test(v.lang)) || voices.find(v => /en-GB/i.test(v.lang)) || voices.find(v => /en/i.test(v.lang));
+      if (auVoice) utter.voice = auVoice;
+      utter.lang = auVoice ? auVoice.lang : 'en-AU';
+      utter.rate = Math.max(0.6, Math.min(1.5, rate));
+      window.speechSynthesis.speak(utter);
+    }
+
+    function playCurrentShadow() {
+      const t = getCurrentLesson();
+      const st = SPEAKER_TYPES.find(x => x.id === state.speakerType) || SPEAKER_TYPES[0];
+      speakText(t.script, state.shadowSpeed + st.rateOffset);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function toggleCurrentDone() {
+      const t = getCurrentLesson();
+      const idx = state.completedIds.indexOf(t.id);
+      if (idx >= 0) {
+        state.completedIds.splice(idx, 1);
+      } else {
+        state.completedIds.push(t.id);
+        state.xp += 15;
+        showToast('完了！ +15 XP');
+      }
+      saveState();
+      updateHeaderGamification();
+      renderShadowStage();
+    }
+
+    // ---------------------------------------------------------
+    // RECORDING & LOCAL AI DIAGNOSTIC
+    // ---------------------------------------------------------
+    async function toggleRecording() {
+      const btnLabel = document.getElementById('recBtnLabel');
+      const status = document.getElementById('recStatus');
+      if (isRecording) {
+        isRecording = false;
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+        if (recognition) { try { recognition.stop(); } catch (e) {} }
+        btnLabel.textContent = '録音スタート';
+        status.textContent = '録音完了';
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
+        mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+          if (lastAudioUrl) URL.revokeObjectURL(lastAudioUrl);
+          lastAudioUrl = URL.createObjectURL(blob);
+          document.getElementById('playMyVoiceBtn').disabled = false;
+          stream.getTracks().forEach(tr => tr.stop());
+        };
+        mediaRecorder.start();
+        isRecording = true;
+        btnLabel.textContent = '録音停止';
+        status.textContent = '録音中...';
+
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SR) {
+          recognition = new SR();
+          recognition.lang = 'en-AU';
+          recognition.interimResults = true;
+          recognition.onresult = (ev) => {
+            const txt = Array.from(ev.results).map(r => r[0].transcript).join(' ');
+            document.getElementById('shadowTranscript').value = txt;
+          };
+          recognition.onerror = () => {};
+          try { recognition.start(); } catch (e) {}
+        }
+      } catch (err) {
+        showToast('マイク権限を確認してください（HTTPS推奨）');
+        status.textContent = 'マイク取得失敗';
+      }
+    }
+
+    function playMyRecording() {
+      if (!lastAudioUrl) return;
+      new Audio(lastAudioUrl).play();
+    }
+
+    function runShadowCoach() {
+      const target = getCurrentLesson().script;
+      const actual = (document.getElementById('shadowTranscript').value || '').trim();
+      const box = document.getElementById('coachResult');
+      box.classList.remove('hidden');
+
+      if (!actual) {
+        box.innerHTML = `<div class="font-bold text-ochre-dark">まずは録音するか、発話した英文をテキスト欄に入力してください。</div>`;
+        return;
+      }
+
+      const norm = s => s.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
+      const tWords = norm(target);
+      const aSet = new Set(norm(actual));
+      const matched = tWords.filter(w => aSet.has(w));
+      const missing = [...new Set(tWords.filter(w => !aSet.has(w)))].slice(0, 6);
+      const score = tWords.length ? Math.round((matched.length / tWords.length) * 100) : 0;
+
+      let advice = '素晴らしい再現度です！次は 1.25x で音の連結を意識して挑戦しましょう。';
+      if (score < 60) advice = 'まずは 0.85x で「文頭と核になる名詞・動詞」をリズムよく拾ってみましょう。';
+      else if (score < 85) advice = 'かなり近いです！抜けたキーワードを1回だけ単独で口に出してから通しで言うと定着します。';
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-eucalyptus">AI単語レベル診断</span>
+          <span class="text-sm font-extrabold text-slateink">一致率 ${score}%</span>
+        </div>
+        <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+          <div class="h-full bg-eucalyptus rounded-full" style="width:${score}%"></div>
+        </div>
+        <p class="text-stone-700">${advice}</p>
+        ${missing.length ? `<p class="text-[11px] text-stone-500"><strong>抜けた語:</strong> ${missing.join(', ')}</p>` : ''}
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // PHRASES
+    // ---------------------------------------------------------
+    function setPhraseCat(cat) {
+      state.phraseCat = cat;
+      renderPhrases();
+    }
+
+    function renderPhrases() {
+      document.querySelectorAll('.pcat-btn').forEach(btn => {
+        const active = btn.dataset.pcat === state.phraseCat;
+        btn.className = active
+          ? 'pcat-btn px-3 py-1.5 rounded-full text-xs font-bold border bg-eucalyptus text-white border-eucalyptus'
+          : 'pcat-btn px-3 py-1.5 rounded-full text-xs font-bold border bg-white text-stone-600 border-stone-200 hover:border-eucalyptus/40';
+      });
+
+      const q = (document.getElementById('phraseSearch').value || '').toLowerCase();
+      const list = PHRASES.filter(p => {
+        if (state.phraseCat !== 'all' && p.cat !== state.phraseCat) return false;
+        if (q && !`${p.aussie} ${p.plain} ${p.ja} ${p.ex}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('phrasesGrid').innerHTML = list.map(p => {
+        const slang = SLANG_META[p.slangLv || 1];
+        const scope = SCOPE_META[inferScope(p)];
+        const safe = p.ex.replace(/'/g, "\\'");
+        return `
+          <article class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex flex-wrap items-center gap-1">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">${p.catLabel}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${slang.cls}">${slang.label}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${scope.cls}">${scope.label}</span>
+                </div>
+              </div>
+              <h3 class="text-base font-extrabold text-slateink">${p.aussie}</h3>
+              <p class="text-[11px] text-stone-400">単調な言い方: <span class="line-through">${p.plain}</span></p>
+              <p class="text-xs font-semibold text-eucalyptus">${p.ja}</p>
+              <p class="text-xs text-stone-600 bg-sand p-2.5 rounded-xl border border-stone-200/70">"${p.ex}"</p>
+            </div>
+            <button type="button" onclick="speakText('${safe}', 1.0)" class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-eucalyptus-soft text-eucalyptus text-xs font-bold hover:bg-eucalyptus hover:text-white transition-colors">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> 例文を再生
+            </button>
+          </article>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ---------------------------------------------------------
+    // AI ROLEPLAY CHAT
+    // ---------------------------------------------------------
+    function renderScenarios() {
+      document.getElementById('scenarioList').innerHTML = SCENARIOS.map(s => `
+        <button type="button" onclick="state.activeScenarioId='${s.id}'; renderScenarios(); renderChatMessages();" class="w-full text-left p-3 rounded-2xl border transition-all ${state.activeScenarioId === s.id ? 'bg-eucalyptus text-white border-eucalyptus shadow-sm' : 'bg-sand/60 text-slateink border-stone-200 hover:border-eucalyptus/40'}">
+          <div class="text-xs font-bold">${s.title}</div>
+          <div class="text-[11px] ${state.activeScenarioId === s.id ? 'text-emerald-100' : 'text-stone-500'}">${s.sub}</div>
+        </button>
+      `).join('');
+    }
+
+    function getScenarioMessages() {
+      const id = state.activeScenarioId;
+      if (!state.chatHistory[id]) {
+        const sc = SCENARIOS.find(s => s.id === id) || SCENARIOS[0];
+        state.chatHistory[id] = [{ role: 'ai', text: sc.opener }];
+      }
+      return state.chatHistory[id];
+    }
+
+    function renderChatMessages() {
+      const sc = SCENARIOS.find(s => s.id === state.activeScenarioId) || SCENARIOS[0];
+      document.getElementById('chatScenarioTitle').textContent = sc.title;
+      document.getElementById('chatScenarioSub').textContent = sc.sub;
+      const msgs = getScenarioMessages();
+      const box = document.getElementById('chatMessages');
+      box.innerHTML = msgs.map(m => `
+        <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[82%] px-4 py-2.5 rounded-2xl text-xs sm:text-sm leading-relaxed ${m.role === 'user' ? 'bg-eucalyptus text-white rounded-br-sm' : 'bg-sand border border-stone-200 text-slateink rounded-bl-sm'}">${m.text}</div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendChat() {
+      const inp = document.getElementById('chatInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      const msgs = getScenarioMessages();
+      msgs.push({ role: 'user', text });
+      inp.value = '';
+
+      let reply = "Fair point! Building on that, how should we wrap up our next step?";
+      if (/park|time|later|given/i.test(text)) reply = "Nice facilitation! Love how smoothly you parked that—let's lock in our top two priorities.";
+      else if (/rain check|keen|busy|flat out/i.test(text)) reply = "No worries at all, mate! Next week works great. Have a good one!";
+      setTimeout(() => {
+        msgs.push({ role: 'ai', text: reply });
+        state.xp += 5;
+        updateHeaderGamification();
+        saveState();
+        renderChatMessages();
+      }, 400);
+      renderChatMessages();
+    }
+
+    function resetChat() {
+      delete state.chatHistory[state.activeScenarioId];
+      renderChatMessages();
+    }
+
+    // ---------------------------------------------------------
+    // GMAIL / TEXT CONVERTER
+    // ---------------------------------------------------------
+    function convertText() {
+      const src = document.getElementById('convInput').value.trim();
+      const out = document.getElementById('convOutput');
+      if (!src) { showToast('変換したい英文を入力してください'); return; }
+
+      let converted = src
+        .replace(/Because we do not have enough time,?/gi, 'Given the tight timeline,')
+        .replace(/Because we are very busy,?/gi, "Given we've been flat out,")
+        .replace(/I think we should/gi, "I reckon we could")
+        .replace(/discuss this later/gi, 'park that for a sec and circle back')
+        .replace(/postpone this meeting/gi, 'push this meeting back')
+        .replace(/Thank you very much\.?/gi, 'Thanks heaps—really appreciate it!');
+
+      out.classList.remove('hidden');
+      out.innerHTML = `
+        <div class="font-extrabold text-eucalyptus">自然なオージー＆グローバル変換結果</div>
+        <p class="text-slateink font-semibold bg-white p-3 rounded-xl border border-eucalyptus/15">${converted}</p>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // INIT
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateHeaderGamification();
+      if (!state.activeTimeSlot) state.activeTimeSlot = detectTimeSlotId();
+      renderHome();
+      renderShadowStage();
+      renderPhrases();
+      renderScenarios();
+      renderChatMessages();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
+```
