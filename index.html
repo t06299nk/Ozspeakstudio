@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OzSpeak Studio v2.0 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v2.2 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -33,9 +33,90 @@
     };
   </script>
   <style>
-    body { background-color: #FAF8F5; color: #1C2526; font-family: 'Inter', sans-serif; }
+    body { background-color: #FAF8F5; color: #1C2526; font-family: 'Inter', sans-serif; transition: background-color 0.25s ease, color 0.25s ease; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* =========================================================
+       DARK MODE (theme-dark)
+       ========================================================= */
+    body.theme-dark { background-color: #0F172A; color: #F1F5F9; }
+    body.theme-dark .bg-sand,
+    body.theme-dark .bg-sand\/95,
+    body.theme-dark .bg-sand\/70,
+    body.theme-dark .bg-sand\/60,
+    body.theme-dark .bg-sand\/50,
+    body.theme-dark .bg-sand\/40 { background-color: #0F172A !important; }
+    body.theme-dark .bg-white { background-color: #1E293B !important; }
+    body.theme-dark .bg-stone-50,
+    body.theme-dark .bg-stone-100 { background-color: #273549 !important; }
+    body.theme-dark .text-slateink { color: #F8FAFC !important; }
+    body.theme-dark .text-stone-700,
+    body.theme-dark .text-stone-600 { color: #CBD5E1 !important; }
+    body.theme-dark .text-stone-500,
+    body.theme-dark .text-stone-400 { color: #94A3B8 !important; }
+    body.theme-dark .border-stone-200,
+    body.theme-dark .border-stone-200\/90,
+    body.theme-dark .border-stone-200\/80,
+    body.theme-dark .border-stone-200\/70,
+    body.theme-dark .border-stone-100 { border-color: #334155 !important; }
+    body.theme-dark .bg-eucalyptus-soft,
+    body.theme-dark .bg-eucalyptus-soft\/70,
+    body.theme-dark .bg-eucalyptus-soft\/60,
+    body.theme-dark .bg-eucalyptus-soft\/40 { background-color: rgba(45, 212, 191, 0.14) !important; }
+    body.theme-dark .text-eucalyptus { color: #5EEAD4 !important; }
+    body.theme-dark .bg-ochre-light,
+    body.theme-dark .bg-ochre-light\/50 { background-color: rgba(245, 158, 11, 0.18) !important; }
+    body.theme-dark .text-ochre-dark { color: #FCD34D !important; }
+    body.theme-dark textarea,
+    body.theme-dark input { background-color: #0F172A !important; color: #F8FAFC !important; border-color: #334155 !important; }
+
+    /* =========================================================
+       BEDTIME MODE (theme-bedtime: Warm Low-Blue-Light Amber)
+       ========================================================= */
+    body.theme-bedtime { background-color: #16100B; color: #F5E6D3; }
+    body.theme-bedtime .bg-sand,
+    body.theme-bedtime .bg-sand\/95,
+    body.theme-bedtime .bg-sand\/70,
+    body.theme-bedtime .bg-sand\/60,
+    body.theme-bedtime .bg-sand\/50,
+    body.theme-bedtime .bg-sand\/40 { background-color: #16100B !important; }
+    body.theme-bedtime .bg-white { background-color: #231911 !important; }
+    body.theme-bedtime .bg-stone-50,
+    body.theme-bedtime .bg-stone-100 { background-color: #2D2016 !important; }
+    body.theme-bedtime .text-slateink { color: #FBEAD6 !important; }
+    body.theme-bedtime .text-stone-700,
+    body.theme-bedtime .text-stone-600 { color: #D8C0A6 !important; }
+    body.theme-bedtime .text-stone-500,
+    body.theme-bedtime .text-stone-400 { color: #A88D73 !important; }
+    body.theme-bedtime .border-stone-200,
+    body.theme-bedtime .border-stone-200\/90,
+    body.theme-bedtime .border-stone-200\/80,
+    body.theme-bedtime .border-stone-200\/70,
+    body.theme-bedtime .border-stone-100 { border-color: #3E2D20 !important; }
+    body.theme-bedtime .bg-eucalyptus { background-color: #B45309 !important; border-color: #B45309 !important; }
+    body.theme-bedtime .bg-eucalyptus-soft,
+    body.theme-bedtime .bg-eucalyptus-soft\/70,
+    body.theme-bedtime .bg-eucalyptus-soft\/60,
+    body.theme-bedtime .bg-eucalyptus-soft\/40 { background-color: rgba(217, 119, 6, 0.16) !important; }
+    body.theme-bedtime .text-eucalyptus { color: #FBBF24 !important; }
+    body.theme-bedtime .bg-ochre-light,
+    body.theme-bedtime .bg-ochre-light\/50 { background-color: rgba(245, 158, 11, 0.2) !important; }
+    body.theme-bedtime .text-ochre-dark { color: #FDE68A !important; }
+    body.theme-bedtime textarea,
+    body.theme-bedtime input { background-color: #16100B !important; color: #FBEAD6 !important; border-color: #3E2D20 !important; }
+
+    /* =========================================================
+       DEVICE ACCESSIBILITY: REDUCED MOTION
+       ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -44,7 +125,7 @@
        1. LANDING PAGE (First View)
        ========================================================= -->
   <div id="landingPage" class="min-h-screen flex flex-col bg-sand">
-    <header class="w-full max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-eucalyptus text-white flex items-center justify-center shadow-sm">
           <i data-lucide="waves" class="w-5 h-5"></i>
@@ -52,14 +133,25 @@
         <div class="leading-tight">
           <div class="flex items-center gap-1.5">
             <span class="text-base font-extrabold tracking-tight text-slateink">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v2.0</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v2.2</span>
           </div>
           <span class="block text-[10px] font-medium text-stone-500">Australian Native Fluency Engine</span>
         </div>
       </div>
-      <button type="button" onclick="enterApp()" class="text-xs font-bold px-4 py-2 rounded-full bg-white border border-stone-200 text-slateink hover:border-eucalyptus transition-colors shadow-sm">
-        アプリを開く
-      </button>
+
+      <div class="flex items-center gap-2">
+        <!-- Theme Pill Switcher (Landing: Auto / Light / Dark / Bedtime) -->
+        <div class="inline-flex items-center bg-white border border-stone-200 rounded-full p-0.5 shadow-sm" role="group" aria-label="テーマ切替">
+          <button type="button" onclick="setThemeMode('auto')" data-theme-btn="auto" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="デバイス設定に自動連動">💻</button>
+          <button type="button" onclick="setThemeMode('light')" data-theme-btn="light" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ライト">☀️</button>
+          <button type="button" onclick="setThemeMode('dark')" data-theme-btn="dark" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ダーク">🌙</button>
+          <button type="button" onclick="setThemeMode('bedtime')" data-theme-btn="bedtime" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="Bedtime（おやすみ）">🕯️</button>
+        </div>
+
+        <button type="button" onclick="enterApp()" class="text-xs font-bold px-3.5 py-2 rounded-full bg-white border border-stone-200 text-slateink hover:border-eucalyptus transition-colors shadow-sm">
+          アプリを開く
+        </button>
+      </div>
     </header>
 
     <main class="flex-1 max-w-5xl w-full mx-auto px-6 pt-8 pb-20 sm:py-16 flex flex-col justify-start sm:justify-center gap-10 sm:gap-12">
@@ -111,11 +203,11 @@
         </div>
         <div class="bg-white rounded-3xl border border-stone-200/90 p-5 shadow-sm space-y-2">
           <div class="w-9 h-9 rounded-xl bg-stone-100 text-slateink flex items-center justify-center">
-            <i data-lucide="mic" class="w-4 h-4"></i>
+            <i data-lucide="moon" class="w-4 h-4"></i>
           </div>
-          <h3 class="text-sm font-bold text-slateink">録音＆単語レベルAI診断</h3>
+          <h3 class="text-sm font-bold text-slateink">ダーク＆Bedtimeモード</h3>
           <p class="text-xs text-stone-500 leading-relaxed">
-            シャドーイングをその場で録音・聴き比べ。一致率％や抜けた重要キーワードを自動診断して反射神経を磨きます。
+            昼は爽やかなライト、夜は目に優しいダーク、就寝前はブルーライトを抑えた <strong>Bedtime（おやすみ）</strong> にワンタップ切替。
           </p>
         </div>
       </div>
@@ -130,32 +222,41 @@
     <!-- STICKY HEADER -->
     <header class="sticky top-0 z-30 bg-sand/95 backdrop-blur border-b border-stone-200/80">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <!-- Top Row: Brand + Gamification Badges -->
-        <div class="h-14 flex items-center justify-between gap-3">
-          <button type="button" onclick="openHome()" class="flex items-center gap-2.5 shrink-0 text-left group" title="ホーム（90日インデックス）を開く">
+        <!-- Top Row: Brand + Theme Switcher + Gamification Badges -->
+        <div class="h-14 flex items-center justify-between gap-2">
+          <button type="button" onclick="openHome()" class="flex items-center gap-2 shrink-0 text-left group" title="ホーム（90日インデックス）を開く">
             <div class="w-8 h-8 rounded-xl bg-eucalyptus group-hover:bg-eucalyptus-light text-white flex items-center justify-center shadow-sm transition-colors">
               <i data-lucide="waves" class="w-4 h-4"></i>
             </div>
             <div class="leading-tight">
               <div class="flex items-center gap-1.5">
                 <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slateink group-hover:text-eucalyptus transition-colors">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v2.0</span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v2.2</span>
               </div>
               <p class="text-[10px] font-medium text-stone-500 hidden sm:block">ホーム・90日ロードマップへ</p>
             </div>
           </button>
 
-          <div class="flex items-center gap-3">
-            <button type="button" onclick="showLanding()" class="text-[11px] font-semibold text-stone-500 hover:text-eucalyptus transition-colors hidden sm:inline-flex items-center gap-1">
+          <div class="flex items-center gap-1.5 sm:gap-2.5">
+            <!-- Theme Mode Switcher (Auto / Light / Dark / Bedtime) -->
+            <div class="inline-flex items-center bg-white border border-stone-200/90 rounded-full p-0.5 shadow-sm" role="group" aria-label="画面テーマ切替">
+              <button type="button" onclick="setThemeMode('auto')" data-theme-btn="auto" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="デバイス設定に自動連動">💻</button>
+              <button type="button" onclick="setThemeMode('light')" data-theme-btn="light" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ライトモード">☀️</button>
+              <button type="button" onclick="setThemeMode('dark')" data-theme-btn="dark" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ダークモード">🌙</button>
+              <button type="button" onclick="setThemeMode('bedtime')" data-theme-btn="bedtime" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="Bedtime（おやすみ・ブルーライト軽減）">🕯️</button>
+            </div>
+
+            <button type="button" onclick="showLanding()" class="text-[11px] font-semibold text-stone-500 hover:text-eucalyptus transition-colors hidden md:inline-flex items-center gap-1">
               <i data-lucide="home" class="w-3.5 h-3.5"></i>
               <span>トップ</span>
             </button>
+
             <div class="flex items-center gap-2 bg-white px-2.5 py-1 rounded-full border border-stone-200/90 shadow-sm">
               <span class="text-[11px] font-bold text-ochre-dark flex items-center gap-1">
                 <i data-lucide="flame" class="w-3.5 h-3.5 text-ochre"></i>
                 <span id="streakCount">1</span>日
               </span>
-              <div class="w-14 sm:w-20 h-1.5 bg-stone-100 rounded-full overflow-hidden">
+              <div class="w-10 sm:w-16 h-1.5 bg-stone-100 rounded-full overflow-hidden hidden xs:block">
                 <div id="headerXpBar" class="h-full bg-eucalyptus rounded-full transition-all duration-500" style="width: 10%"></div>
               </div>
               <span id="headerXpText" class="text-[10px] font-bold text-stone-500 tabular-nums">0 XP</span>
@@ -452,7 +553,6 @@
       { id: 'warm', label: '丁寧・ゆっくり', rateOffset: -0.1 }
     ];
 
-    // Base Templates for generating 90-Day Plan (2 Active + 0 or 1 Youth)
     const BIZ_TEMPLATES = [
       { title: 'Given the tight timeline', script: "Given the tight timeline, let's lock in our top two priorities today and park the rest for Friday.", ja: 'スケジュールがタイトなことを踏まえて、今日は優先順位トップ2だけ決めて残りは金曜に回そう。', note: 'Given the... は Because からの脱・単調の切り札。park = いったん脇に置く。', scope: 'global', slangLv: 1, distance: 'Germanic・近め' },
       { title: 'Building on Sarah’s point', script: "Building on what Sarah just flagged, I reckon we could simplify the handover before Monday.", ja: 'さっきサラが挙げてくれたことを踏まえると、月曜までに引き継ぎをシンプルにできると思う。', note: 'reckon = think の英豪版。Building on... で議論に自然に乗れる。', scope: 'commonwealth', slangLv: 2, distance: 'フラット・協調' },
@@ -473,7 +573,6 @@
       { title: 'So devo about it', script: "Mate, I was so devo when the gig got cancelled last minute.", ja: '直前でライブが中止になったとき、マジで超ショックだったわ。', note: 'devo = devastated の短縮。若者の日常会話で超頻出。', scope: 'aussie', slangLv: 3 }
     ];
 
-    // Generate 90 days deterministically (Every 3rd day is "active only" = no youth slang)
     function getDailyPlan(dayIdx) {
       const b = BIZ_TEMPLATES[dayIdx % BIZ_TEMPLATES.length];
       const d = DAILY_TEMPLATES[dayIdx % DAILY_TEMPLATES.length];
@@ -512,6 +611,7 @@
     // STATE
     // ---------------------------------------------------------
     const state = {
+      themeMode: 'auto', // 'auto' | 'light' | 'dark' | 'bedtime'
       activeTab: 'home',
       activeDayIndex: 0,
       activeShadowId: 'd1_b',
@@ -552,6 +652,49 @@
       el.classList.remove('opacity-0');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2200);
+    }
+
+    // ---------------------------------------------------------
+    // THEME MODE (AUTO / LIGHT / DARK / BEDTIME)
+    // ---------------------------------------------------------
+    const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function applyResolvedTheme(mode) {
+      const resolved = mode === 'auto' ? (systemDarkQuery.matches ? 'dark' : 'light') : mode;
+      document.body.classList.remove('theme-dark', 'theme-bedtime');
+      if (resolved === 'dark') document.body.classList.add('theme-dark');
+      if (resolved === 'bedtime') document.body.classList.add('theme-bedtime');
+    }
+
+    function setThemeMode(mode, notify = true) {
+      const valid = ['auto', 'light', 'dark', 'bedtime'].includes(mode) ? mode : 'auto';
+      state.themeMode = valid;
+      applyResolvedTheme(valid);
+
+      document.querySelectorAll('.theme-pill').forEach(btn => {
+        const active = btn.dataset.themeBtn === valid;
+        btn.className = active
+          ? 'theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all bg-eucalyptus text-white shadow-sm'
+          : 'theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all opacity-70 hover:opacity-100';
+      });
+
+      saveState();
+      if (notify) {
+        const labels = {
+          auto: '💻 デバイス設定に自動連動',
+          light: '☀️ ライトモード',
+          dark: '🌙 ダークモード',
+          bedtime: '🕯️ Bedtime（おやすみ）モード'
+        };
+        showToast(`${labels[valid]} に切り替えました`);
+      }
+    }
+
+    // Listen for OS theme changes in real time when in 'auto' mode
+    if (systemDarkQuery.addEventListener) {
+      systemDarkQuery.addEventListener('change', () => {
+        if (state.themeMode === 'auto') applyResolvedTheme('auto');
+      });
     }
 
     // ---------------------------------------------------------
@@ -613,7 +756,11 @@
     }
 
     function applyAutoTimeMode(notify = false) {
-      selectTimeSlot(detectTimeSlotId(), notify);
+      const slotId = detectTimeSlotId();
+      if (slotId === 'night' && state.themeMode === 'light') {
+        setThemeMode('bedtime', false);
+      }
+      selectTimeSlot(slotId, notify);
     }
 
     function selectTimeSlot(slotId, notify = true) {
@@ -706,7 +853,6 @@
         `;
       }).join('');
 
-      // Filter buttons
       document.querySelectorAll('.idx-filter').forEach(btn => {
         const active = btn.dataset.idx === state.indexFilter;
         btn.className = active
@@ -789,14 +935,12 @@
       document.getElementById('shTranslation').textContent = t.ja;
       document.getElementById('shPhoneticNote').textContent = `💡 ポイント: ${t.note}`;
 
-      // Daily pair bar
       document.getElementById('dailyPairBar').innerHTML = `
         <button type="button" onclick="openLesson('${plan.active1.id}', ${plan.dayNum})" class="flex-1 text-left px-3 py-2 rounded-xl text-xs font-bold border transition-all truncate ${t.id === plan.active1.id ? 'bg-eucalyptus text-white border-eucalyptus shadow-sm' : 'bg-white text-slateink border-stone-200 hover:border-eucalyptus/40'}">① 王道(仕事): ${plan.active1.title}</button>
         <button type="button" onclick="openLesson('${plan.active2.id}', ${plan.dayNum})" class="flex-1 text-left px-3 py-2 rounded-xl text-xs font-bold border transition-all truncate ${t.id === plan.active2.id ? 'bg-eucalyptus text-white border-eucalyptus shadow-sm' : 'bg-white text-slateink border-stone-200 hover:border-eucalyptus/40'}">② 王道(日常): ${plan.active2.title}</button>
         ${plan.youth ? `<button type="button" onclick="openLesson('${plan.youth.id}', ${plan.dayNum})" class="flex-1 text-left px-3 py-2 rounded-xl text-xs font-bold border transition-all truncate ${t.id === plan.youth.id ? 'bg-ochre text-white border-ochre shadow-sm' : 'bg-white text-slateink border-stone-200 hover:border-ochre/40'}">③ 若者(理解): ${plan.youth.title}</button>` : ''}
       `;
 
-      // Speed pills
       document.querySelectorAll('.spd-btn').forEach(btn => {
         const active = Number(btn.dataset.spd) === state.shadowSpeed;
         btn.className = active
@@ -804,12 +948,10 @@
           : 'spd-btn px-2.5 py-1 rounded-full text-[11px] font-bold text-stone-600';
       });
 
-      // Speaker type bar
       document.getElementById('speakerTypeBar').innerHTML = SPEAKER_TYPES.map(st => `
         <button type="button" onclick="state.speakerType='${st.id}'; renderShadowStage();" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border ${state.speakerType === st.id ? 'bg-slateink text-white border-slateink' : 'bg-white text-stone-600 border-stone-200'}">${st.label}</button>
       `).join('');
 
-      // Done button
       const done = state.completedIds.includes(t.id);
       const doneBtn = document.getElementById('markDoneBtn');
       doneBtn.className = done
@@ -1097,6 +1239,7 @@
     // ---------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
+      setThemeMode(state.themeMode || 'auto', false);
       updateHeaderGamification();
       if (!state.activeTimeSlot) state.activeTimeSlot = detectTimeSlotId();
       renderHome();
