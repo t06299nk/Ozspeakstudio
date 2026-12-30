@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OzSpeak Studio v3.10 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.11.1 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -136,7 +136,7 @@
         <div class="leading-tight">
           <div class="flex items-center gap-1.5">
             <span class="text-base font-extrabold tracking-tight">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.10</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.11.1</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70">Australian Native Fluency Engine</span>
         </div>
@@ -231,14 +231,14 @@
             <div class="leading-tight">
               <div class="flex items-center gap-1.5">
                 <h1 class="text-sm sm:text-base font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.10</span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.11.1</span>
               </div>
               <p class="text-[10px] opacity-60 hidden sm:block">ホーム・90日ロードマップへ</p>
             </div>
           </button>
 
-          <div class="flex items-center gap-1.5 sm:gap-2.5">
-            <div class="inline-flex items-center bg-white border border-stone-200/90 rounded-full p-0.5 shadow-sm" role="group" aria-label="画面テーマ切替">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <div class="hidden sm:inline-flex items-center bg-white border border-stone-200/90 rounded-full p-0.5 shadow-sm" role="group" aria-label="画面テーマ切替">
               <button type="button" onclick="setThemeMode('auto')" data-theme-btn="auto" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="デバイス設定に自動連動">💻</button>
               <button type="button" onclick="setThemeMode('light')" data-theme-btn="light" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ライトモード">☀️</button>
               <button type="button" onclick="setThemeMode('dark')" data-theme-btn="dark" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ダークモード">🌙</button>
@@ -250,22 +250,22 @@
               <span class="hidden sm:inline">AI設定</span>
             </button>
 
-            <button type="button" onclick="showLanding()" class="text-[11px] font-semibold text-stone-500 hover:text-eucalyptus transition-colors hidden md:inline-flex items-center gap-1">
-              <i data-lucide="home" class="w-3.5 h-3.5"></i>
-              <span>トップ</span>
+            <button type="button" onclick="showLanding()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-stone-200/90 text-[11px] font-bold text-slateink hover:border-eucalyptus transition-colors shadow-sm" title="トップページへ戻る">
+              <i data-lucide="home" class="w-3.5 h-3.5 text-eucalyptus"></i>
+              <span class="hidden sm:inline">トップ</span>
             </button>
 
-            <div class="flex items-center gap-2 bg-white px-2.5 py-1 rounded-full border border-stone-200/90 shadow-sm">
+            <div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-full border border-stone-200/90 shadow-sm">
               <span class="text-[11px] font-bold text-ochre-dark flex items-center gap-1">
                 <i data-lucide="flame" class="w-3.5 h-3.5 text-ochre"></i>
                 <span id="streakCount">1</span>日
               </span>
-              <span id="headerXpText" class="text-[10px] font-bold text-stone-500 tabular-nums">0 XP</span>
+              <span id="headerXpText" class="text-[10px] font-bold text-stone-500 tabular-nums hidden sm:inline">0 XP</span>
             </div>
           </div>
         </div>
 
-        <nav class="flex items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar" role="tablist">
+        <nav class="hidden md:flex items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar" role="tablist">
           <button type="button" data-tab="home" onclick="switchTab('home')" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5">
             <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> ホーム
           </button>
@@ -285,16 +285,19 @@
       </div>
     </header>
 
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
-
-      <!-- TAB 1: HOME -->
-      <section id="tab-home" class="tab-panel space-y-5">
-        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-slateink">今日のセット（Day <span id="homeDayNum">1</span>）</h2>
-              <p class="text-xs text-stone-500">毎日「王道2本（使う）」＋「若者0〜1本（理解専用）」の現実的な構成</p>
-            </div>
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 pb-24 md:pb-6 space-y-5">
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
+            <button type="button" onclick="playModelAudio()" class="col-span-2 sm:col-span-1 justify-center px-4 py-3 sm:py-2.5 rounded-full bg-white border border-stone-200 text-xs font-bold text-slateink hover:border-eucalyptus flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="volume-2" class="w-4 h-4 text-eucalyptus"></i> お手本を聞く
+            </button>
+            <button type="button" id="recordBtn" onclick="toggleRecording()" class="justify-center px-4 sm:px-5 py-3 sm:py-2.5 rounded-full bg-eucalyptus hover:bg-eucalyptus-light text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition-all">
+              <i data-lucide="mic" class="w-4 h-4"></i> <span id="recordBtnLabel">録音スタート</span>
+            </button>
+            <button type="button" onclick="triggerAiCoaching()" class="justify-center px-4 py-3 sm:py-2.5 rounded-full bg-ochre-light text-ochre-dark border border-ochre/30 text-xs font-bold flex items-center gap-1.5 shadow-sm hover:opacity-90 transition-all">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AIコーチング
+            </button>
+            <span id="recordStatus" class="col-span-2 sm:col-span-1 text-center sm:text-left text-xs font-semibold text-stone-500">準備OK</span>
+          </div>
             <div class="inline-flex items-center gap-1 bg-sand rounded-full p-1 border border-stone-200/80">
               <button type="button" onclick="stepActiveDay(-1)" class="w-7 h-7 rounded-full hover:bg-white text-stone-600 flex items-center justify-center"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
               <span id="homeDayBadge" class="text-xs font-extrabold text-eucalyptus px-2 tabular-nums">Day 1 / 90</span>
@@ -442,6 +445,32 @@
       </section>
 
     </main>
+
+    <!-- MOBILE BOTTOM NAVIGATION (Thumb-friendly) -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-sand/95 backdrop-blur border-t border-stone-200/90 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]" role="tablist" aria-label="モバイルナビゲーション">
+      <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
+        <button type="button" data-tab="home" onclick="switchTab('home')" class="tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold transition-all">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>ホーム</span>
+        </button>
+        <button type="button" data-tab="shadowing" onclick="switchTab('shadowing')" class="tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold transition-all">
+          <i data-lucide="headphones" class="w-4 h-4"></i>
+          <span>1トレ</span>
+        </button>
+        <button type="button" data-tab="phrases" onclick="switchTab('phrases')" class="tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold transition-all">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>フレーズ</span>
+        </button>
+        <button type="button" data-tab="chat" onclick="switchTab('chat')" class="tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold transition-all">
+          <i data-lucide="message-square" class="w-4 h-4"></i>
+          <span>会話</span>
+        </button>
+        <button type="button" data-tab="converter" onclick="switchTab('converter')" class="tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold transition-all">
+          <i data-lucide="wand-2" class="w-4 h-4"></i>
+          <span>変換</span>
+        </button>
+      </div>
+    </nav>
   </div>
 
   <!-- AI SETTINGS MODAL -->
@@ -520,6 +549,7 @@
     let speakTimer = null;
     let recognition = null;
     let isRecording = false;
+    let pendingCoachAfterStop = false;
     let phraseFilter = 'all';
 
     function saveState() {
@@ -745,12 +775,18 @@
 
       if (isRecording) {
         isRecording = false;
+        pendingCoachAfterStop = true;
         label.textContent = '録音スタート';
         if (recognition) {
           try { recognition.stop(); } catch (_) {}
         }
         status.textContent = '停止しました。診断中...';
-        setTimeout(() => runShadowCoach(), 700);
+        setTimeout(() => {
+          if (pendingCoachAfterStop) {
+            pendingCoachAfterStop = false;
+            runShadowCoach();
+          }
+        }, 250);
         return;
       }
 
@@ -791,11 +827,16 @@
           label.textContent = '録音スタート';
         };
         recognition.onend = () => {
+          if (pendingCoachAfterStop) {
+            pendingCoachAfterStop = false;
+            runShadowCoach();
+            return;
+          }
           if (isRecording) {
             isRecording = false;
             label.textContent = '録音スタート';
             status.textContent = '自動診断中...';
-            setTimeout(() => runShadowCoach(), 500);
+            runShadowCoach();
           }
         };
         recognition.start();
@@ -961,7 +1002,7 @@ Word match score: ${score}%
 厳しくもモチベーションが上がる日本語アドバイスを2行以内で返してください（落とした音・日本人の癖の指摘＋次の一歩）。`;
 
       try {
-        const { text, lastError } = await callGeminiAuto(key, prompt);
+        const { text, lastError } = await callGeminiAuto(key, prompt, mode === 'speak' ? 260 : 140);
 
         if (!text) {
           box.innerHTML = `<p class="font-bold text-red-600">⚠️ Gemini AIの取得に失敗しました</p><p class="text-[11px] text-stone-600 mt-1 break-all">${escapeHtml(lastError)}</p><button type="button" onclick="openAiSettings()" class="mt-2 px-3 py-1 rounded-full bg-eucalyptus text-white font-bold text-[11px]">AI設定を確認</button>`;
@@ -1047,7 +1088,7 @@ Word match score: ${score}%
       if (key) {
         try {
           const scenario = document.getElementById('chatScenario').value;
-          const { text } = await callGeminiAuto(key, `${COACH_SYSTEM_PROMPT}\nRoleplay scenario: ${scenario} in an Australian/British-leaning workplace. Reply naturally in 1-2 short English sentences as a native colleague to: "${msg}"`);
+          const { text } = await callGeminiAuto(key, `${COACH_SYSTEM_PROMPT}\nRoleplay scenario: ${scenario} in an Australian/British-leaning workplace. Reply naturally in 1-2 short English sentences as a native colleague to: "${msg}"`, 100);
           if (text) reply = text;
         } catch (_) {}
       }
@@ -1069,7 +1110,7 @@ Word match score: ${score}%
       const key = localStorage.getItem('ozspeak_gemini_key');
       if (key) {
         try {
-          const { text } = await callGeminiAuto(key, `${COACH_SYSTEM_PROMPT}\nRewrite the following message into natural native-level English with tone "${tone}" (Australian/British workplace standard). Provide only the converted text:\n${input}`);
+          const { text } = await callGeminiAuto(key, `${COACH_SYSTEM_PROMPT}\nRewrite the following message into natural native-level English with tone "${tone}" (Australian/British workplace standard). Provide only the converted text:\n${input}`, 280);
           out.textContent = text || input;
           return;
         } catch (_) {}
@@ -1087,6 +1128,7 @@ Word match score: ${score}%
     // GEMINI AUTO MODEL RESOLVER
     // =========================================================
     let cachedAutoModels = [];
+    const LAST_GOOD_MODEL_KEY = 'ozspeak_last_good_model';
 
     async function resolveLatestGeminiModels(key) {
       if (cachedAutoModels.length > 0) return cachedAutoModels;
@@ -1101,38 +1143,50 @@ Word match score: ${score}%
           if (!name.includes('gemini')) return false;
           return !excluded.some(word => name.includes(word));
         }).map(m => m.name.replace(/^models\//, ''));
-
-        available.sort((a, b) => {
-          const score = (n) => (n.includes('flash') ? 2 : 0) + (n.includes('lite') ? -0.5 : 0);
-          return score(b) - score(a);
-        });
-        cachedAutoModels = available.slice(0, 5);
+        cachedAutoModels = available.sort((a, b) => {
+          const aFlash = a.includes('flash') ? 0 : 1;
+          const bFlash = b.includes('flash') ? 0 : 1;
+          if (aFlash !== bFlash) return aFlash - bFlash;
+          return b.localeCompare(a);
+        }).slice(0, 5);
         return cachedAutoModels;
       } catch (_) {
         return [];
       }
     }
 
-    async function callGeminiAuto(key, prompt) {
+    async function callGeminiAuto(key, prompt, maxOutputTokens = 256) {
       const tried = new Set();
       const errors = [];
-      const firstCandidates = ['gemini-3.8-flash'];
+      const savedModel = localStorage.getItem(LAST_GOOD_MODEL_KEY);
+      const firstCandidates = [savedModel, 'gemini-3.8-flash'].filter(Boolean);
 
       const tryModel = async (model) => {
         if (!model || tried.has(model)) return null;
         tried.add(model);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
         try {
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+            signal: controller.signal,
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { maxOutputTokens }
+            })
           });
           const data = await res.json();
           const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          if (res.ok && text) return { text, modelUsed: model, lastError: '' };
+          if (res.ok && text) {
+            localStorage.setItem(LAST_GOOD_MODEL_KEY, model);
+            return { text, modelUsed: model, lastError: '' };
+          }
           errors.push(`${model}: ${data?.error?.message || `HTTP ${res.status}`}`);
         } catch (e) {
-          errors.push(`${model}: ${e?.message || '通信エラー'}`);
+          errors.push(`${model}: ${e?.name === 'AbortError' ? 'タイムアウト(8秒)' : (e?.message || '通信エラー')}`);
+        } finally {
+          clearTimeout(timer);
         }
         return null;
       };
@@ -1176,8 +1230,8 @@ Word match score: ${score}%
 
       resEl.innerHTML = '⏳ 接続テスト中...';
       cachedAutoModels = [];
-      const { text, modelUsed, lastError } = await callGeminiAuto(key, 'Say OK in one word.');
-
+      localStorage.removeItem(LAST_GOOD_MODEL_KEY);
+      const { text, modelUsed, lastError } = await callGeminiAuto(key, 'Say OK in one word.', 16);
       if (text) {
         resEl.innerHTML = `<span class="font-bold text-eucalyptus">✅ 接続成功！</span>（使用モデル: <code>${escapeHtml(modelUsed)}</code>）`;
         return;
