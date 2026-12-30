@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OzSpeak Studio v3.4 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.8 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,1195 +13,1003 @@
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
-            sand: 'var(--bg-sand)',
-            surface: 'var(--bg-surface)',
-            slateink: 'var(--text-ink)',
-            eucalyptus: { DEFAULT: '#1E5B4C', light: '#2A7562', soft: 'var(--bg-eucalyptus-soft)' },
-            ochre: { DEFAULT: '#C8763C', light: 'var(--bg-ochre-light)', dark: '#9C5422' }
-          },
-          fontFamily: { sans: ['Inter', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Meiryo', 'sans-serif'] }
+            sand: '#FAF8F5',
+            slateink: '#1C2526',
+            eucalyptus: {
+              DEFAULT: '#1F5E5B',
+              light: '#2B7A76',
+              soft: '#EBF4F3'
+            },
+            ochre: {
+              DEFAULT: '#D97706',
+              light: '#FEF3C7',
+              dark: '#92400E'
+            }
+          }
         }
       }
     };
   </script>
   <style>
-    :root {
-      --bg-sand: #F6F4EF;
-      --bg-surface: #FFFFFF;
-      --text-ink: #1C242B;
-      --bg-eucalyptus-soft: #E6F0EC;
-      --bg-ochre-light: #F7EAE0;
-      --border-soft: rgba(28, 36, 43, 0.10);
-    }
-    html[data-theme="dark"] {
-      --bg-sand: #0F1418;
-      --bg-surface: #182026;
-      --text-ink: #F1F5F7;
-      --bg-eucalyptus-soft: #1B3630;
-      --bg-ochre-light: #36251A;
-      --border-soft: rgba(255, 255, 255, 0.10);
-    }
-    html[data-theme="bedtime"] {
-      --bg-sand: #17120E;
-      --bg-surface: #221B15;
-      --text-ink: #F3E6D8;
-      --bg-eucalyptus-soft: #2C261F;
-      --bg-ochre-light: #3A2618;
-      --border-soft: rgba(243, 230, 216, 0.12);
-    }
-    body {
-      background-color: var(--bg-sand);
-      color: var(--text-ink);
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-    .card-surface {
-      background-color: var(--bg-surface);
-      border-color: var(--border-soft);
-    }
+    body { background-color: #FAF8F5; color: #1C2526; font-family: 'Inter', sans-serif; transition: background-color 0.25s ease, color 0.25s ease; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* =========================================================
+       DARK MODE (theme-dark)
+       ========================================================= */
+    body.theme-dark { background-color: #0F172A; color: #F1F5F9; }
+    body.theme-dark .bg-sand,
+    body.theme-dark .bg-sand\/95,
+    body.theme-dark .bg-sand\/70,
+    body.theme-dark .bg-sand\/60,
+    body.theme-dark .bg-sand\/50,
+    body.theme-dark .bg-sand\/40 { background-color: #0F172A !important; }
+    body.theme-dark .bg-white,
+    body.theme-dark .card-surface { background-color: #1E293B !important; border-color: #334155 !important; }
+    body.theme-dark .bg-stone-50,
+    body.theme-dark .bg-stone-100 { background-color: #273549 !important; }
+    body.theme-dark .text-slateink { color: #F8FAFC !important; }
+    body.theme-dark .text-stone-700,
+    body.theme-dark .text-stone-600 { color: #CBD5E1 !important; }
+    body.theme-dark .text-stone-500,
+    body.theme-dark .text-stone-400 { color: #94A3B8 !important; }
+    body.theme-dark .border-stone-200,
+    body.theme-dark .border-stone-200\/90,
+    body.theme-dark .border-stone-200\/80,
+    body.theme-dark .border-stone-200\/70,
+    body.theme-dark .border-stone-100 { border-color: #334155 !important; }
+    body.theme-dark .bg-eucalyptus-soft,
+    body.theme-dark .bg-eucalyptus-soft\/70,
+    body.theme-dark .bg-eucalyptus-soft\/60,
+    body.theme-dark .bg-eucalyptus-soft\/40 { background-color: rgba(45, 212, 191, 0.14) !important; }
+    body.theme-dark .text-eucalyptus { color: #5EEAD4 !important; }
+    body.theme-dark .bg-ochre-light,
+    body.theme-dark .bg-ochre-light\/50 { background-color: rgba(245, 158, 11, 0.18) !important; }
+    body.theme-dark .text-ochre-dark { color: #FCD34D !important; }
+    body.theme-dark textarea,
+    body.theme-dark input,
+    body.theme-dark select { background-color: #0F172A !important; color: #F8FAFC !important; border-color: #334155 !important; }
+
+    /* =========================================================
+       BEDTIME MODE (theme-bedtime: Warm Low-Blue-Light Amber)
+       ========================================================= */
+    body.theme-bedtime { background-color: #16100B; color: #F5E6D3; }
+    body.theme-bedtime .bg-sand,
+    body.theme-bedtime .bg-sand\/95,
+    body.theme-bedtime .bg-sand\/70,
+    body.theme-bedtime .bg-sand\/60,
+    body.theme-bedtime .bg-sand\/50,
+    body.theme-bedtime .bg-sand\/40 { background-color: #16100B !important; }
+    body.theme-bedtime .bg-white,
+    body.theme-bedtime .card-surface { background-color: #231911 !important; border-color: #3E2D20 !important; }
+    body.theme-bedtime .bg-stone-50,
+    body.theme-bedtime .bg-stone-100 { background-color: #2D2016 !important; }
+    body.theme-bedtime .text-slateink { color: #FBEAD6 !important; }
+    body.theme-bedtime .text-stone-700,
+    body.theme-bedtime .text-stone-600 { color: #D8C0A6 !important; }
+    body.theme-bedtime .text-stone-500,
+    body.theme-bedtime .text-stone-400 { color: #A88D73 !important; }
+    body.theme-bedtime .border-stone-200,
+    body.theme-bedtime .border-stone-200\/90,
+    body.theme-bedtime .border-stone-200\/80,
+    body.theme-bedtime .border-stone-200\/70,
+    body.theme-bedtime .border-stone-100 { border-color: #3E2D20 !important; }
+    body.theme-bedtime .bg-eucalyptus { background-color: #B45309 !important; border-color: #B45309 !important; }
+    body.theme-bedtime .bg-eucalyptus-soft,
+    body.theme-bedtime .bg-eucalyptus-soft\/70,
+    body.theme-bedtime .bg-eucalyptus-soft\/60,
+    body.theme-bedtime .bg-eucalyptus-soft\/40 { background-color: rgba(217, 119, 6, 0.16) !important; }
+    body.theme-bedtime .text-eucalyptus { color: #FBBF24 !important; }
+    body.theme-bedtime .bg-ochre-light,
+    body.theme-bedtime .bg-ochre-light\/50 { background-color: rgba(245, 158, 11, 0.2) !important; }
+    body.theme-bedtime .text-ochre-dark { color: #FDE68A !important; }
+    body.theme-bedtime textarea,
+    body.theme-bedtime input,
+    body.theme-bedtime select { background-color: #16100B !important; color: #FBEAD6 !important; border-color: #3E2D20 !important; }
+
+    .card-surface { background-color: #FFFFFF; border-color: #E7E5E4; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen">
+<body class="min-h-screen flex flex-col">
 
-  <!-- トースト通知 -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slateink text-sand text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-300"></div>
-
-  <!-- Gemini AI 設定モーダル -->
-  <div id="aiSettingsModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="card-surface border rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <div class="w-9 h-9 rounded-xl bg-eucalyptus-soft text-eucalyptus flex items-center justify-center">
-            <i data-lucide="sparkles" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="text-sm font-extrabold">本格AIコーチ設定（Gemini）</h3>
-            <p class="text-[11px] opacity-70">キーは端末内（localStorage）にのみ保存されます</p>
-          </div>
-        </div>
-        <button type="button" onclick="closeAiSettings()" class="p-1.5 rounded-full hover:bg-black/5">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div class="space-y-1.5">
-        <label for="geminiApiKeyInput" class="block text-xs font-bold">Gemini API キー</label>
-        <input id="geminiApiKeyInput" type="password" placeholder="AIza..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300/60 bg-transparent text-xs focus:outline-none focus:ring-2 focus:ring-eucalyptus" />
-        <p class="text-[10px] opacity-70 leading-relaxed">
-          未設定でも「単語レベル診断（色分け・短縮形吸収・成長グラフ）」「フレーズ帳」「オフライン変換テンプレ」はそのまま使えます。
-        </p>
-      </div>
-      <div class="flex items-center justify-end gap-2 pt-2">
-        <button type="button" onclick="clearGeminiKey()" class="px-3.5 py-2 rounded-full text-xs font-bold text-rose-500 hover:bg-rose-500/10">削除</button>
-        <button type="button" onclick="saveGeminiKey()" class="px-4 py-2 rounded-full text-xs font-bold bg-eucalyptus text-white hover:bg-eucalyptus-light">保存する</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 1. ランディング画面 -->
-  <section id="landingView" class="min-h-screen flex flex-col">
-    <header class="max-w-5xl w-full mx-auto px-4 py-4 flex items-center justify-between">
+  <!-- =========================================================
+       1. LANDING PAGE
+       ========================================================= -->
+  <div id="landingPage" class="min-h-screen flex flex-col bg-sand">
+    <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-2xl bg-eucalyptus text-white flex items-center justify-center font-extrabold shadow-md">Oz</div>
+        <div class="w-9 h-9 rounded-xl bg-eucalyptus text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="waves" class="w-5 h-5"></i>
+        </div>
         <div class="leading-tight">
           <div class="flex items-center gap-1.5">
             <span class="text-base font-extrabold tracking-tight">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.4</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.8</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70">Australian Native Fluency Engine</span>
         </div>
       </div>
-      <button type="button" onclick="cycleTheme()" class="px-3 py-1.5 rounded-full border border-stone-300/60 text-xs font-bold flex items-center gap-1.5 hover:border-eucalyptus transition-colors">
-        <span id="landingThemeLabel">💻 自動</span>
-      </button>
+
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center bg-white border border-stone-200 rounded-full p-0.5 shadow-sm" role="group" aria-label="テーマ切替">
+          <button type="button" onclick="setThemeMode('auto')" data-theme-btn="auto" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="デバイス設定に自動連動">💻</button>
+          <button type="button" onclick="setThemeMode('light')" data-theme-btn="light" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ライト">☀️</button>
+          <button type="button" onclick="setThemeMode('dark')" data-theme-btn="dark" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ダーク">🌙</button>
+          <button type="button" onclick="setThemeMode('bedtime')" data-theme-btn="bedtime" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="Bedtime（おやすみ）">🕯️</button>
+        </div>
+
+        <button type="button" onclick="enterApp('home')" class="text-xs font-bold px-3.5 py-2 rounded-full bg-white border border-stone-200 text-slateink hover:border-eucalyptus transition-colors shadow-sm">
+          アプリを開く
+        </button>
+      </div>
     </header>
 
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-10 sm:py-16 flex flex-col justify-center gap-10">
       <div class="max-w-2xl space-y-5">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-eucalyptus-soft text-eucalyptus text-xs font-bold">
-          <span>🇦🇺 シャドーイング × 口頭英作文 × AI単語診断 × 実践会話</span>
+          <span>🇦🇺 オーストラリア英語に特化｜現地で本当に通じる1日5分</span>
         </div>
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15]">
-          教科書英語から、<br />
-          <span class="text-eucalyptus">現場で通じるオージー＆<br class="hidden sm:inline" />グローバル英語</span>へ。
+          オーストラリアの現場英語を、<br />
+          <span class="text-eucalyptus">聞き取るだけでなく<br class="hidden sm:inline" />「10秒で口から出る」まで。</span>
         </h1>
         <p class="text-sm sm:text-base opacity-80 leading-relaxed">
-          毎日「<strong>王道2本（仕事＋日常）</strong>」＋「<strong>若者0〜1本（理解専用）</strong>」を、<br />
-          <strong>聞く → 10秒で出す → 自動AI診断＆成長グラフ</strong>の1サイクルで完結。<br />
-          フレーズ帳・AI実践会話・Gmail英文変換まで1つのスタジオに統合。
+          一般的なアメリカ英語教材ではカバーしきれない、<strong>オージー独特の言い回し・短縮表現・リアルな発音（en-AU）</strong>まで深く収録。<br />
+          <strong>「世界共通のビジネス英語」</strong>と<strong>「現地ならではの聞き取り専用表現」</strong>を明確に分けて学べるのが、OzSpeak Studioだけの強みです。<br />
+          毎日のインプットから、会議のファシリ・雑談・メール変換までこれ1つで完結します。
         </p>
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <button type="button" onclick="enterApp('home')" class="px-6 py-3.5 rounded-full bg-eucalyptus text-white font-extrabold text-sm shadow-lg hover:bg-eucalyptus-light transition-all flex items-center gap-2">
-            トレーニングをはじめる
+            <span>トレーニングをはじめる</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
-          <button type="button" onclick="enterApp('practice')" class="px-5 py-3.5 rounded-full card-surface border font-bold text-sm hover:border-eucalyptus transition-all flex items-center gap-2">
+          <button type="button" onclick="enterApp('shadowing')" class="px-5 py-3.5 rounded-full bg-white text-slateink font-bold text-sm border border-stone-200 hover:border-eucalyptus transition-all flex items-center gap-2 shadow-sm">
             <i data-lucide="headphones" class="w-4 h-4 text-eucalyptus"></i>
-            今日の1トレへ直行
+            <span>今日の1トレへ直行</span>
           </button>
         </div>
       </div>
 
       <div class="grid sm:grid-cols-3 gap-4">
-        <div class="card-surface border rounded-2xl p-5 space-y-2 shadow-sm">
-          <div class="w-9 h-9 rounded-xl bg-eucalyptus-soft text-eucalyptus flex items-center justify-center font-bold">🌐</div>
-          <h3 class="text-sm font-extrabold">汎用度バッジで迷わない</h3>
+        <div class="card-surface border rounded-2xl p-5 space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-9 h-9 rounded-xl bg-eucalyptus-soft text-eucalyptus flex items-center justify-center font-bold">⚡</div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">学習サイクル</span>
+          </div>
+          <h3 class="text-sm font-extrabold">王道のトレーニングが1本化</h3>
           <p class="text-xs opacity-75 leading-relaxed">
-            <strong>世界共通 / 英豪寄り / 豪州限定</strong> を切り分け。仕事で安心して使える王道と、聞き取り専用スラングを整理して学べます。
+            <strong>聞く（シャドーイング）→ 10秒で出す（口頭英作文）→ 自動AI診断＆成長グラフ</strong>。効果が出る定番サイクルを毎日5分で回せます。
           </p>
         </div>
-        <div class="card-surface border rounded-2xl p-5 space-y-2 shadow-sm">
-          <div class="w-9 h-9 rounded-xl bg-ochre-light text-ochre-dark flex items-center justify-center font-bold">⚡</div>
-          <h3 class="text-sm font-extrabold">シャドーイング × 口頭英作文</h3>
+        <div class="card-surface border rounded-2xl p-5 space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-9 h-9 rounded-xl bg-ochre-light text-ochre-dark flex items-center justify-center font-bold">🎯</div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ochre-light text-ochre-dark">豪州英語に徹底特化</span>
+          </div>
+          <h3 class="text-sm font-extrabold">オージー特有の表現・発音まで網羅</h3>
           <p class="text-xs opacity-75 leading-relaxed">
-            同じDayの表現を「Step 1: 聞いてマネる」→「Step 2: 10秒タイマーで瞬発アウトプット」で回し、記憶を定着。
+            <code>No worries</code>や<code>arvo</code>など現地のリアルな表現と豪州音声（en-AU）を収録。<strong>「自分で使う王道」と「聞くだけのローカル表現」</strong>を明確に切り分けます。
           </p>
         </div>
-        <div class="card-surface border rounded-2xl p-5 space-y-2 shadow-sm">
-          <div class="w-9 h-9 rounded-xl bg-eucalyptus-soft text-eucalyptus flex items-center justify-center font-bold">📈</div>
-          <h3 class="text-sm font-extrabold">自動AI診断＆成長グラフ</h3>
+        <div class="card-surface border rounded-2xl p-5 space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-9 h-9 rounded-xl bg-eucalyptus-soft text-eucalyptus flex items-center justify-center font-bold">💼</div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus">仕事に直結</span>
+          </div>
+          <h3 class="text-sm font-extrabold">練習から実務までこれ1つ</h3>
           <p class="text-xs opacity-75 leading-relaxed">
-            録音停止で自動診断。直近8回のスコア推移グラフと自己ベスト更新、さらにGemini本格添削にも対応。
+            練習だけでなく、<strong>AI実践会話・フレーズ帳・Gmail英文変換</strong>を同梱。学んだその日に会議やチャットですぐ使えます。
           </p>
         </div>
       </div>
     </main>
-  </section>
+  </div>
 
-  <!-- 2. アプリ本体（5タブ構成） -->
+  <!-- =========================================================
+       2. MAIN APP SHELL (5 TABS)
+       ========================================================= -->
   <div id="appShell" class="hidden min-h-screen flex flex-col">
-    <header class="sticky top-0 z-30 card-surface border-b backdrop-blur-md">
-      <div class="max-w-5xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
-        <button type="button" onclick="switchTab('home')" class="flex items-center gap-2 text-left group shrink-0">
-          <div class="w-8 h-8 rounded-xl bg-eucalyptus text-white flex items-center justify-center font-extrabold text-sm">Oz</div>
-          <div class="leading-tight">
-            <div class="flex items-center gap-1.5">
-              <h1 class="text-sm sm:text-base font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
-              <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.4</span>
+    <header class="sticky top-0 z-30 bg-sand/95 backdrop-blur border-b border-stone-200/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="h-14 flex items-center justify-between gap-2">
+          <button type="button" onclick="switchTab('home')" class="flex items-center gap-2 shrink-0 text-left group" title="ホーム（90日インデックス）を開く">
+            <div class="w-8 h-8 rounded-xl bg-eucalyptus group-hover:bg-eucalyptus-light text-white flex items-center justify-center shadow-sm transition-colors">
+              <i data-lucide="waves" class="w-4 h-4"></i>
             </div>
-            <p class="text-[10px] opacity-60 hidden sm:block">ホーム・90日ロードマップへ</p>
-          </div>
-        </button>
+            <div class="leading-tight">
+              <div class="flex items-center gap-1.5">
+                <h1 class="text-sm sm:text-base font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.8</span>
+              </div>
+              <p class="text-[10px] opacity-60 hidden sm:block">ホーム・90日ロードマップへ</p>
+            </div>
+          </button>
 
-        <div class="flex items-center gap-1.5 sm:gap-2">
-          <div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-full bg-eucalyptus-soft text-eucalyptus text-[11px] font-bold">
-            <span id="headerStreak">🔥 1日連続</span>
-            <span class="opacity-40">|</span>
-            <span id="headerXp">0 XP</span>
+          <div class="flex items-center gap-1.5 sm:gap-2.5">
+            <div class="inline-flex items-center bg-white border border-stone-200/90 rounded-full p-0.5 shadow-sm" role="group" aria-label="画面テーマ切替">
+              <button type="button" onclick="setThemeMode('auto')" data-theme-btn="auto" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="デバイス設定に自動連動">💻</button>
+              <button type="button" onclick="setThemeMode('light')" data-theme-btn="light" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ライトモード">☀️</button>
+              <button type="button" onclick="setThemeMode('dark')" data-theme-btn="dark" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ダークモード">🌙</button>
+              <button type="button" onclick="setThemeMode('bedtime')" data-theme-btn="bedtime" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="Bedtime">🕯️</button>
+            </div>
+
+            <button type="button" onclick="openAiSettings()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-stone-200/90 text-[11px] font-bold text-slateink hover:border-eucalyptus transition-colors shadow-sm" title="AIコーチ設定">
+              <i data-lucide="settings" class="w-3.5 h-3.5 text-eucalyptus"></i>
+              <span class="hidden sm:inline">AI設定</span>
+            </button>
+
+            <button type="button" onclick="showLanding()" class="text-[11px] font-semibold text-stone-500 hover:text-eucalyptus transition-colors hidden md:inline-flex items-center gap-1">
+              <i data-lucide="home" class="w-3.5 h-3.5"></i>
+              <span>トップ</span>
+            </button>
+
+            <div class="flex items-center gap-2 bg-white px-2.5 py-1 rounded-full border border-stone-200/90 shadow-sm">
+              <span class="text-[11px] font-bold text-ochre-dark flex items-center gap-1">
+                <i data-lucide="flame" class="w-3.5 h-3.5 text-ochre"></i>
+                <span id="streakCount">1</span>日
+              </span>
+              <span id="headerXpText" class="text-[10px] font-bold text-stone-500 tabular-nums">0 XP</span>
+            </div>
           </div>
-          <button type="button" onclick="cycleTheme()" title="テーマ切替" class="px-2.5 py-1.5 rounded-full border border-stone-300/60 text-[11px] font-bold hover:border-eucalyptus transition-colors">
-            <span id="appThemeLabel">💻 自動</span>
-          </button>
-          <button type="button" onclick="openAiSettings()" title="Gemini AI設定" class="px-2.5 py-1.5 rounded-full border border-stone-300/60 text-[11px] font-bold hover:border-eucalyptus transition-colors flex items-center gap-1">
-            <i data-lucide="settings" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">AI設定</span>
-          </button>
         </div>
-      </div>
 
-      <!-- 5タブナビ -->
-      <nav class="max-w-5xl mx-auto px-3 sm:px-4 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2">
-        <button type="button" data-tab="home" onclick="switchTab('home')" class="tab-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors">🏠 ホーム</button>
-        <button type="button" data-tab="practice" onclick="switchTab('practice')" class="tab-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors">🎯 今日の1トレ</button>
-        <button type="button" data-tab="phrases" onclick="switchTab('phrases')" class="tab-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors">📚 フレーズ帳</button>
-        <button type="button" data-tab="chat" onclick="switchTab('chat')" class="tab-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors">💬 AI実践会話</button>
-        <button type="button" data-tab="converter" onclick="switchTab('converter')" class="tab-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors">🪄 Gmail・英文変換</button>
-      </nav>
+        <nav class="flex items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar" role="tablist">
+          <button type="button" data-tab="home" onclick="switchTab('home')" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5">
+            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> ホーム
+          </button>
+          <button type="button" data-tab="shadowing" onclick="switchTab('shadowing')" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5">
+            <i data-lucide="headphones" class="w-3.5 h-3.5"></i> 今日の1トレ
+          </button>
+          <button type="button" data-tab="phrases" onclick="switchTab('phrases')" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i> フレーズ帳
+          </button>
+          <button type="button" data-tab="chat" onclick="switchTab('chat')" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5">
+            <i data-lucide="message-square" class="w-3.5 h-3.5"></i> AI実践会話
+          </button>
+          <button type="button" data-tab="converter" onclick="switchTab('converter')" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5">
+            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Gmail・英文変換
+          </button>
+        </nav>
+      </div>
     </header>
 
-    <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-5 space-y-5 pb-14">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
 
-      <!-- TAB 1: ホーム -->
-      <section id="tab-home" class="space-y-5">
-        <div class="card-surface border rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+      <!-- TAB 1: HOME -->
+      <section id="tab-home" class="tab-panel space-y-5">
+        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slateink">今日のセット（Day <span id="homeDayNum">1</span>）</h2>
+              <p class="text-xs text-stone-500">毎日「王道2本（使う）」＋「若者0〜1本（理解専用）」の現実的な構成</p>
+            </div>
+            <div class="inline-flex items-center gap-1 bg-sand rounded-full p-1 border border-stone-200/80">
+              <button type="button" onclick="stepActiveDay(-1)" class="w-7 h-7 rounded-full hover:bg-white text-stone-600 flex items-center justify-center"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <span id="homeDayBadge" class="text-xs font-extrabold text-eucalyptus px-2 tabular-nums">Day 1 / 90</span>
+              <button type="button" onclick="stepActiveDay(1)" class="w-7 h-7 rounded-full hover:bg-white text-stone-600 flex items-center justify-center"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+          <div id="homeTodayCards" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-slateink">90日ロードマップ</h3>
+              <p class="text-xs text-stone-500">タップして過去の復習・先取りへジャンプ</p>
+            </div>
+            <span id="homeProgressLabel" class="text-xs font-bold text-eucalyptus bg-eucalyptus-soft px-2.5 py-1 rounded-full">Day 1 / 90</span>
+          </div>
+          <div id="roadmapGrid" class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-9 gap-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SHADOWING & SPEAKING -->
+      <section id="tab-shadowing" class="tab-panel hidden space-y-5">
+        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span class="text-[11px] font-bold text-eucalyptus">90日ロードマップ（開始日から自動進行）</span>
-              <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5 flex items-center gap-2">
-                <span id="homeDayLabel">Day 1</span>
-                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-ochre-light text-ochre-dark" id="homeMobileStreak">🔥 1日連続</span>
-              </h2>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="shiftDay(-1)" class="px-2.5 py-1.5 rounded-full border border-stone-300/60 text-xs font-bold hover:border-eucalyptus">‹ 前日</button>
-              <button type="button" onclick="shiftDay(1)" class="px-2.5 py-1.5 rounded-full bg-eucalyptus-soft text-eucalyptus text-xs font-bold hover:bg-eucalyptus hover:text-white transition-colors">次のDayへ ›</button>
-            </div>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-[11px] font-bold opacity-75">
-              <span>レッスン完了進捗</span>
-              <span id="homeProgressText">0 / 6 完了</span>
-            </div>
-            <div class="w-full h-2.5 rounded-full bg-stone-200/70 overflow-hidden">
-              <div id="homeProgressBar" class="h-full bg-eucalyptus rounded-full transition-all duration-500" style="width: 0%"></div>
-            </div>
-          </div>
-
-          <div id="homeTodayCards" class="grid sm:grid-cols-3 gap-3 pt-1"></div>
-        </div>
-      </section>
-
-      <!-- TAB 2: 今日の1トレ -->
-      <section id="tab-practice" class="hidden space-y-4">
-        <article class="card-surface border rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span id="lessonDayBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-eucalyptus text-white">Day 1</span>
-              <span id="lessonScopeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full border"></span>
+              <span id="lessonBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-eucalyptus-soft text-eucalyptus">🌐 世界共通</span>
+              <span id="lessonDayTag" class="text-xs font-bold text-stone-500">Day 1</span>
             </div>
-            <div class="inline-flex rounded-full p-1 bg-stone-200/60">
-              <button type="button" id="modeShadowBtn" onclick="setPracticeMode('shadow')" class="px-3 py-1 rounded-full text-[11px] font-extrabold transition-all">Step 1: シャドーイング</button>
-              <button type="button" id="modeOralBtn" onclick="setPracticeMode('oral')" class="px-3 py-1 rounded-full text-[11px] font-extrabold transition-all">Step 2: 口頭英作文</button>
+            <div class="inline-flex bg-sand p-1 rounded-full border border-stone-200/80">
+              <button type="button" id="modeShadowBtn" onclick="setPracticeMode('shadow')" class="px-3 py-1 rounded-full text-xs font-bold transition-all bg-white text-eucalyptus shadow-sm">Step 1: シャドーイング</button>
+              <button type="button" id="modeSpeakBtn" onclick="setPracticeMode('speak')" class="px-3 py-1 rounded-full text-xs font-bold transition-all text-stone-500">Step 2: 口頭英作文</button>
             </div>
           </div>
 
-          <div>
-            <h2 id="lessonTitle" class="text-lg sm:text-xl font-extrabold"></h2>
-            <p id="lessonJp" class="text-sm opacity-80 mt-1 font-medium"></p>
+          <div class="space-y-3 bg-sand/70 rounded-2xl p-4 sm:p-5 border border-stone-200/70">
+            <p id="lessonJp" class="text-sm sm:text-base font-bold text-slateink"></p>
+            <div id="englishRevealBox" class="space-y-2">
+              <p id="lessonEn" class="text-lg sm:text-2xl font-extrabold text-eucalyptus leading-snug"></p>
+              <p id="lessonNote" class="text-xs text-stone-500"></p>
+            </div>
+            <div id="speakTimerBar" class="hidden flex items-center justify-between pt-2">
+              <span class="text-xs font-bold text-ochre-dark">10秒以内に口頭で言ってみよう！</span>
+              <span id="speakTimerCount" class="text-sm font-extrabold text-ochre tabular-nums">10s</span>
+            </div>
           </div>
 
-          <div class="rounded-2xl bg-eucalyptus-soft/50 border border-eucalyptus/20 p-4 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span id="scriptLabel" class="text-[11px] font-extrabold text-eucalyptus">お手本スクリプト</span>
-              <span id="oralTimerBadge" class="hidden text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-ochre text-white tabular-nums">残り 10秒</span>
-            </div>
-            <p id="lessonScript" class="text-base sm:text-lg font-bold leading-relaxed"></p>
-            <button type="button" id="revealOralBtn" onclick="revealOralScript()" class="hidden px-3 py-1.5 rounded-full bg-white text-eucalyptus border border-eucalyptus/30 text-xs font-bold hover:bg-eucalyptus hover:text-white transition-colors">
-              英文を表示して答え合わせ
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="playModelAudio()" class="px-4 py-2.5 rounded-full bg-white border border-stone-200 text-xs font-bold text-slateink hover:border-eucalyptus flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="volume-2" class="w-4 h-4 text-eucalyptus"></i> お手本を聞く
             </button>
-            <p id="lessonTip" class="text-xs opacity-75 pt-1 border-t border-eucalyptus/15"></p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="playCurrentShadow()" class="px-4 py-2 rounded-full bg-eucalyptus text-white text-xs font-extrabold flex items-center gap-1.5 hover:bg-eucalyptus-light transition-colors">
-              <i data-lucide="volume-2" class="w-4 h-4"></i>
-              お手本を聞く
+            <button type="button" id="recordBtn" onclick="toggleRecording()" class="px-5 py-2.5 rounded-full bg-eucalyptus hover:bg-eucalyptus-light text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition-all">
+              <i data-lucide="mic" class="w-4 h-4"></i> <span id="recordBtnLabel">録音スタート</span>
             </button>
-            <div class="inline-flex items-center rounded-full border border-stone-300/60 overflow-hidden text-[11px] font-bold">
-              <button type="button" onclick="setShadowSpeed(0.85)" data-speed="0.85" class="speed-btn px-2.5 py-1.5">0.85x</button>
-              <button type="button" onclick="setShadowSpeed(1.0)" data-speed="1.0" class="speed-btn px-2.5 py-1.5">1.0x</button>
-              <button type="button" onclick="setShadowSpeed(1.25)" data-speed="1.25" class="speed-btn px-2.5 py-1.5">1.25x</button>
-            </div>
-            <button type="button" id="completeLessonBtn" onclick="toggleLessonComplete()" class="ml-auto px-3.5 py-2 rounded-full border border-eucalyptus text-eucalyptus text-xs font-bold hover:bg-eucalyptus hover:text-white transition-colors">
-              ✓ 完了にする
-            </button>
+            <span id="recordStatus" class="text-xs font-semibold text-stone-500">準備OK</span>
           </div>
 
-          <div class="pt-3 border-t border-stone-200/70 space-y-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="recordBtn" onclick="toggleRecording()" class="px-4 py-2.5 rounded-full bg-ochre text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm hover:bg-ochre-dark transition-colors">
-                <i data-lucide="mic" class="w-4 h-4"></i>
-                <span id="recordBtnLabel">録音スタート</span>
+          <div class="space-y-2">
+            <label for="shadowTranscript" class="block text-xs font-bold text-stone-500">あなたの発話（音声認識・手入力修正OK）</label>
+            <textarea id="shadowTranscript" rows="2" placeholder="録音するとここにリアルタイムで文字起こしされます..." class="w-full rounded-2xl border border-stone-200 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-eucalyptus/30"></textarea>
+            <div class="flex justify-end">
+              <button type="button" onclick="runShadowCoach()" class="px-4 py-2 rounded-full bg-slateink text-white text-xs font-bold hover:opacity-90 flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 手動で診断する
               </button>
-              <button type="button" id="playMyVoiceBtn" onclick="playMyVoice()" disabled class="px-3.5 py-2.5 rounded-full border border-stone-300/60 text-xs font-bold disabled:opacity-40 hover:border-eucalyptus transition-colors">
-                ▶ 自分の声
-              </button>
-              <span id="recordStatus" class="text-[11px] font-bold opacity-70"></span>
-            </div>
-
-            <div class="space-y-1.5">
-              <label for="shadowTranscript" class="text-[11px] font-bold opacity-70">音声認識テキスト（直接入力・修正も可）</label>
-              <textarea id="shadowTranscript" rows="2" placeholder="録音すると自動で入ります。または発話した英文を入力..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300/60 bg-transparent text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-eucalyptus"></textarea>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="runShadowCoach()" class="px-4 py-2 rounded-full bg-slateink text-sand text-xs font-extrabold hover:opacity-90 transition-opacity">
-                AI単語診断
-              </button>
-              <button type="button" onclick="runGeminiCoach()" class="px-4 py-2 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/25 text-xs font-extrabold flex items-center gap-1 hover:bg-eucalyptus hover:text-white transition-colors">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                本格AIコーチで添削
-              </button>
-            </div>
-
-            <div id="coachResult" class="hidden rounded-xl bg-white text-slate-900 border border-eucalyptus/25 p-3.5 text-xs space-y-2.5"></div>
-            <div id="scoreHistoryPanel" class="hidden rounded-xl bg-white text-slate-900 border border-stone-200/80 p-3.5 text-xs space-y-2"></div>
-            <div id="geminiCoachResult" class="hidden rounded-xl bg-eucalyptus-soft/50 border border-eucalyptus/30 p-3.5 text-xs space-y-2.5"></div>
-          </div>
-        </article>
-      </section>
-
-      <!-- TAB 3: フレーズ帳 -->
-      <section id="tab-phrases" class="hidden space-y-4">
-        <div class="card-surface border rounded-3xl p-5 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-base font-extrabold">📚 フレーズ帳（通用度フィルタ付き）</h2>
-            <div class="flex flex-wrap items-center gap-1">
-              <button type="button" onclick="setPhraseFilter('all')" data-pf="all" class="pf-btn px-2.5 py-1 rounded-full text-[11px] font-bold">すべて</button>
-              <button type="button" onclick="setPhraseFilter('global')" data-pf="global" class="pf-btn px-2.5 py-1 rounded-full text-[11px] font-bold">🌐 世界共通</button>
-              <button type="button" onclick="setPhraseFilter('ukau')" data-pf="ukau" class="pf-btn px-2.5 py-1 rounded-full text-[11px] font-bold">🇬🇧🇦🇺 英豪寄り</button>
-              <button type="button" onclick="setPhraseFilter('au')" data-pf="au" class="pf-btn px-2.5 py-1 rounded-full text-[11px] font-bold">🇦🇺 豪州限定</button>
             </div>
           </div>
-          <div id="libraryList" class="grid sm:grid-cols-2 gap-3"></div>
+
+          <!-- Coach Result -->
+          <div id="coachResult" class="hidden rounded-2xl border border-stone-200 bg-sand/50 p-4 space-y-3"></div>
+
+          <!-- Gemini Result -->
+          <div id="geminiCoachResult" class="hidden rounded-2xl border border-eucalyptus/30 bg-eucalyptus-soft/40 p-4 space-y-2 text-xs"></div>
+
+          <!-- History Chart (Last 8 Attempts) -->
+          <div class="pt-3 border-t border-stone-100 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold text-slateink">📈 このレッスンの成長推移（直近8回）</h4>
+              <span id="lessonBestBadge" class="text-[11px] font-bold text-eucalyptus"></span>
+            </div>
+            <div id="scoreChart" class="flex items-end gap-2 h-24 pt-2 px-1"></div>
+          </div>
         </div>
       </section>
 
-      <!-- TAB 4: AI実践会話 -->
-      <section id="tab-chat" class="hidden space-y-4">
-        <div class="card-surface border rounded-3xl p-5 shadow-sm space-y-4">
+      <!-- TAB 3: PHRASES -->
+      <section id="tab-phrases" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-base font-extrabold text-slateink">フレーズ帳</h2>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="setPhraseFilter('all')" data-pf="all" class="pf-btn px-3 py-1 rounded-full text-xs font-bold bg-eucalyptus text-white">すべて</button>
+              <button type="button" onclick="setPhraseFilter('global')" data-pf="global" class="pf-btn px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-600">🌐 世界共通</button>
+              <button type="button" onclick="setPhraseFilter('ukau')" data-pf="ukau" class="pf-btn px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-600">🇬🇧🇦🇺 英豪寄り</button>
+              <button type="button" onclick="setPhraseFilter('au')" data-pf="au" class="pf-btn px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-600">🇦🇺 豪州限定</button>
+            </div>
+          </div>
+          <input id="phraseSearch" oninput="renderPhrases()" type="text" placeholder="英語・日本語で検索..." class="w-full rounded-xl border border-stone-200 px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-eucalyptus/30" />
+          <div id="phraseList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: AI PRACTICE CHAT -->
+      <section id="tab-chat" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-extrabold">💬 AI実践会話（ロールプレイ）</h2>
-              <p class="text-[11px] opacity-70">会議ファシリ・雑談をシミュレーション（Gemini未設定でもオフライン応答）</p>
+              <h2 class="text-base font-extrabold text-slateink">AI実践会話（ロールプレイ）</h2>
+              <p class="text-xs text-stone-500">会議ファシリ・雑談など、職場でそのまま使う返しを練習</p>
             </div>
-            <select id="chatScenario" onchange="resetChat()" class="px-3 py-1.5 rounded-full border border-stone-300/60 bg-transparent text-xs font-bold">
-              <option value="meeting">会議の論点整理・ファシリ</option>
-              <option value="coffee">職場のカフェ雑談（オージー風）</option>
-              <option value="feedback">やわらかい改善提案</option>
+            <select id="chatScenario" class="rounded-xl border border-stone-200 px-3 py-1.5 text-xs font-bold">
+              <option value="meeting">会議・ファシリテーション</option>
+              <option value="smalltalk">朝の雑談（オージー職場）</option>
+              <option value="parenting">子育て・学校連絡</option>
             </select>
           </div>
-          <div id="chatMessages" class="rounded-2xl bg-eucalyptus-soft/40 border border-eucalyptus/15 p-3.5 space-y-2.5 max-h-72 overflow-y-auto text-xs"></div>
-          <div class="flex items-center gap-2">
-            <input id="chatInput" type="text" placeholder="英語で返信してみましょう..." onkeydown="if(event.key==='Enter') sendChatMessage()" class="flex-1 px-3.5 py-2.5 rounded-full border border-stone-300/60 bg-transparent text-xs focus:outline-none focus:ring-2 focus:ring-eucalyptus" />
-            <button type="button" onclick="sendChatMessage()" class="px-4 py-2.5 rounded-full bg-eucalyptus text-white text-xs font-extrabold hover:bg-eucalyptus-light">送信</button>
+          <div id="chatLog" class="space-y-3 max-h-72 overflow-y-auto bg-sand/60 rounded-2xl p-4 border border-stone-200/70"></div>
+          <div class="flex gap-2">
+            <input id="chatInput" type="text" placeholder="英語で返信してみよう..." onkeydown="if(event.key==='Enter') sendChat()" class="flex-1 rounded-xl border border-stone-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-eucalyptus/30" />
+            <button type="button" onclick="sendChat()" class="px-5 py-2.5 rounded-xl bg-eucalyptus text-white text-xs font-bold hover:bg-eucalyptus-light">送信</button>
           </div>
         </div>
       </section>
 
-      <!-- TAB 5: Gmail・英文変換 -->
-      <section id="tab-converter" class="hidden space-y-4">
-        <div class="card-surface border rounded-3xl p-5 shadow-sm space-y-4">
-          <div>
-            <h2 class="text-base font-extrabold">🪄 Gmail・英文変換</h2>
-            <p class="text-[11px] opacity-70">日本語の用件やラフな英語を、現場でそのまま送れる表現に変換</p>
+      <!-- TAB 5: GMAIL & EMAIL CONVERTER -->
+      <section id="tab-converter" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-slateink">Gmail・英文変換</h2>
+              <p class="text-xs text-stone-500">日本語の用件やラフな英文を、現場で自然なトーンに変換</p>
+            </div>
+            <select id="convertTone" class="rounded-xl border border-stone-200 px-3 py-1.5 text-xs font-bold">
+              <option value="polite">丁寧（ビジネス標準）</option>
+              <option value="casual">カジュアル（オージー職場）</option>
+              <option value="facili">ファシリ・会議進行</option>
+            </select>
           </div>
-          <textarea id="convInput" rows="3" placeholder="例：明日のミーティング、30分だけ後ろにずらせますか？" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300/60 bg-transparent text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-eucalyptus"></textarea>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="runConverter('polite')" class="px-3.5 py-2 rounded-full bg-eucalyptus text-white text-xs font-bold">丁寧（グローバル）</button>
-            <button type="button" onclick="runConverter('aussie')" class="px-3.5 py-2 rounded-full bg-ochre text-white text-xs font-bold">カジュアル（オージー風）</button>
-            <button type="button" onclick="runConverter('facili')" class="px-3.5 py-2 rounded-full bg-slateink text-sand text-xs font-bold">ファシリ・進行用</button>
-          </div>
-          <div id="convOutput" class="hidden rounded-2xl bg-eucalyptus-soft/50 border border-eucalyptus/25 p-4 text-xs sm:text-sm space-y-2"></div>
+          <textarea id="convertInput" rows="3" placeholder="例：明日の会議、15分遅れるかもしれません。先に進めていてください。" class="w-full rounded-2xl border border-stone-200 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-eucalyptus/30"></textarea>
+          <button type="button" onclick="runConvert()" class="px-5 py-2.5 rounded-full bg-eucalyptus text-white text-xs font-bold hover:bg-eucalyptus-light">変換する</button>
+          <div id="convertOutput" class="hidden rounded-2xl border border-stone-200 bg-sand/60 p-4 text-sm whitespace-pre-wrap leading-relaxed"></div>
         </div>
       </section>
 
     </main>
   </div>
 
+  <!-- AI SETTINGS MODAL -->
+  <div id="aiSettingsModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-stone-200 shadow-xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slateink">⚙️ AIコーチ設定（Gemini API）</h3>
+        <button type="button" onclick="closeAiSettings()" class="text-stone-400 hover:text-slateink font-bold">✕</button>
+      </div>
+      <p class="text-xs text-stone-500 leading-relaxed">
+        Gemini APIキーを設定すると、発話診断・AI実践会話・英文変換で本格的なAIフィードバックが受けられます。キーはあなたの端末（localStorage）にのみ保存されます。
+      </p>
+      <input id="geminiKeyInput" type="password" placeholder="AIza..." class="w-full rounded-xl border border-stone-200 px-3.5 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-eucalyptus/30" />
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeAiSettings()" class="px-4 py-2 rounded-full text-xs font-bold text-stone-500 hover:bg-stone-100">キャンセル</button>
+        <button type="button" onclick="saveAiSettings()" class="px-4 py-2 rounded-full text-xs font-bold bg-eucalyptus text-white hover:bg-eucalyptus-light">保存</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // =========================================================
+    // LESSON DATA
+    // =========================================================
     const LESSONS = [
-      {
-        id: 'l1', catLabel: 'ファシリ', scope: 'global',
-        title: '会議の論点を1分で揃える',
-        jp: '「本題に入る前に、今日のゴールが全員で揃っているか確認させてください。」',
-        script: "Before we dive in, let's make sure we're all on the same page about today's goal.",
-        tip: '💡 before we dive in の "dive in" はつなげて「ダイヴィン」と発音すると自然です。'
-      },
-      {
-        id: 'l2', catLabel: '仕事', scope: 'ukau',
-        title: 'オージー流・やわらかい提案',
-        jp: '「もしかすると、別のやり方で進めることも検討できるかもしれませんね。」',
-        script: "I reckon we could have a crack at a different approach if you're keen.",
-        tip: '💡 reckon（思う）/ have a crack（試してみる）は英豪でよく使われる表現です。'
-      },
-      {
-        id: 'l3', catLabel: '雑談', scope: 'au',
-        title: '週末の調子を聞くカジュアル挨拶',
-        jp: '「今週どうだった？午後からコーヒーでも飲みに行かない？」',
-        script: "How's your week been going? Keen to grab an arvo coffee later?",
-        tip: '💡 arvo は afternoon の豪州スラング（聞き取り専用として覚えておくと便利）。'
-      },
-      {
-        id: 'l4', catLabel: 'ファシリ', scope: 'global',
-        title: '議論が脱線したときに戻す',
-        jp: '「いい指摘ですね。ただ、いったん元のトピックに戻してもいいですか？」',
-        script: "That's a great point. Mind if we park that for a second and circle back to the main topic?",
-        tip: '💡 park that（いったん保留にする）はワークショップ進行の定番フレーズです。'
-      },
-      {
-        id: 'l5', catLabel: '仕事', scope: 'ukau',
-        title: '進捗の認識合わせ',
-        jp: '「念のため、来週のミーティング前に現状を整理しておきましょう。」',
-        script: "Let's sort out the details before next week's catch-up, just to be safe.",
-        tip: '💡 catch-up（短い打ち合わせ・近況確認）は豪州の職場で毎日飛び交います。'
-      },
-      {
-        id: 'l6', catLabel: '雑談', scope: 'au',
-        title: '感謝を軽く伝えるオージー表現',
-        jp: '「すぐに対応してくれて本当にありがとう、助かったよ！」',
-        script: "Cheers heaps for sorting that out so quickly, really appreciate it!",
-        tip: '💡 Cheers heaps（本当にありがとう）は豪州らしい温かみのあるお礼表現です。'
-      }
+      { id: 'd1-1', day: 1, scope: 'global', badge: '🌐 世界共通', jp: 'この前提を踏まえると、まずは優先順位を整理した方が良さそうです。', en: "Given that, let's clarify our priorities first.", note: '議論の土台を揃える万能ファシリ表現。' },
+      { id: 'd1-2', day: 1, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: '承知しました、私の方でうまく進めておきます。', en: "No worries, I'll sort it out on my end.", note: 'オージー職場で頻出の安心感がある返し。' },
+      { id: 'd1-3', day: 1, scope: 'au', badge: '🇦🇺 豪州限定', jp: '今日の午後、ちょっと一息ついてコーヒーでもどう？', en: "Keen for a quick arvo coffee?", note: '聞き取り専用：arvo = afternoon（午後）。' },
+      { id: 'd2-1', day: 2, scope: 'global', badge: '🌐 世界共通', jp: '今の意見、すごく納得感があります。もう少し深掘りできますか？', en: "That makes total sense. Could we unpack that a bit more?", note: '会議で相手の意見を引き出す表現。' },
+      { id: 'd2-2', day: 2, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: 'ちょっと認識を合わせておいてもいいですか？', en: "Just to make sure we're on the same page.", note: '認識ズレを丁寧に防ぐ定番フレーズ。' },
+      { id: 'd2-3', day: 2, scope: 'au', badge: '🇦🇺 豪州限定', jp: '週末はどうだった？ゆっくりできた？', en: "How did you go over the weekend? Pretty chilled?", note: '聞き取り専用：リラックスした雰囲気の雑談。' },
+      { id: 'd3-1', day: 3, scope: 'global', badge: '🌐 世界共通', jp: '時間もあるので、次はアクションアイテムに移りましょう。', en: "Keeping an eye on the time, let's move on to action items.", note: 'ワークショップ進行に必須のフレーズ。' },
+      { id: 'd3-2', day: 3, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: 'もし難しそうなら、遠慮なく声をかけてくださいね。', en: "Feel free to give me a shout if you get stuck.", note: 'チームメンバーへの気遣い表現。' },
+      { id: 'd3-3', day: 3, scope: 'au', badge: '🇦🇺 豪州限定', jp: 'じゃあまた来週ね、お疲れさま！', en: "Catch you next week, mate. Have a good one!", note: '聞き取り専用：職場でもよく聞く別れの挨拶。' }
     ];
 
-    const SCOPE_META = {
-      global: { label: '🌐 世界共通', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-      ukau: { label: '🇬🇧🇦🇺 英豪寄り', cls: 'bg-sky-50 text-sky-700 border-sky-200' },
-      au: { label: '🇦🇺 豪州限定', cls: 'bg-amber-50 text-amber-800 border-amber-200' }
-    };
+    function getLessonsForDay(day) {
+      const exact = LESSONS.filter(l => l.day === day);
+      if (exact.length > 0) return exact;
+      const base = ((day - 1) % 3) + 1;
+      return LESSONS.filter(l => l.day === base).map(l => ({ ...l, id: `d${day}-${l.id}`, day }));
+    }
 
-    const CONTRACTION_MAP = {
-      "i'm": "i am", "we're": "we are", "you're": "you are", "they're": "they are",
-      "let's": "let us", "that's": "that is", "it's": "it is", "how's": "how is",
-      "don't": "do not", "can't": "cannot", "won't": "will not", "gonna": "going to",
-      "wanna": "want to", "today's": "todays", "week's": "weeks"
-    };
-
-    const STORAGE_KEY = 'ozspeak_studio_state_v3';
-    const GEMINI_KEY_STORAGE = 'ozspeak_gemini_api_key';
-    let state = {
-      theme: 'auto',
-      dayNum: 1,
-      currentLessonId: 'l1',
-      practiceMode: 'shadow',
-      shadowSpeed: 1.0,
-      completedIds: [],
-      xp: 0,
-      bestScores: {},
-      scoreHistory: {},
-      streak: 1,
-      startDate: null,
-      lastVisitDate: null
-    };
-
-    let phraseFilter = 'all';
-    let mediaRecorder = null;
-    let recordedChunks = [];
-    let recordedAudioUrl = null;
+    // =========================================================
+    // STATE & STORAGE
+    // =========================================================
+    const STORE_KEY = 'ozspeak_studio_state_v38';
+    let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    if (!state.startDate) state.startDate = new Date().toISOString().slice(0, 10);
+    if (!state.xp) state.xp = 0;
+    if (!state.streak) state.streak = 1;
+    if (!state.theme) state.theme = 'auto';
+    if (!state.history) state.history = {};
+    if (!state.best) state.best = {};
+    if (!state.activeDay) state.activeDay = calcTodayDay();
+    if (!state.activeLessonId) state.activeLessonId = getLessonsForDay(state.activeDay)[0].id;
+    let practiceMode = 'shadow';
+    let speakTimer = null;
     let recognition = null;
     let isRecording = false;
-    let oralTimerId = null;
-
-    function todayStr() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    function diffDays(fromStr, toStr) {
-      const a = new Date(fromStr + 'T00:00:00');
-      const b = new Date(toStr + 'T00:00:00');
-      return Math.floor((b - a) / (1000 * 60 * 60 * 24));
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) state = { ...state, ...JSON.parse(raw) };
-      } catch (_) {}
-      const today = todayStr();
-      if (!state.startDate) {
-        state.startDate = today;
-        state.lastVisitDate = today;
-        state.dayNum = 1;
-        state.streak = 1;
-      } else if (state.lastVisitDate !== today) {
-        state.dayNum = Math.min(90, Math.max(0, diffDays(state.startDate, today)) + 1);
-        state.streak = diffDays(state.lastVisitDate, today) === 1 ? (state.streak || 1) + 1 : 1;
-        state.lastVisitDate = today;
-      }
-      saveState();
-    }
+    let phraseFilter = 'all';
 
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
     }
 
+    function calcTodayDay() {
+      const start = new Date(state.startDate);
+      const now = new Date();
+      const diff = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+      return Math.min(90, Math.max(1, diff + 1));
+    }
+
+    // =========================================================
+    // THEME
+    // =========================================================
     function applyTheme() {
-      let resolved = state.theme;
-      if (state.theme === 'auto') {
-        resolved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      const mode = state.theme || 'auto';
+      document.body.classList.remove('theme-dark', 'theme-bedtime');
+      if (mode === 'dark') document.body.classList.add('theme-dark');
+      else if (mode === 'bedtime') document.body.classList.add('theme-bedtime');
+      else if (mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('theme-dark');
       }
-      document.documentElement.setAttribute('data-theme', resolved);
-      const labelMap = { auto: '💻 自動', light: '☀️ ライト', dark: '🌙 ダーク', bedtime: '🕯️ Bedtime' };
-      const text = labelMap[state.theme] || '💻 自動';
-      document.getElementById('landingThemeLabel').textContent = text;
-      document.getElementById('appThemeLabel').textContent = text;
+      document.querySelectorAll('.theme-pill').forEach(btn => {
+        const active = btn.dataset.themeBtn === mode;
+        btn.classList.toggle('bg-eucalyptus', active);
+        btn.classList.toggle('text-white', active);
+      });
     }
 
-    function cycleTheme() {
-      const order = ['auto', 'light', 'dark', 'bedtime'];
-      state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
+    function setThemeMode(mode) {
+      state.theme = mode;
+      saveState();
       applyTheme();
-      saveState();
     }
 
-    function enterApp(initialTab = 'home') {
-      document.getElementById('landingView').classList.add('hidden');
-      document.getElementById('appShell').classList.remove('hidden');
-      switchTab(initialTab);
-      updateHeaderGamification();
-      renderHome();
-      renderLibrary();
-      resetChat();
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function switchTab(tab) {
-      ['home', 'practice', 'phrases', 'chat', 'converter'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
-      });
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        const active = btn.dataset.tab === tab;
-        btn.classList.toggle('bg-eucalyptus', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('opacity-75', !active);
-      });
-      if (tab === 'practice') renderPractice();
-      if (tab === 'home') renderHome();
-      if (tab === 'phrases') renderLibrary();
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function updateHeaderGamification() {
-      document.getElementById('headerStreak').textContent = `🔥 ${state.streak}日連続`;
-      document.getElementById('headerXp').textContent = `${state.xp} XP`;
-      const ms = document.getElementById('homeMobileStreak');
-      if (ms) ms.textContent = `🔥 ${state.streak}日連続`;
-    }
-
-    function shiftDay(delta) {
-      state.dayNum = Math.max(1, Math.min(90, (state.dayNum || 1) + delta));
-      saveState();
-      renderHome();
-    }
-
-    function getCurrentLesson() {
-      return LESSONS.find(l => l.id === state.currentLessonId) || LESSONS[0];
-    }
-
-    function renderHome() {
-      document.getElementById('homeDayLabel').textContent = `Day ${state.dayNum}`;
-      const doneCount = state.completedIds.length;
-      document.getElementById('homeProgressText').textContent = `${doneCount} / ${LESSONS.length} 完了`;
-      document.getElementById('homeProgressBar').style.width = `${Math.round((doneCount / LESSONS.length) * 100)}%`;
-
-      const startIdx = ((state.dayNum - 1) * 3) % LESSONS.length;
-      const todayItems = [
-        LESSONS[startIdx % LESSONS.length],
-        LESSONS[(startIdx + 1) % LESSONS.length],
-        LESSONS[(startIdx + 2) % LESSONS.length]
-      ];
-
-      document.getElementById('homeTodayCards').innerHTML = todayItems.map((item, i) => {
-        const done = state.completedIds.includes(item.id);
-        const scope = SCOPE_META[item.scope] || SCOPE_META.global;
-        const badgeLabel = i === 0 ? '① 王道・仕事' : (i === 1 ? `② 王道・${item.catLabel}` : '③ 理解専用');
-        const hist = (state.scoreHistory && state.scoreHistory[item.id]) || [];
-        const best = state.bestScores && typeof state.bestScores[item.id] === 'number' ? state.bestScores[item.id] : null;
-        return `
-          <button type="button" onclick="openLesson('${item.id}')" class="text-left p-4 rounded-2xl border ${done ? 'bg-eucalyptus-soft/40 border-eucalyptus/40' : 'border-stone-200/80 hover:border-eucalyptus'} transition-all flex flex-col justify-between gap-2">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-[11px] font-bold ${i === 2 ? 'text-ochre-dark' : 'text-eucalyptus'}">${badgeLabel}</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${scope.cls}">${scope.label}</span>
-            </div>
-            <div class="text-sm font-bold leading-snug">${item.title}</div>
-            <div class="text-[11px] opacity-75 flex items-center justify-between gap-2">
-              <span class="flex items-center gap-1.5 flex-wrap">
-                <span>${done ? '✓ 完了済み' : 'タップして練習'}</span>
-                ${best !== null ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus">ベスト ${best}% (${hist.length}回)</span>` : ''}
-              </span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-eucalyptus shrink-0"></i>
-            </div>
-          </button>
-        `;
-      }).join('');
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function setPhraseFilter(filter) {
-      phraseFilter = filter;
-      renderLibrary();
-    }
-
-    function renderLibrary() {
-      document.querySelectorAll('.pf-btn').forEach(btn => {
-        const active = btn.dataset.pf === phraseFilter;
-        btn.className = `pf-btn px-2.5 py-1 rounded-full text-[11px] font-bold ${active ? 'bg-eucalyptus text-white' : 'border border-stone-300/60 opacity-75'}`;
-      });
-      const filtered = phraseFilter === 'all' ? LESSONS : LESSONS.filter(l => l.scope === phraseFilter);
-      document.getElementById('libraryList').innerHTML = filtered.map(item => {
-        const scope = SCOPE_META[item.scope] || SCOPE_META.global;
-        return `
-          <div class="p-4 rounded-2xl border border-stone-200/80 hover:border-eucalyptus transition-all space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${scope.cls}">${scope.label}</span>
-              <span class="text-[10px] opacity-60">${item.catLabel}</span>
-            </div>
-            <div class="text-sm font-bold">${item.title}</div>
-            <div class="text-xs font-semibold text-eucalyptus">${item.script}</div>
-            <div class="text-[11px] opacity-75">${item.jp}</div>
-            <div class="flex items-center gap-2 pt-1">
-              <button type="button" onclick="speakText('${item.script.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full bg-eucalyptus-soft text-eucalyptus text-[10px] font-bold">▶ 聞く</button>
-              <button type="button" onclick="openLesson('${item.id}')" class="px-2.5 py-1 rounded-full border border-eucalyptus/30 text-eucalyptus text-[10px] font-bold">練習する</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function speakText(text, rate = 1.0) {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.rate = rate;
-      const voices = window.speechSynthesis.getVoices();
-      const au = voices.find(v => v.lang === 'en-AU') || voices.find(v => v.lang.startsWith('en-'));
-      if (au) utter.voice = au;
-      utter.lang = au ? au.lang : 'en-AU';
-      window.speechSynthesis.speak(utter);
-    }
-
-    function openLesson(id) {
-      state.currentLessonId = id;
-      saveState();
-      switchTab('practice');
-    }
-
-    function setPracticeMode(mode) {
-      state.practiceMode = mode;
-      clearInterval(oralTimerId);
-      saveState();
-      renderPractice();
-    }
-
-    function renderPractice() {
-      const lesson = getCurrentLesson();
-      const scope = SCOPE_META[lesson.scope] || SCOPE_META.global;
-      document.getElementById('lessonDayBadge').textContent = `Day ${state.dayNum}`;
-      const sb = document.getElementById('lessonScopeBadge');
-      sb.textContent = scope.label;
-      sb.className = `text-[10px] font-bold px-2 py-0.5 rounded-full border ${scope.cls}`;
-      document.getElementById('lessonTitle').textContent = lesson.title;
-      document.getElementById('lessonJp').textContent = lesson.jp;
-      document.getElementById('lessonTip').textContent = lesson.tip;
-
-      const isOral = state.practiceMode === 'oral';
-      document.getElementById('modeShadowBtn').className = `px-3 py-1 rounded-full text-[11px] font-extrabold transition-all ${!isOral ? 'bg-eucalyptus text-white shadow-sm' : 'opacity-70'}`;
-      document.getElementById('modeOralBtn').className = `px-3 py-1 rounded-full text-[11px] font-extrabold transition-all ${isOral ? 'bg-ochre text-white shadow-sm' : 'opacity-70'}`;
-
-      const scriptEl = document.getElementById('lessonScript');
-      const revealBtn = document.getElementById('revealOralBtn');
-      const timerBadge = document.getElementById('oralTimerBadge');
-      document.getElementById('scriptLabel').textContent = isOral ? '日本語を見て10秒で声に出す' : 'お手本スクリプト';
-
-      if (isOral) {
-        scriptEl.textContent = '（英文は非表示中。声に出してから答え合わせしましょう）';
-        scriptEl.classList.add('opacity-50', 'text-sm');
-        revealBtn.classList.remove('hidden');
-        timerBadge.classList.remove('hidden');
-        startOralTimer();
-      } else {
-        scriptEl.textContent = lesson.script;
-        scriptEl.classList.remove('opacity-50', 'text-sm');
-        revealBtn.classList.add('hidden');
-        timerBadge.classList.add('hidden');
-        clearInterval(oralTimerId);
-      }
-
-      document.querySelectorAll('.speed-btn').forEach(btn => {
-        const active = Number(btn.dataset.speed) === state.shadowSpeed;
-        btn.classList.toggle('bg-eucalyptus', active);
-        btn.classList.toggle('text-white', active);
-      });
-
-      const done = state.completedIds.includes(lesson.id);
-      const cb = document.getElementById('completeLessonBtn');
-      cb.textContent = done ? '✓ 完了済み' : '✓ 完了にする';
-      cb.className = done
-        ? 'ml-auto px-3.5 py-2 rounded-full bg-eucalyptus text-white text-xs font-bold'
-        : 'ml-auto px-3.5 py-2 rounded-full border border-eucalyptus text-eucalyptus text-xs font-bold hover:bg-eucalyptus hover:text-white transition-colors';
-
-      renderScoreHistory();
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function startOralTimer() {
-      clearInterval(oralTimerId);
-      let left = 10;
-      const badge = document.getElementById('oralTimerBadge');
-      badge.textContent = `残り ${left}秒`;
-      oralTimerId = setInterval(() => {
-        left -= 1;
-        if (left <= 0) {
-          clearInterval(oralTimerId);
-          badge.textContent = 'タイムアップ！';
-        } else {
-          badge.textContent = `残り ${left}秒`;
-        }
-      }, 1000);
-    }
-
-    function revealOralScript() {
-      clearInterval(oralTimerId);
-      const lesson = getCurrentLesson();
-      const scriptEl = document.getElementById('lessonScript');
-      scriptEl.textContent = lesson.script;
-      scriptEl.classList.remove('opacity-50', 'text-sm');
-      document.getElementById('revealOralBtn').classList.add('hidden');
-      document.getElementById('oralTimerBadge').classList.add('hidden');
-    }
-
-    function setShadowSpeed(speed) {
-      state.shadowSpeed = speed;
-      saveState();
-      renderPractice();
-    }
-
-    function playCurrentShadow() {
-      speakText(getCurrentLesson().script, state.shadowSpeed || 1.0);
-    }
-
-    function toggleLessonComplete() {
-      const id = getCurrentLesson().id;
-      const idx = state.completedIds.indexOf(id);
-      if (idx === -1) {
-        state.completedIds.push(id);
-        state.xp += 20;
-        showToast('🎉 レッスン完了！ +20 XP');
-      } else {
-        state.completedIds.splice(idx, 1);
-      }
-      saveState();
-      updateHeaderGamification();
-      renderPractice();
-    }
-
-    async function toggleRecording() {
-      const btnLabel = document.getElementById('recordBtnLabel');
-      const status = document.getElementById('recordStatus');
-      const transcriptEl = document.getElementById('shadowTranscript');
-
-      if (isRecording) {
-        isRecording = false;
-        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-          try { mediaRecorder.stop(); } catch (_) {}
-        }
-        if (recognition) {
-          try { recognition.stop(); } catch (_) {}
-        }
-        btnLabel.textContent = '録音スタート';
-        status.textContent = '自動診断中...';
-        setTimeout(() => {
-          runShadowCoach();
-          status.textContent = (transcriptEl.value || '').trim()
-            ? '診断完了'
-            : '録音完了（文字起こしなし・下に直接入力もOK）';
-        }, 900);
-        return;
-      }
-
-      transcriptEl.value = '';
-      document.getElementById('coachResult').classList.add('hidden');
-      document.getElementById('geminiCoachResult').classList.add('hidden');
-      document.getElementById('playMyVoiceBtn').disabled = true;
-      if (recordedAudioUrl) {
-        URL.revokeObjectURL(recordedAudioUrl);
-        recordedAudioUrl = null;
-      }
-
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      let speechStarted = false;
-      let recorderStarted = false;
-
-      // 1. まず音声認識（SpeechRecognition）を安全に起動
-      if (SpeechRec) {
-        try {
-          recognition = new SpeechRec();
-          recognition.lang = 'en-AU';
-          recognition.continuous = true;
-          recognition.interimResults = true;
-          recognition.onresult = e => {
-            let finalText = '';
-            for (let i = 0; i < e.results.length; i++) {
-              finalText += e.results[i][0].transcript + ' ';
-            }
-            transcriptEl.value = finalText.trim();
-          };
-          recognition.onerror = e => {
-            const err = e && e.error;
-            if (err === 'not-allowed' || err === 'service-not-allowed') {
-              status.textContent = '⚠️ マイク許可がオフです（ブラウザ設定で許可してください）';
-            } else if (err === 'no-speech') {
-              status.textContent = '声が入っていません。少し大きめに話してみてください';
-            } else if (err === 'network') {
-              status.textContent = '⚠️ 音声認識の通信エラーです';
-            } else {
-              status.textContent = '音声認識が不安定です（録音は継続中）';
-            }
-          };
-          recognition.start();
-          speechStarted = true;
-        } catch (_) {
-          speechStarted = false;
-        }
-      }
-
-      // 2. 自分の声の録音（MediaRecorder）を別枠で起動（競合しても音声認識は活かす）
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({
-            audio: { noiseSuppression: true, echoCancellation: true, autoGainControl: true }
-          });
-          recordedChunks = [];
-          mediaRecorder = new MediaRecorder(stream);
-          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
-          mediaRecorder.onstop = () => {
-            const blob = new Blob(recordedChunks, { type: recordedChunks[0]?.type || 'audio/webm' });
-            recordedAudioUrl = URL.createObjectURL(blob);
-            document.getElementById('playMyVoiceBtn').disabled = false;
-            stream.getTracks().forEach(t => t.stop());
-          };
-          mediaRecorder.start();
-          recorderStarted = true;
-        } catch (err) {
-          if (!speechStarted) {
-            showToast('マイクの使用が許可されていません');
-            status.textContent = '⚠️ マイク許可を確認してください（設定 → サイトの設定 → マイク）';
-            return;
-          }
-        }
-      }
-
-      if (!speechStarted && !recorderStarted) {
-        showToast('このブラウザはマイク録音・音声認識に対応していません');
-        status.textContent = 'Safari / Chrome 最新版でお試しください';
-        return;
-      }
-
-      isRecording = true;
-      btnLabel.textContent = '停止して自動診断';
-      status.textContent = speechStarted ? '● 録音＆文字起こし中...' : '● 録音中（文字起こし非対応）...';
-    }
-
-    function playMyVoice() {
-      if (!recordedAudioUrl) return;
-      new Audio(recordedAudioUrl).play();
-    }
-
-    function normalizeText(str) {
-      let s = (str || '').toLowerCase().replace(/[’]/g, "'");
-      Object.entries(CONTRACTION_MAP).forEach(([k, v]) => {
-        s = s.replace(new RegExp(`\\b${k}\\b`, 'g'), v);
-      });
-      return s;
-    }
-
-    function cleanWord(w) {
-      return w.toLowerCase().replace(/[^a-z0-9]/g, '');
-    }
-
-    function runShadowCoach() {
-      const lesson = getCurrentLesson();
-      const target = lesson.script;
-      const actual = (document.getElementById('shadowTranscript').value || '').trim();
-      const box = document.getElementById('coachResult');
-      box.classList.remove('hidden');
-
-      if (!actual) {
-        box.innerHTML = `
-          <div class="space-y-2">
-            <div class="font-bold text-ochre-dark">音声の文字起こしが空でした（スマホの環境によってはマイク認識が走らないことがあります）。</div>
-            <p class="text-stone-600">下のテキスト欄に直接入力するか、まずは動作確認用にサンプル文を入れて診断を試してみてください。</p>
-            <button type="button" onclick="document.getElementById('shadowTranscript').value = getCurrentLesson().script; runShadowCoach();" class="px-3 py-1.5 rounded-full bg-eucalyptus text-white font-bold text-[11px]">
-              お手本を入れて診断を試す
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      const normActual = normalizeText(actual);
-      const aSet = new Set(normActual.split(/\s+/).map(cleanWord).filter(Boolean));
-      const tokens = target.split(/\s+/);
-
-      let total = 0, hit = 0;
-      const missedWords = [];
-      const highlighted = tokens.map(tok => {
-        const expanded = normalizeText(tok).split(/\s+/).map(cleanWord).filter(Boolean);
-        if (!expanded.length) return tok;
-        total += 1;
-        const ok = expanded.every(e => aSet.has(e));
-        if (ok) {
-          hit += 1;
-          return `<span class="px-1 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">${tok}</span>`;
-        }
-        missedWords.push(tok.replace(/[^a-zA-Z0-9'-]/g, ''));
-        return `<span class="px-1 py-0.5 rounded bg-rose-100 text-rose-700 font-bold underline decoration-rose-400 decoration-2">${tok}</span>`;
-      }).join(' ');
-
-      const score = total ? Math.round((hit / total) * 100) : 0;
-      if (!state.bestScores) state.bestScores = {};
-      if (!state.scoreHistory) state.scoreHistory = {};
-      if (!Array.isArray(state.scoreHistory[lesson.id])) state.scoreHistory[lesson.id] = [];
-      state.scoreHistory[lesson.id].push({ score, mode: state.practiceMode || 'shadow', at: new Date().toISOString() });
-      if (state.scoreHistory[lesson.id].length > 10) state.scoreHistory[lesson.id] = state.scoreHistory[lesson.id].slice(-10);
-
-      const prevBest = typeof state.bestScores[lesson.id] === 'number' ? state.bestScores[lesson.id] : null;
-      let xpGain = 5;
-      let growthBadge = '';
-      if (prevBest === null) {
-        state.bestScores[lesson.id] = score;
-        growthBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus">✨ 初回記録！ +${xpGain} XP</span>`;
-      } else if (score > prevBest) {
-        const diff = score - prevBest;
-        state.bestScores[lesson.id] = score;
-        xpGain = 15;
-        growthBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ochre-light text-ochre-dark">🏆 自己ベスト更新 (+${diff}%)！ +${xpGain} XP</span>`;
-      } else {
-        growthBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">自己ベスト ${prevBest}% / +${xpGain} XP</span>`;
-      }
-
-      state.xp += xpGain;
-      updateHeaderGamification();
-      saveState();
-      renderScoreHistory();
-      renderHome();
-
-      let rank = 'A・とても自然！', badgeCls = 'bg-emerald-100 text-emerald-800';
-      let advice = '完璧に近いです！次は 1.25x で音の連結を意識して挑戦しましょう。';
-      if (score < 60) {
-        rank = 'C・まずはゆっくり';
-        badgeCls = 'bg-rose-100 text-rose-700';
-        advice = 'まずは 0.85x で赤い単語の音を耳に入れてから、もう一度録音してみましょう。';
-      } else if (score < 85) {
-        rank = 'B・あと少し！';
-        badgeCls = 'bg-amber-100 text-amber-800';
-        advice = 'よく言えています！赤い単語の「つながり（リンキング）」を意識してもう1回録音しましょう。';
-      }
-
-      const focusWord = missedWords.find(w => w.length >= 4) || missedWords[0];
-      const focusTip = focusWord
-        ? `<div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-[11px] text-amber-900 font-semibold">🎯 <strong>今日ここだけ直せばOK：</strong> 「<span class="underline">${focusWord}</span>」を口に出してから通しで言いましょう！</div>`
-        : `<div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-[11px] text-emerald-800 font-semibold">🌟 全単語クリア！ネイティブらしいリズムで言えています。</div>`;
-
-      box.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-extrabold text-eucalyptus">AI単語レベル診断</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${rank}</span>
-            ${growthBadge}
-          </div>
-          <span class="text-sm font-extrabold tabular-nums">一致率 ${score}%</span>
-        </div>
-        <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
-          <div class="h-full ${score >= 85 ? 'bg-emerald-500' : (score >= 60 ? 'bg-amber-500' : 'bg-rose-500')} rounded-full transition-all duration-500" style="width:${score}%"></div>
-        </div>
-        ${focusTip}
-        <div class="rounded-xl bg-stone-50 p-3 border border-stone-200 leading-relaxed text-xs sm:text-sm">${highlighted}</div>
-        <p class="text-stone-700 leading-relaxed">${advice}</p>
-        <div class="flex flex-wrap items-center gap-2 pt-1">
-          <button type="button" onclick="setShadowSpeed(0.85); playCurrentShadow();" class="px-3 py-1.5 rounded-full bg-eucalyptus-soft text-eucalyptus font-bold text-[11px]">0.85xで聞き直す</button>
-          <button type="button" onclick="toggleRecording()" class="px-3 py-1.5 rounded-full bg-stone-100 text-stone-800 font-bold text-[11px]">もう一度録音</button>
-        </div>
-      `;
-    }
-
-    function renderScoreHistory() {
-      const panel = document.getElementById('scoreHistoryPanel');
-      if (!panel) return;
-      const lesson = getCurrentLesson();
-      const hist = (state.scoreHistory && state.scoreHistory[lesson.id]) || [];
-      if (!hist.length) {
-        panel.classList.add('hidden');
-        panel.innerHTML = '';
-        return;
-      }
-      panel.classList.remove('hidden');
-      const recent = hist.slice(-8);
-      const best = Math.max(...recent.map(h => h.score));
-      const bars = recent.map((h, i) => {
-        const isLast = i === recent.length - 1;
-        const barColor = h.score >= 85 ? 'bg-emerald-500' : (h.score >= 60 ? 'bg-amber-500' : 'bg-rose-400');
-        return `
-          <div class="flex-1 flex flex-col items-center gap-1 min-w-[26px]">
-            <span class="text-[10px] font-bold ${isLast ? 'text-eucalyptus' : 'text-stone-500'} tabular-nums">${h.score}%</span>
-            <div class="w-full h-14 bg-stone-100 rounded-lg flex items-end overflow-hidden p-0.5">
-              <div class="w-full rounded-md ${barColor} ${isLast ? 'ring-2 ring-eucalyptus/40' : 'opacity-80'} transition-all duration-500" style="height:${Math.max(10, h.score)}%"></div>
-            </div>
-            <span class="text-[9px] text-stone-400">${h.mode === 'oral' ? '英作' : 'ｼｬﾄﾞ'}</span>
-          </div>
-        `;
-      }).join('');
-
-      panel.innerHTML = `
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-extrabold flex items-center gap-1.5">📈 このレッスンの成長推移</span>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus">挑戦 ${hist.length}回・最高 ${best}%</span>
-        </div>
-        <div class="flex items-end gap-1.5 pt-1">${bars}</div>
-      `;
-    }
-
-    // AI実践会話
-    let chatHistory = [];
-    function resetChat() {
-      const scenario = document.getElementById('chatScenario').value;
-      const openers = {
-        meeting: "Hey team, thanks for joining! Before we dive in, what's the main goal you'd like to align on today?",
-        coffee: "Hey! How's your week been going? Keen to grab an arvo coffee after this?",
-        feedback: "I've been looking at the draft. Do you reckon we should try a slightly simpler approach?"
-      };
-      chatHistory = [{ role: 'ai', text: openers[scenario] || openers.meeting }];
-      renderChat();
-    }
-    function renderChat() {
-      const box = document.getElementById('chatMessages');
-      box.innerHTML = chatHistory.map(m => `
-        <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
-          <div class="max-w-[85%] px-3.5 py-2 rounded-2xl ${m.role === 'user' ? 'bg-eucalyptus text-white' : 'bg-white text-slate-900 border border-stone-200'}">
-            ${m.text}
-          </div>
-        </div>
-      `).join('');
-      box.scrollTop = box.scrollHeight;
-    }
-    async function sendChatMessage() {
-      const input = document.getElementById('chatInput');
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = '';
-      chatHistory.push({ role: 'user', text });
-      renderChat();
-
-      const apiKey = localStorage.getItem(GEMINI_KEY_STORAGE);
-      if (apiKey) {
-        try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: `You are a friendly Australian colleague. Reply naturally in 1-2 short sentences to: "${text}"` }] }]
-            })
-          });
-          const data = await res.json();
-          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Sounds good! Let's sort that out together.";
-          chatHistory.push({ role: 'ai', text: reply });
-          renderChat();
-          return;
-        } catch (_) {}
-      }
-      setTimeout(() => {
-        chatHistory.push({ role: 'ai', text: "Fair enough! That makes a lot of sense. Shall we circle back on that in our next catch-up?" });
-        renderChat();
-      }, 350);
-    }
-
-    // Gmail・英文変換
-    async function runConverter(tone) {
-      const input = document.getElementById('convInput').value.trim();
-      const out = document.getElementById('convOutput');
-      if (!input) { showToast('変換したい文章を入力してください'); return; }
-      out.classList.remove('hidden');
-      out.innerHTML = `<div class="font-bold text-eucalyptus">変換中...</div>`;
-
-      const apiKey = localStorage.getItem(GEMINI_KEY_STORAGE);
-      const toneLabel = { polite: '丁寧なグローバルビジネス英語', aussie: '自然でカジュアルなオージー風英語', facili: '会議・ワークショップ進行用の英語' }[tone];
-      if (apiKey) {
-        try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: `次の日本語を「${toneLabel}」のメール/チャット文に変換してください。英文と日本語解説を簡潔に出力してください。\n入力: ${input}` }] }]
-            })
-          });
-          const data = await res.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          if (text) {
-            out.innerHTML = `<div class="font-extrabold text-eucalyptus">${toneLabel}</div><div class="whitespace-pre-wrap leading-relaxed">${text}</div>`;
-            return;
-          }
-        } catch (_) {}
-      }
-
-      const fallback = {
-        polite: "Would it be possible to push back tomorrow's meeting by 30 minutes? Apologies for the short notice.",
-        aussie: "Hey! Any chance we could bump tomorrow's catch-up back by half an hour? Cheers!",
-        facili: "Mind if we shift the start time by 30 minutes so everyone can join comfortably?"
-      }[tone];
-      out.innerHTML = `
-        <div class="font-extrabold text-eucalyptus">${toneLabel}（オフライン定番例）</div>
-        <div class="font-semibold">${fallback}</div>
-        <div class="text-[11px] opacity-70">※ 右上の「AI設定」でGemini APIキーを登録すると、入力文に合わせて毎回リアルタイム変換されます。</div>
-      `;
-    }
-
-    // Gemini 設定モーダル & 本格コーチ
-    function openAiSettings() {
-      document.getElementById('geminiApiKeyInput').value = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
-      document.getElementById('aiSettingsModal').classList.remove('hidden');
-      if (window.lucide) lucide.createIcons();
-    }
-    function closeAiSettings() {
-      document.getElementById('aiSettingsModal').classList.add('hidden');
-    }
-    function saveGeminiKey() {
-      const k = document.getElementById('geminiApiKeyInput').value.trim();
-      if (!k) { showToast('APIキーを入力してください'); return; }
-      localStorage.setItem(GEMINI_KEY_STORAGE, k);
-      closeAiSettings();
-      showToast('✨ Gemini APIキーを端末に保存しました');
-    }
-    function clearGeminiKey() {
-      localStorage.removeItem(GEMINI_KEY_STORAGE);
-      document.getElementById('geminiApiKeyInput').value = '';
-      showToast('APIキーを削除しました');
-    }
-
-    async function runGeminiCoach() {
-      const apiKey = localStorage.getItem(GEMINI_KEY_STORAGE);
-      const out = document.getElementById('geminiCoachResult');
-      if (!apiKey) {
-        openAiSettings();
-        showToast('右上のAI設定からGemini APIキーを入力してください');
-        return;
-      }
-      const actual = (document.getElementById('shadowTranscript').value || '').trim();
-      if (!actual) {
-        showToast('先に録音または英文の入力をしてください');
-        return;
-      }
-      out.classList.remove('hidden');
-      out.innerHTML = `<div class="font-bold text-eucalyptus">✨ AIコーチが添削中...</div>`;
-      const lesson = getCurrentLesson();
-      const prompt = `あなたはオーストラリア英語とビジネスファシリテーションのコーチです。以下を比較して日本語で簡潔にフィードバックしてください。
-お手本: "${lesson.script}"
-学習者の発話: "${actual}"
-出力形式（箇条書き）:
-・良かった点
-・より自然な表現・言い換え
-・発音/リズムのコツ`;
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-        });
-        const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '応答を取得できませんでした。キーをご確認ください。';
-        state.xp += 10;
-        updateHeaderGamification();
-        saveState();
-        out.innerHTML = `<div class="font-extrabold text-eucalyptus">✨ 本格AIコーチ添削 (+10 XP)</div><div class="whitespace-pre-wrap leading-relaxed">${text}</div>`;
-      } catch (_) {
-        out.innerHTML = `<div class="text-rose-600 font-bold">通信エラーが発生しました。APIキーやネットワークを確認してください。</div>`;
-      }
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('opacity-0', 'pointer-events-none');
-      setTimeout(() => t.classList.add('opacity-0', 'pointer-events-none'), 2600);
-    }
-
-    loadState();
-    applyTheme();
     if (window.matchMedia) {
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
         if (state.theme === 'auto') applyTheme();
       });
     }
-    if (window.lucide) lucide.createIcons();
+
+    // =========================================================
+    // NAVIGATION
+    // =========================================================
+    function enterApp(tab = 'home') {
+      document.getElementById('landingPage').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      switchTab(tab);
+      renderHeader();
+    }
+
+    function showLanding() {
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('landingPage').classList.remove('hidden');
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.classList.toggle('bg-eucalyptus', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('text-stone-600', !active);
+        b.classList.toggle('hover:bg-stone-100', !active);
+      });
+
+      if (tab === 'home') renderHome();
+      if (tab === 'shadowing') renderLesson();
+      if (tab === 'phrases') renderPhrases();
+      if (tab === 'chat') initChat();
+      lucide.createIcons();
+    }
+
+    function renderHeader() {
+      document.getElementById('streakCount').textContent = state.streak;
+      document.getElementById('headerXpText').textContent = `${state.xp} XP`;
+    }
+
+    // =========================================================
+    // TAB 1: HOME
+    // =========================================================
+    function stepActiveDay(delta) {
+      state.activeDay = Math.min(90, Math.max(1, state.activeDay + delta));
+      state.activeLessonId = getLessonsForDay(state.activeDay)[0].id;
+      saveState();
+      renderHome();
+    }
+
+    function renderHome() {
+      const d = state.activeDay;
+      document.getElementById('homeDayNum').textContent = d;
+      document.getElementById('homeDayBadge').textContent = `Day ${d} / 90`;
+      document.getElementById('homeProgressLabel').textContent = `Day ${d} / 90`;
+
+      const cards = document.getElementById('homeTodayCards');
+      const items = getLessonsForDay(d);
+      cards.innerHTML = items.map(item => {
+        const hist = state.history[item.id] || [];
+        const best = state.best[item.id] || 0;
+        const badgeHtml = hist.length > 0
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus">ベスト ${best}% (${hist.length}回)</span>`
+          : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-stone-500">未挑戦</span>`;
+        return `
+          <button type="button" onclick="openLesson('${item.id}')" class="text-left p-4 rounded-2xl border border-stone-200 hover:border-eucalyptus bg-sand/40 transition-all space-y-2 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold text-stone-500">${item.badge}</span>
+                ${badgeHtml}
+              </div>
+              <p class="text-xs font-bold text-slateink line-clamp-2">${item.jp}</p>
+            </div>
+            <p class="text-[11px] font-semibold text-eucalyptus truncate">${item.en}</p>
+          </button>
+        `;
+      }).join('');
+
+      const grid = document.getElementById('roadmapGrid');
+      let html = '';
+      for (let i = 1; i <= 90; i++) {
+        const active = i === d;
+        html += `<button type="button" onclick="jumpToDay(${i})" class="py-1.5 rounded-xl text-[11px] font-bold border transition-all ${active ? 'bg-eucalyptus text-white border-eucalyptus' : 'bg-white text-stone-600 border-stone-200 hover:border-eucalyptus'}">D${i}</button>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function jumpToDay(d) {
+      state.activeDay = d;
+      state.activeLessonId = getLessonsForDay(d)[0].id;
+      saveState();
+      renderHome();
+    }
+
+    function openLesson(id) {
+      state.activeLessonId = id;
+      saveState();
+      switchTab('shadowing');
+    }
+
+    // =========================================================
+    // TAB 2: SHADOWING & SPEAKING
+    // =========================================================
+    function getActiveLesson() {
+      const items = getLessonsForDay(state.activeDay);
+      return items.find(i => i.id === state.activeLessonId) || items[0];
+    }
+
+    function setPracticeMode(mode) {
+      practiceMode = mode;
+      const sBtn = document.getElementById('modeShadowBtn');
+      const kBtn = document.getElementById('modeSpeakBtn');
+      if (mode === 'shadow') {
+        sBtn.className = 'px-3 py-1 rounded-full text-xs font-bold transition-all bg-white text-eucalyptus shadow-sm';
+        kBtn.className = 'px-3 py-1 rounded-full text-xs font-bold transition-all text-stone-500';
+      } else {
+        kBtn.className = 'px-3 py-1 rounded-full text-xs font-bold transition-all bg-white text-eucalyptus shadow-sm';
+        sBtn.className = 'px-3 py-1 rounded-full text-xs font-bold transition-all text-stone-500';
+      }
+      renderLesson();
+    }
+
+    function renderLesson() {
+      const lesson = getActiveLesson();
+      document.getElementById('lessonBadge').textContent = lesson.badge;
+      document.getElementById('lessonDayTag').textContent = `Day ${lesson.day}`;
+      document.getElementById('lessonJp').textContent = lesson.jp;
+      document.getElementById('lessonEn').textContent = lesson.en;
+      document.getElementById('lessonNote').textContent = lesson.note;
+
+      const revealBox = document.getElementById('englishRevealBox');
+      const timerBar = document.getElementById('speakTimerBar');
+      clearInterval(speakTimer);
+      if (practiceMode === 'speak') {
+        revealBox.classList.add('hidden');
+        timerBar.classList.remove('hidden');
+        let sec = 10;
+        document.getElementById('speakTimerCount').textContent = `${sec}s`;
+        speakTimer = setInterval(() => {
+          sec--;
+          document.getElementById('speakTimerCount').textContent = sec > 0 ? `${sec}s` : 'GO!';
+          if (sec <= 0) clearInterval(speakTimer);
+        }, 1000);
+      } else {
+        revealBox.classList.remove('hidden');
+        timerBar.classList.add('hidden');
+      }
+
+      document.getElementById('shadowTranscript').value = '';
+      document.getElementById('coachResult').classList.add('hidden');
+      document.getElementById('geminiCoachResult').classList.add('hidden');
+      renderScoreChart(lesson.id);
+    }
+
+    function playModelAudio() {
+      const lesson = getActiveLesson();
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(lesson.en);
+      u.lang = 'en-AU';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/i'm/g, 'i am')
+        .replace(/let's/g, 'let us')
+        .replace(/i'll/g, 'i will')
+        .replace(/we're/g, 'we are')
+        .replace(/[^a-z0-9\s]/g, '')
+        .trim();
+    }
+
+    function toggleRecording() {
+      const status = document.getElementById('recordStatus');
+      const label = document.getElementById('recordBtnLabel');
+      const transcriptEl = document.getElementById('shadowTranscript');
+
+      if (isRecording) {
+        isRecording = false;
+        label.textContent = '録音スタート';
+        if (recognition) {
+          try { recognition.stop(); } catch (_) {}
+        }
+        status.textContent = '停止しました。診断中...';
+        setTimeout(() => runShadowCoach(), 700);
+        return;
+      }
+
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        status.textContent = '⚠️ このブラウザは音声認識に非対応です（手入力で診断できます）';
+        return;
+      }
+
+      // Reset current attempt UI (history chart stays intact)
+      transcriptEl.value = '';
+      document.getElementById('coachResult').classList.add('hidden');
+      document.getElementById('geminiCoachResult').classList.add('hidden');
+
+      try {
+        recognition = new SR();
+        recognition.lang = 'en-AU';
+        recognition.interimResults = true;
+        recognition.continuous = true;
+
+        recognition.onstart = () => {
+          isRecording = true;
+          label.textContent = '停止して診断';
+          status.textContent = '🎙️ 聞き取り中...';
+        };
+        recognition.onresult = (event) => {
+          let text = '';
+          for (let i = 0; i < event.results.length; i++) {
+            text += event.results[i][0].transcript + ' ';
+          }
+          transcriptEl.value = text.trim();
+        };
+        recognition.onerror = (event) => {
+          if (event.error === 'not-allowed') status.textContent = '⚠️ マイク許可がオフになっています';
+          else if (event.error === 'no-speech') status.textContent = '⚠️ 音声が聞き取れませんでした';
+          else if (event.error === 'network') status.textContent = '⚠️ 通信エラーが発生しました';
+          else status.textContent = `⚠️ 音声認識エラー: ${event.error}`;
+          isRecording = false;
+          label.textContent = '録音スタート';
+        };
+        recognition.onend = () => {
+          if (isRecording) {
+            isRecording = false;
+            label.textContent = '録音スタート';
+            status.textContent = '自動診断中...';
+            setTimeout(() => runShadowCoach(), 500);
+          }
+        };
+        recognition.start();
+      } catch (e) {
+        status.textContent = '⚠️ マイク起動に失敗しました';
+      }
+    }
+
+    function runShadowCoach() {
+      const lesson = getActiveLesson();
+      const spokenRaw = document.getElementById('shadowTranscript').value.trim();
+      const resultEl = document.getElementById('coachResult');
+      const status = document.getElementById('recordStatus');
+
+      if (!spokenRaw) {
+        status.textContent = '発話が空のため診断できませんでした';
+        return;
+      }
+
+      const targetWords = normalizeText(lesson.en).split(/\s+/).filter(Boolean);
+      const spokenWords = new Set(normalizeText(spokenRaw).split(/\s+/).filter(Boolean));
+
+      let matched = 0;
+      const tokens = targetWords.map(w => {
+        const ok = spokenWords.has(w);
+        if (ok) matched++;
+        return `<span class="inline-block px-1.5 py-0.5 rounded-md text-xs font-bold mr-1 mb-1 ${ok ? 'bg-eucalyptus-soft text-eucalyptus' : 'bg-red-100 text-red-700'}">${w}</span>`;
+      });
+
+      const score = Math.round((matched / Math.max(1, targetWords.length)) * 100);
+      const prevBest = state.best[lesson.id] || 0;
+      let xpGain = 10;
+      if (score > prevBest) {
+        state.best[lesson.id] = score;
+        xpGain += 15;
+      }
+      state.xp += xpGain;
+      if (!state.history[lesson.id]) state.history[lesson.id] = [];
+      state.history[lesson.id].push({ score, mode: practiceMode === 'speak' ? '英作' : 'ｼｬﾄﾞ' });
+      if (state.history[lesson.id].length > 8) state.history[lesson.id].shift();
+      saveState();
+      renderHeader();
+
+      document.getElementById('englishRevealBox').classList.remove('hidden');
+      resultEl.classList.remove('hidden');
+      resultEl.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-extrabold text-slateink">診断スコア：<span class="text-eucalyptus text-lg">${score}%</span></span>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-ochre-light text-ochre-dark">+${xpGain} XP</span>
+        </div>
+        <div class="flex flex-wrap">${tokens.join('')}</div>
+        <p class="text-xs text-stone-600">${score >= 80 ? 'とても自然です！次のレッスンや口頭英作文に進みましょう。' : '赤い単語を意識して、もう1回だけゆっくり言ってみましょう。'}</p>
+      `;
+      status.textContent = '診断完了';
+      renderScoreChart(lesson.id);
+      runGeminiFeedbackIfEnabled(lesson, spokenRaw, score);
+    }
+
+    function renderScoreChart(lessonId) {
+      const chart = document.getElementById('scoreChart');
+      const bestBadge = document.getElementById('lessonBestBadge');
+      const hist = state.history[lessonId] || [];
+      const best = state.best[lessonId] || 0;
+      bestBadge.textContent = hist.length ? `自己ベスト ${best}%` : '';
+
+      if (hist.length === 0) {
+        chart.innerHTML = `<p class="text-xs text-stone-400">まだ記録がありません。録音して診断すると推移が表示されます。</p>`;
+        return;
+      }
+
+      chart.innerHTML = hist.map(h => `
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <span class="text-[10px] font-bold text-stone-500 tabular-nums">${h.score}</span>
+          <div class="w-full max-w-[32px] rounded-t-lg bg-eucalyptus/85 transition-all" style="height:${Math.max(8, Math.round(h.score * 0.6))}px"></div>
+          <span class="text-[9px] font-bold text-stone-400">${h.mode}</span>
+        </div>
+      `).join('');
+    }
+
+    async function runGeminiFeedbackIfEnabled(lesson, spokenRaw, score) {
+      const key = localStorage.getItem('ozspeak_gemini_key');
+      const box = document.getElementById('geminiCoachResult');
+      if (!key) return;
+      box.classList.remove('hidden');
+      box.innerHTML = '✨ AIコーチがフィードバックを作成中...';
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `You are a concise Australian English coach. Target: "${lesson.en}". Learner said: "${spokenRaw}". Score: ${score}%. Give 1 brief practical tip in Japanese (under 80 chars).` }] }]
+          })
+        });
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'フィードバックを取得できませんでした。';
+        box.innerHTML = `<p class="font-bold text-eucalyptus">✨ AIコーチのひとこと</p><p class="text-slateink">${text}</p>`;
+      } catch (_) {
+        box.innerHTML = '⚠️ AIフィードバックの取得に失敗しました。';
+      }
+    }
+
+    // =========================================================
+    // TAB 3: PHRASES
+    // =========================================================
+    function setPhraseFilter(f) {
+      phraseFilter = f;
+      document.querySelectorAll('.pf-btn').forEach(b => {
+        const active = b.dataset.pf === f;
+        b.className = `pf-btn px-3 py-1 rounded-full text-xs font-bold ${active ? 'bg-eucalyptus text-white' : 'bg-stone-100 text-stone-600'}`;
+      });
+      renderPhrases();
+    }
+
+    function renderPhrases() {
+      const q = (document.getElementById('phraseSearch').value || '').toLowerCase();
+      const list = document.getElementById('phraseList');
+      const filtered = LESSONS.filter(l => {
+        const matchScope = phraseFilter === 'all' || l.scope === phraseFilter;
+        const matchQ = !q || l.en.toLowerCase().includes(q) || l.jp.includes(q);
+        return matchScope && matchQ;
+      });
+      list.innerHTML = filtered.map(l => `
+        <div class="p-4 rounded-2xl border border-stone-200 bg-sand/40 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold text-stone-500">${l.badge}</span>
+            <button type="button" onclick="openLessonFromPhrase('${l.id}', ${l.day})" class="text-[11px] font-bold text-eucalyptus hover:underline">練習する →</button>
+          </div>
+          <p class="text-sm font-extrabold text-slateink">${l.en}</p>
+          <p class="text-xs text-stone-600">${l.jp}</p>
+        </div>
+      `).join('') || `<p class="text-xs text-stone-400">一致するフレーズがありません。</p>`;
+    }
+
+    function openLessonFromPhrase(id, day) {
+      state.activeDay = day;
+      state.activeLessonId = id;
+      saveState();
+      switchTab('shadowing');
+    }
+
+    // =========================================================
+    // TAB 4: AI CHAT
+    // =========================================================
+    function initChat() {
+      const log = document.getElementById('chatLog');
+      if (!log.innerHTML.trim()) {
+        log.innerHTML = `<div class="bg-white border border-stone-200 rounded-2xl p-3 text-xs max-w-[85%]"><strong>Partner:</strong> Hey, ready to kick things off? What should we focus on first?</div>`;
+      }
+    }
+
+    async function sendChat() {
+      const input = document.getElementById('chatInput');
+      const log = document.getElementById('chatLog');
+      const msg = input.value.trim();
+      if (!msg) return;
+      input.value = '';
+      log.innerHTML += `<div class="ml-auto bg-eucalyptus text-white rounded-2xl p-3 text-xs max-w-[85%]">${msg}</div>`;
+      const key = localStorage.getItem('ozspeak_gemini_key');
+      let reply = "No worries! That sounds like a solid plan. Let's align on the next step.";
+      if (key) {
+        try {
+          const scenario = document.getElementById('chatScenario').value;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `Roleplay scenario: ${scenario} in an Australian workplace. Reply naturally in 1-2 short English sentences to: "${msg}"` }] }]
+            })
+          });
+          const data = await res.json();
+          reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || reply;
+        } catch (_) {}
+      }
+      log.innerHTML += `<div class="bg-white border border-stone-200 rounded-2xl p-3 text-xs max-w-[85%]"><strong>Partner:</strong> ${reply}</div>`;
+      log.scrollTop = log.scrollHeight;
+    }
+
+    // =========================================================
+    // TAB 5: CONVERTER
+    // =========================================================
+    async function runConvert() {
+      const input = document.getElementById('convertInput').value.trim();
+      const tone = document.getElementById('convertTone').value;
+      const out = document.getElementById('convertOutput');
+      if (!input) return;
+      out.classList.remove('hidden');
+      out.textContent = '変換中...';
+
+      const key = localStorage.getItem('ozspeak_gemini_key');
+      if (key) {
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `Rewrite the following message into natural English with tone "${tone}" (for an Australian/global workplace). Provide only the converted text:\n${input}` }] }]
+            })
+          });
+          const data = await res.json();
+          out.textContent = data?.candidates?.[0]?.content?.parts?.[0]?.text || input;
+          return;
+        } catch (_) {}
+      }
+
+      const templates = {
+        polite: `Hi team,\n\nJust a quick heads-up regarding: ${input}\nPlease feel free to go ahead in the meantime.\n\nBest regards,`,
+        casual: `Hey team,\n\nQuick heads-up — ${input}\nNo worries if you want to kick off without me!\n\nCheers,`,
+        facili: `Thanks everyone. Keeping an eye on the time regarding: ${input} Let's align on the key priorities first.`
+      };
+      out.textContent = templates[tone] || templates.polite;
+    }
+
+    // =========================================================
+    // AI SETTINGS MODAL
+    // =========================================================
+    function openAiSettings() {
+      document.getElementById('geminiKeyInput').value = localStorage.getItem('ozspeak_gemini_key') || '';
+      document.getElementById('aiSettingsModal').classList.remove('hidden');
+    }
+
+    function closeAiSettings() {
+      document.getElementById('aiSettingsModal').classList.add('hidden');
+    }
+
+    function saveAiSettings() {
+      const val = document.getElementById('geminiKeyInput').value.trim();
+      if (val) localStorage.setItem('ozspeak_gemini_key', val);
+      else localStorage.removeItem('ozspeak_gemini_key');
+      closeAiSettings();
+    }
+
+    // INIT
+    applyTheme();
+    lucide.createIcons();
   </script>
 </body>
 </html>
