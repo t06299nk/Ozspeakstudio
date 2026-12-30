@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OzSpeak Studio v3.18.6 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.19 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -159,7 +159,7 @@
         <div class="leading-tight min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.18.6</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.19</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70 truncate">Australian Native Fluency Engine</span>
         </div>
@@ -305,7 +305,7 @@
             <div class="leading-tight shrink-0">
               <div class="flex items-center gap-1.5">
                 <h1 class="text-sm sm:text-base font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
-                <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.18.6</span>
+                <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.19</span>
               </div>
               <p class="text-[10px] opacity-60 hidden sm:block">ホーム・90日ロードマップへ</p>
             </div>
@@ -1750,8 +1750,17 @@ Word match score: ${score}%
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // Firebase 初期化用変数とヘルパー
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCG13jXtVMIUpsPyNhuOHsOHy0l9XwGcto",
+      authDomain: "ozspeak-studio.firebaseapp.com",
+      projectId: "ozspeak-studio",
+      storageBucket: "ozspeak-studio.firebasestorage.app",
+      messagingSenderId: "509179561329",
+      appId: "1:509179561329:web:ad306f2d0ec51c27e722d0",
+      measurementId: "G-Y5Q40LGTEL"
+    };
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'ozspeak-studio';
-    const hasFirebaseConfig = typeof __firebase_config !== 'undefined' && Boolean(__firebase_config);
+    const hasFirebaseConfig = true;
     let auth = null;
     let db = null;
     let currentUser = null;
@@ -1977,7 +1986,9 @@ Word match score: ${score}%
 
     if (hasFirebaseConfig) {
       try {
-        const firebaseConfig = JSON.parse(__firebase_config);
+        const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+          ? JSON.parse(__firebase_config)
+          : DEFAULT_FIREBASE_CONFIG;
         const app = initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = getFirestore(app);
