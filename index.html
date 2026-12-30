@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OzSpeak Studio v3.11.3 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.14 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -136,7 +136,7 @@
         <div class="leading-tight">
           <div class="flex items-center gap-1.5">
             <span class="text-base font-extrabold tracking-tight">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.11.3</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.14</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70">Australian Native Fluency Engine</span>
         </div>
@@ -231,7 +231,7 @@
             <div class="leading-tight">
               <div class="flex items-center gap-1.5">
                 <h1 class="text-sm sm:text-base font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.11.3</span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.14</span>
               </div>
               <p class="text-[10px] opacity-60 hidden sm:block">ホーム・90日ロードマップへ</p>
             </div>
@@ -288,101 +288,46 @@
     <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 pb-24 md:pb-6 space-y-5">
       <!-- TAB 1: HOME -->
       <section id="tab-home" class="tab-panel space-y-5">
-        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-4">
+        <!-- DASHBOARD & LEVEL CARD -->
+        <div id="dashboardCard" class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-slateink">Day <span id="homeDayNum">1</span> のトレーニング</h2>
-              <p class="text-xs text-stone-500">タップして「今日の1トレ」へ移動</p>
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-eucalyptus-soft text-eucalyptus flex items-center justify-center font-extrabold text-sm border border-eucalyptus/20" id="dashLevelBadge">Lv.1</div>
+              <div>
+                <p class="text-[11px] font-bold text-stone-500">現在のランク</p>
+                <h2 class="text-base sm:text-lg font-extrabold text-slateink" id="dashRankTitle">Starter</h2>
+              </div>
             </div>
-            <div class="inline-flex items-center gap-1 bg-sand rounded-full p-1 border border-stone-200/80">
-              <button type="button" onclick="stepActiveDay(-1)" class="w-7 h-7 rounded-full hover:bg-white text-stone-600 flex items-center justify-center"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-              <span id="homeDayBadge" class="text-xs font-extrabold text-eucalyptus px-2 tabular-nums">Day 1 / 90</span>
-              <button type="button" onclick="stepActiveDay(1)" class="w-7 h-7 rounded-full hover:bg-white text-stone-600 flex items-center justify-center"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
-            </div>
-          </div>
-          <div id="homeTodayCards" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
-        </div>
-
-        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
-            <div>
-              <h3 class="text-sm sm:text-base font-extrabold text-slateink">90日ロードマップ</h3>
-              <p class="text-xs text-stone-500">タップして過去の復習・先取りへジャンプ</p>
-            </div>
-            <span id="homeProgressLabel" class="text-xs font-bold text-eucalyptus bg-eucalyptus-soft px-2.5 py-1 rounded-full">Day 1 / 90</span>
-          </div>
-          <div id="roadmapGrid" class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-9 gap-2"></div>
-        </div>
-      </section>
-
-      <!-- TAB 2: SHADOWING & SPEAKING -->
-      <section id="tab-shadowing" class="tab-panel hidden space-y-5">
-        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-              <span id="lessonBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-eucalyptus-soft text-eucalyptus">🌐 世界共通</span>
-              <span id="lessonDayTag" class="text-xs font-bold text-stone-500">Day 1</span>
-            </div>
-            <div class="inline-flex bg-sand p-1 rounded-full border border-stone-200/80">
-              <button type="button" id="modeShadowBtn" onclick="setPracticeMode('shadow')" class="px-3 py-1 rounded-full text-xs font-bold transition-all bg-white text-eucalyptus shadow-sm">Step 1: シャドーイング</button>
-              <button type="button" id="modeSpeakBtn" onclick="setPracticeMode('speak')" class="px-3 py-1 rounded-full text-xs font-bold transition-all text-stone-500">Step 2: 口頭英作文</button>
+            <div class="text-right">
+              <p class="text-[11px] font-bold text-stone-500">次のレベルまで</p>
+              <p class="text-xs font-extrabold text-eucalyptus tabular-nums" id="dashNextXp">あと 100 XP</p>
             </div>
           </div>
 
-          <div class="space-y-3 bg-sand/70 rounded-2xl p-4 sm:p-5 border border-stone-200/70">
-            <p id="lessonJp" class="text-sm sm:text-base font-bold text-slateink"></p>
-            <div id="englishRevealBox" class="space-y-2">
-              <p id="lessonEn" class="text-lg sm:text-2xl font-extrabold text-eucalyptus leading-snug"></p>
-              <p id="lessonNote" class="text-xs text-stone-500"></p>
-            </div>
-            <div id="speakTimerBar" class="hidden flex items-center justify-between pt-2">
-              <span class="text-xs font-bold text-ochre-dark">10秒以内に、自分の英語で言ってみよう！（お手本通りでなくてOK）</span>
-              <span id="speakTimerCount" class="text-sm font-extrabold text-ochre tabular-nums">10s</span>
-            </div>
+          <div class="w-full h-2.5 rounded-full bg-stone-100 overflow-hidden">
+            <div id="dashLevelBar" class="h-full rounded-full bg-eucalyptus transition-all duration-300" style="width: 0%"></div>
           </div>
 
-          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
-            <button type="button" onclick="playModelAudio()" class="col-span-2 sm:col-span-1 justify-center px-4 py-3 sm:py-2.5 rounded-full bg-white border border-stone-200 text-xs font-bold text-slateink hover:border-eucalyptus flex items-center gap-1.5 shadow-sm">
-              <i data-lucide="volume-2" class="w-4 h-4 text-eucalyptus"></i> お手本を聞く
-            </button>
-            <button type="button" id="recordBtn" onclick="toggleRecording()" class="justify-center px-4 sm:px-5 py-3 sm:py-2.5 rounded-full bg-eucalyptus hover:bg-eucalyptus-light text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition-all">
-              <i data-lucide="mic" class="w-4 h-4"></i> <span id="recordBtnLabel">録音スタート</span>
-            </button>
-            <button type="button" onclick="triggerAiCoaching()" class="justify-center px-4 py-3 sm:py-2.5 rounded-full bg-ochre-light text-ochre-dark border border-ochre/30 text-xs font-bold flex items-center gap-1.5 shadow-sm hover:opacity-90 transition-all">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AIコーチング
-            </button>
-            <span id="recordStatus" class="col-span-2 sm:col-span-1 text-center sm:text-left text-xs font-semibold text-stone-500">準備OK</span>
-          </div>
-
-          <div class="space-y-2">
-            <label for="shadowTranscript" class="block text-xs font-bold text-stone-500">あなたの発話（音声認識・手入力修正OK）</label>
-            <textarea id="shadowTranscript" rows="2" placeholder="録音するとここにリアルタイムで文字起こしされます..." class="w-full rounded-2xl border border-stone-200 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-eucalyptus/30"></textarea>
-            <div class="flex justify-end">
-              <button type="button" onclick="runShadowCoach()" class="px-4 py-2 rounded-full bg-slateink text-white text-xs font-bold hover:opacity-90 flex items-center gap-1.5">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 手動で診断する
-              </button>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="rounded-2xl bg-sand/70 border border-stone-200/70 p-3">
+              <p class="text-[10px] font-bold text-stone-500">累計XP</p>
+              <p class="text-base font-extrabold text-slateink tabular-nums" id="dashTotalXp">0 XP</p>
             </div>
-          </div>
-
-          <!-- Coach Result -->
-          <div id="coachResult" class="hidden rounded-2xl border border-stone-200 bg-sand/50 p-4 space-y-3"></div>
-
-          <!-- Gemini AI Coach Result -->
-          <div id="geminiCoachResult" class="hidden rounded-2xl border border-eucalyptus/30 bg-eucalyptus-soft/40 p-4 space-y-2.5 text-xs"></div>
-
-          <!-- History Chart (Last 8 Attempts) -->
-          <div class="pt-3 border-t border-stone-100 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h4 class="text-xs font-extrabold text-slateink">📈 このレッスンの成長推移（直近8回）</h4>
-              <span id="lessonBestBadge" class="text-[11px] font-bold text-eucalyptus"></span>
+            <div class="rounded-2xl bg-sand/70 border border-stone-200/70 p-3">
+              <p class="text-[10px] font-bold text-stone-500">連続学習</p>
+              <p class="text-base font-extrabold text-ochre-dark tabular-nums" id="dashStreak">1日</p>
             </div>
-            <div id="scoreChart" class="flex items-end gap-2 h-24 pt-2 px-1"></div>
+            <div class="rounded-2xl bg-sand/70 border border-stone-200/70 p-3">
+              <p class="text-[10px] font-bold text-stone-500">挑戦済みレッスン</p>
+              <p class="text-base font-extrabold text-slateink tabular-nums" id="dashDoneLessons">0 / 270</p>
+            </div>
+            <div class="rounded-2xl bg-sand/70 border border-stone-200/70 p-3">
+              <p class="text-[10px] font-bold text-stone-500">平均ベストスコア</p>
+              <p class="text-base font-extrabold text-eucalyptus tabular-nums" id="dashAvgScore">-</p>
+            </div>
           </div>
         </div>
-      </section>
 
-      <!-- TAB 3: PHRASES -->
-      <section id="tab-phrases" class="tab-panel hidden space-y-4">
         <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h2 class="text-base font-extrabold text-slateink">フレーズ帳</h2>
@@ -401,26 +346,20 @@
       <!-- TAB 4: AI PRACTICE CHAT -->
       <section id="tab-chat" class="tab-panel hidden space-y-4">
         <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
             <div>
-              <h2 class="text-base font-extrabold text-slateink">AI実践会話（ロールプレイ）</h2>
-              <p class="text-xs text-stone-500">会議ファシリ・雑談など、職場でそのまま使う返しを練習</p>
+              <h3 class="text-sm sm:text-base font-extrabold text-slateink">90日ロードマップ</h3>
+              <p class="text-xs text-stone-500">色分けと平均スコアで進捗がひと目で分かります</p>
             </div>
-            <select id="chatScenario" class="rounded-xl border border-stone-200 px-3 py-1.5 text-xs font-bold">
-              <option value="meeting">会議・ファシリテーション</option>
-              <option value="smalltalk">朝の雑談（オージー職場）</option>
-              <option value="parenting">子育て・学校連絡</option>
-            </select>
+            <span id="homeProgressLabel" class="text-xs font-bold text-eucalyptus bg-eucalyptus-soft px-2.5 py-1 rounded-full">Day 1 / 90</span>
           </div>
-          <div id="chatLog" class="space-y-3 max-h-72 overflow-y-auto bg-sand/60 rounded-2xl p-4 border border-stone-200/70"></div>
-          <div class="flex items-center gap-2">
-            <button type="button" id="chatMicBtn" onclick="toggleChatRecording()" class="px-3 py-2.5 rounded-xl bg-white border border-stone-200 text-eucalyptus hover:border-eucalyptus transition-all flex items-center justify-center shrink-0" title="音声入力（en-AU）" aria-label="音声入力">
-              <i data-lucide="mic" class="w-4 h-4"></i>
-            </button>
-            <input id="chatInput" type="text" placeholder="英語で話すか、入力してみよう..." onkeydown="if(event.key==='Enter') sendChat()" class="flex-1 min-w-0 rounded-xl border border-stone-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-eucalyptus/30" />
-            <button type="button" onclick="sendChat()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-eucalyptus text-white text-xs font-bold hover:bg-eucalyptus-light shrink-0">送信</button>
+          <div class="flex flex-wrap items-center gap-3 text-[10px] font-bold text-stone-500">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-white border border-stone-200 inline-block"></span>未挑戦</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-ochre-light border border-ochre/30 inline-block"></span>〜69%</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-eucalyptus-soft border border-eucalyptus/30 inline-block"></span>70〜84%</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-eucalyptus inline-block"></span>85%〜</span>
           </div>
-          <p id="chatMicStatus" class="hidden text-[11px] font-semibold text-stone-500"></p>
+          <div id="roadmapGrid" class="grid grid-cols-5 sm:grid-cols-9 gap-1.5 sm:gap-2"></div>
         </div>
       </section>
 
@@ -499,36 +438,55 @@
 
   <script>
     // =========================================================
-    // AI COACH PERSONA (Native AU/UK-oriented Pro Coach)
-    // =========================================================
-    const COACH_SYSTEM_PROMPT = `あなたは「英語ネイティブ」でありながら、英語を第二言語（ESL）として学び「第一言語（ネイティブ）並みに話したい」と本気で目指す学習者を指導する、英語コーチングのプロフェッショナルです。
-【指導スタイル】
-- 甘やかさず、比較的しっかりと厳しく・正確に評価すること（曖昧な褒め言葉だけで終わらせない）。
-- 一方で、学習者のモチベーションと自信をしっかり引き上げる、前向きで伴走感のある言葉遣いを心がけること。
-【アクセント・表現の軸】
-- 基本はオーストラリア英語（en-AU）をベースにし、イギリス英語（en-GB）の自然な表現・ニュアンスも許容・提案すること。
-【日本人学習者の癖への理解】
-- 日本語からの直訳調、冠詞・前置詞の抜け、単調なリズム、過剰な謝罪（Sorryの多用）や回りくどい表現など、日本人特有の癖を見抜いて具体的に指摘すること。`;
-
-    // =========================================================
-    // LESSON DATA
+    // LESSON DATA (10 Days x 3 = 30 Native-Level Templates)
     // =========================================================
     const LESSONS = [
-      { id: 'd1-1', day: 1, scope: 'global', badge: '🌐 世界共通', jp: 'この前提を踏まえると、まずは優先順位を整理した方が良さそうです。', en: "Given that, let's clarify our priorities first.", note: '議論の土台を揃える万能ファシリ表現。' },
-      { id: 'd1-2', day: 1, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: '承知しました、私の方でうまく進めておきます。', en: "No worries, I'll sort it out on my end.", note: 'オージー職場で頻出の安心感がある返し。' },
-      { id: 'd1-3', day: 1, scope: 'au', badge: '🇦🇺 豪州限定', jp: '今日の午後、ちょっと一息ついてコーヒーでもどう？', en: "Keen for a quick arvo coffee?", note: '聞き取り専用：arvo = afternoon（午後）。' },
-      { id: 'd2-1', day: 2, scope: 'global', badge: '🌐 世界共通', jp: '今の意見、すごく納得感があります。もう少し深掘りできますか？', en: "That makes total sense. Could we unpack that a bit more?", note: '会議で相手の意見を引き出す表現。' },
-      { id: 'd2-2', day: 2, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: 'ちょっと認識を合わせておいてもいいですか？', en: "Just to make sure we're on the same page.", note: '認識ズレを丁寧に防ぐ定番フレーズ。' },
-      { id: 'd2-3', day: 2, scope: 'au', badge: '🇦🇺 豪州限定', jp: '週末はどうだった？ゆっくりできた？', en: "How did you go over the weekend? Pretty chilled?", note: '聞き取り専用：リラックスした雰囲気の雑談。' },
-      { id: 'd3-1', day: 3, scope: 'global', badge: '🌐 世界共通', jp: '時間もあるので、次はアクションアイテムに移りましょう。', en: "Keeping an eye on the time, let's move on to action items.", note: 'ワークショップ進行に必須のフレーズ。' },
-      { id: 'd3-2', day: 3, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: 'もし難しそうなら、遠慮なく声をかけてくださいね。', en: "Feel free to give me a shout if you get stuck.", note: 'チームメンバーへの気遣い表現。' },
-      { id: 'd3-3', day: 3, scope: 'au', badge: '🇦🇺 豪州限定', jp: 'じゃあまた来週ね、お疲れさま！', en: "Catch you next week, mate. Have a good one!", note: '聞き取り専用：職場でもよく聞く別れの挨拶。' }
+      // Day 1
+      { id: 'd1-1', day: 1, scope: 'global', badge: '🌐 世界共通', jp: 'この前提を踏まえると、まずは優先順位を整理した方が良さそうです。そうすれば金曜のクライアント確認の前に予期せぬトラブルを避けられます。', en: "Given that, let's clarify our priorities first, which will help us avoid any last-minute surprises before the client review on Friday.", note: '構文：非制限用法の which（前の文全体を受けて「そうすることで〜」と自然に繋ぐ）。' },
+      { id: 'd1-2', day: 1, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: '承知しました、私の方でうまく進めておきますね。さっき話していた、少し調整が要る部分についても対応しておきます。', en: "No worries, I'll sort it out on my end, including the bit that we mentioned earlier about adjusting the timeline.", note: '構文：the bit that ...（関係代名詞thatで後から詳細を足す）＋ sort out（解決する・整える）。' },
+      { id: 'd1-3', day: 1, scope: 'au', badge: '🇦🇺 豪州限定', jp: '今日の午後、ちょっと一息ついてコーヒーでもどう？ほら、午後の打ち合わせの前ってちょっと一息つきたいじゃないですか。', en: "You know how it gets right before an afternoon meeting — keen for a quick arvo coffee to reset?", note: '構文：You know how ...（ネイティブ頻出の共感・導入構文。arvo = afternoon）。' },
+      // Day 2
+      { id: 'd2-1', day: 2, scope: 'global', badge: '🌐 世界共通', jp: '今の意見、特にスケジュールについて挙げてくれた点にはすごく納得感があります。チームが詰まっている部分をもう少し深掘りできますか？', en: "That makes total sense, especially the point that you raised about the timeline. Could we unpack the part where the team feels blocked?", note: '構文：the point that ...（目的格that）＋ the part where ...（関係副詞where）。' },
+      { id: 'd2-2', day: 2, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: 'ちょっと認識を合わせておいてもいいですか？というのも、みんなが優先すべきことについて少し違う見方をしている気がするんです。', en: "Just to make sure we're on the same page, I get the feeling that everyone might be looking at what we should prioritise a bit differently.", note: '構文：the feeling that ...（同格のthat）＋ what we should ...（名詞節what）。' },
+      { id: 'd2-3', day: 2, scope: 'au', badge: '🇦🇺 豪州限定', jp: '週末はどうだった？ゆっくりできた？一番驚いたのは、月曜の朝なのにみんなすごく元気に見えることだよ。', en: "How did you go over the weekend? Pretty chilled? What surprised me most is how switched-on everyone looks for a Monday morning.", note: '構文：What surprised me most is how ...（What節＋how節で雑談を広げる）。' },
+      // Day 3
+      { id: 'd3-1', day: 3, scope: 'global', badge: '🌐 世界共通', jp: '時間も気になりつつ、次はアクションアイテムに移りましょう。今日決めるべきことが明確なので、来週のミーティングがぐっと楽になります。', en: "Keeping an eye on the time, let's move on to action items, which should make next week's catch-up a lot smoother once we lock in who owns what.", note: '構文：which ...（結果の継ぎ足し）＋ once we lock in who owns what。' },
+      { id: 'd3-2', day: 3, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: 'もし方向性が分からなくなるような場面があったら、一人で抱え込まずにいつでも遠慮なく声をかけてくださいね。', en: "If you ever find yourself in a spot where the direction isn't clear, feel free to give me a shout rather than sitting on it.", note: '構文：in a spot where ...（状況＋where）＋ rather than -ing。' },
+      { id: 'd3-3', day: 3, scope: 'au', badge: '🇦🇺 豪州限定', jp: 'じゃあまた来週ね！来週また話す頃には、このプロジェクトの件ももっとスッキリ見えていると思うよ。お疲れさま！', en: "Catch you next week, mate. By the time we catch up again, we'll have a much clearer picture of where things stand with the project. Have a good one!", note: '構文：By the time ...（〜する頃には）＋ where things stand（状況の把握）。' },
+      // Day 4
+      { id: 'd4-1', day: 4, scope: 'global', badge: '🌐 世界共通', jp: '提案自体は素晴らしいと思うのですが、予算の制約を踏まえると、まずは小規模で試す方が現実的かもしれません。', en: "I really like the idea itself, though given the budget constraints that we're working with, it might be more realistic to pilot it on a smaller scale first.", note: '構文：though given ...（譲歩＋前提）＋ constraints that we are working with。' },
+      { id: 'd4-2', day: 4, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: '私が懸念しているのは、スケジュールを前倒ししたときに品質が落ちてしまうリスクがあるという点です。', en: "The thing that concerns me slightly is the risk that quality could slip if we bring the deadline forward too aggressively.", note: '構文：The thing that ... is the risk that ...（関係代名詞＋同格thatの重ね技）。' },
+      { id: 'd4-3', day: 4, scope: 'au', badge: '🇦🇺 豪州限定', jp: 'ごめん、ちょっとバタバタしてて返事が遅れちゃったんだけど、今週どこかで軽くキャッチアップできる？', en: "Sorry I've been flat out and slow to get back to you — any chance we could have a quick yarn sometime this week?", note: '構文：flat out（超忙しい）＋ any chance we could ...（柔らかい打診）。yarn = 雑談/話。' },
+      // Day 5
+      { id: 'd5-1', day: 5, scope: 'global', badge: '🌐 世界共通', jp: '昨日の議論を振り返ってみると、みんなが同意していたのは、クライアント体験を最優先にすべきだという点でした。', en: "Looking back at yesterday's discussion, the one thing that everyone agreed on was that we need to put the client experience first.", note: '構文：the one thing that ... was that ...（議論をまとめる鉄板の複文）。' },
+      { id: 'd5-2', day: 5, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: '念のため確認ですが、私たちが最終的に目指しているゴールは、このリリースで手戻りを減らすこと、という認識で合っていますか？', en: "Just to double-check, is it fair to say that the main outcome we're aiming for is reducing rework once this rolls out?", note: '構文：is it fair to say that ...（角を立てずに合意確認する高度表現）。' },
+      { id: 'd5-3', day: 5, scope: 'au', badge: '🇦🇺 豪州限定', jp: 'もし今日の夕方までに終わらなくても全然大丈夫だよ、明日また一番に片付ければ問題ないから。', en: "Look, if it doesn't get done by this arvo, no drama at all — we can easily knock it over first thing tomorrow morning.", note: '構文：no drama at all（全然問題ない）＋ knock it over（片付ける）。' },
+      // Day 6
+      { id: 'd6-1', day: 6, scope: 'global', badge: '🌐 世界共通', jp: 'データを見る限り、特に新規ユーザーが離脱しているステップにこそ、私たちが最初に取り組むべき課題がありそうです。', en: "From what the data shows, the step where new users drop off is probably where we should focus our energy first.", note: '構文：From what the data shows（名詞節）＋ the step where ... is where ...。' },
+      { id: 'd6-2', day: 6, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: '彼が言いたいことも分かるんですが、現場で実際に運用するチームの立場からすると、少し負担が大きすぎる気がします。', en: "I see where he's coming from, but from the perspective of the team who actually have to run this day to day, it feels like a bit too much.", note: '構文：I see where he is coming from（理解を示しつつ反論）＋ the team who ...。' },
+      { id: 'd6-3', day: 6, scope: 'au', badge: '🇦🇺 豪州限定', jp: 'いや〜今週も長かったね。金曜の午後っていつも仕事がひと段落するから、ちょっと気が抜けるよね。', en: "You know how Friday afternoons always drag on a bit once everything wraps up? Feels like it's been a massive week, hey.", note: '構文：You know how ...（共感質問）＋ 文末の hey（オージー特有の相槌・同意求め）。' },
+      // Day 7
+      { id: 'd7-1', day: 7, scope: 'global', badge: '🌐 世界共通', jp: '完璧を目指すあまりリリースが遅れるよりは、まずは動くものを出してユーザーからフィードバックを得る方が価値があると思います。', en: "Rather than delaying the launch in the name of perfection, I think it's worth getting something working out there so we can learn from real feedback.", note: '構文：Rather than -ing（対比）＋ it is worth -ing so we can ...。' },
+      { id: 'd7-2', day: 7, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: 'この件については、私たちが気づいていない前提がまだいくつか隠れているかもしれないので、一度関係者全員に聞いてみましょう。', en: "There might be a few assumptions that we haven't spotted yet with this one, so it's probably worth looping everyone in before we commit.", note: '構文：assumptions that we haven\'t spotted yet ＋ looping everyone in（巻き込む）。' },
+      { id: 'd7-3', day: 7, scope: 'au', badge: '🇦🇺 豪州限定', jp: 'おっ、それめちゃくちゃ助かるよ！もし手が空いてるなら、金曜のレビュー前にサッと目を通しておいてもらえると嬉しいな。', en: "Oh, that'd be a massive help, cheers! If you've got a spare minute, would you mind having a quick squiz before Friday's review?", note: '構文：have a quick squiz（サッと目を通す・豪州スラング）。' },
+      // Day 8
+      { id: 'd8-1', day: 8, scope: 'global', badge: '🌐 世界共通', jp: '先ほどの質問にお答えすると、今回このアプローチを選んだ理由は、将来の拡張性と保守のしやすさの両方を満たすからです。', en: "To answer your earlier question, the reason why we went with this approach is that it balances both future scalability and ease of maintenance.", note: '構文：the reason why ... is that ...（論理的に理由を述べる王道フレーム）。' },
+      { id: 'd8-2', day: 8, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: '言い回しは少し柔らかいですが、要するに私たちが確認したいのは、来週までに誰が最終承認をするのかという点です。', en: "To put it simply, what we really need to pin down is who's signing off on this by the time we hit next week.", note: '構文：To put it simply, what we need ... is who ...（間接疑問＋by the time）。' },
+      { id: 'd8-3', day: 8, scope: 'au', badge: '🇦🇺 豪州限定', jp: 'ちょっと外の空気が吸いたいんだけど、ランチ買いに近所のカフェまで一緒に歩く？', en: "I'm keen to stretch my legs for a bit — reckon you want to walk down to the local cafe to grab some brekkie or lunch?", note: '構文：reckon you want to ...（〜したいと思う？豪州特有の会話表現）。' },
+      // Day 9
+      { id: 'd9-1', day: 9, scope: 'global', badge: '🌐 世界共通', jp: 'もちろんリスクがゼロなわけではありませんが、事前に対応策を用意している限り、大きな問題にはならないと考えています。', en: "Even though it's obviously not completely risk-free, I'm confident it won't become a major issue as long as we have a clear fallback plan in place.", note: '構文：Even though ...（譲歩）＋ as long as ...（条件のセット使い）。' },
+      { id: 'd9-2', day: 9, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: 'もしその案で進めるのであれば、あとから混乱が起きないように、変更点をドキュメントに明記しておくのが賢明だと思います。', en: "If we do go down that route, it'd make sense to document the changes clearly so that there's no confusion down the track.", note: '構文：If we do ...（強調のdo）＋ so that ... down the track（後々）。' },
+      { id: 'd9-3', day: 9, scope: 'au', badge: '🇦🇺 豪州限定', jp: 'そのやり方、理にかなってるしすごくシンプルだね！よし、それで進めてみてどうなるか様子を見よう。', en: "That makes heaps of sense and keeps things nice and simple — let's give it a crack and see how we go.", note: '構文：heaps of（たくさんの）＋ give it a crack（やってみる・豪州頻出）。' },
+      // Day 10
+      { id: 'd10-1', day: 10, scope: 'global', badge: '🌐 世界共通', jp: '今日のセッションを締めくくるにあたって、私たちが一番大事にしたいのは、決めたことを小さな一歩からすぐに実行に移すことです。', en: "As we wrap up today's session, the thing I'd love us to walk away with is turning what we agreed on into one small step we can act on straight away.", note: '構文：the thing I would love ... is turning what we agreed on into ...（名詞節＋省略関係代名詞）。' },
+      { id: 'd10-2', day: 10, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: 'これまでみんなが出してくれた意見を整理してみると、私たちが思っていた以上に共通の認識が多いことが分かりますね。', en: "Now that we've pulled together all the feedback that everyone shared, it's clear that we're actually more aligned than we thought.", note: '構文：Now that ...（〜した今となっては）＋ feedback that ... ＋ it is clear that ...。' },
+      { id: 'd10-3', day: 10, scope: 'au', badge: '🇦🇺 豪州限定', jp: '今日ほんとお疲れさま！みんなのおかげで思っていたよりずっと早く終わったよ。いい夜を過ごしてね！', en: "Awesome work today, everyone — thanks to the effort you all put in, we wrapped up way earlier than expected. Have a ripper evening!", note: '構文：the effort (that) you all put in ＋ ripper（最高に良い・豪州スラング）。' }
     ];
 
     function getLessonsForDay(day) {
       const exact = LESSONS.filter(l => l.day === day);
       if (exact.length > 0) return exact;
-      const base = ((day - 1) % 3) + 1;
+      const base = ((day - 1) % 10) + 1;
       return LESSONS.filter(l => l.day === base).map(l => ({ ...l, id: `d${day}-${l.id}`, day }));
     }
 
@@ -649,6 +607,29 @@
       document.getElementById('homeDayBadge').textContent = `Day ${d} / 90`;
       document.getElementById('homeProgressLabel').textContent = `Day ${d} / 90`;
 
+      // Dashboard & Level calculation
+      const xp = state.xp || 0;
+      const level = Math.floor(xp / 100) + 1;
+      const xpInLevel = xp % 100;
+      const ranks = [
+        'Starter', 'Warming Up', 'Local Ear', 'Coffee Chat', 'Mate Speaker',
+        'Team Contributor', 'Office Navigator', 'Workshop Lead', 'Global Bridge', 'Aussie Pro'
+      ];
+      const rankTitle = ranks[Math.min(ranks.length - 1, level - 1)];
+
+      const bestScores = Object.values(state.best || {}).filter(v => typeof v === 'number' && v > 0);
+      const doneCount = bestScores.length;
+      const avgBest = doneCount > 0 ? Math.round(bestScores.reduce((a, b) => a + b, 0) / doneCount) : null;
+
+      document.getElementById('dashLevelBadge').textContent = `Lv.${level}`;
+      document.getElementById('dashRankTitle').textContent = rankTitle;
+      document.getElementById('dashNextXp').textContent = `あと ${100 - xpInLevel} XP`;
+      document.getElementById('dashLevelBar').style.width = `${xpInLevel}%`;
+      document.getElementById('dashTotalXp').textContent = `${xp} XP`;
+      document.getElementById('dashStreak').textContent = `${state.streak || 1}日`;
+      document.getElementById('dashDoneLessons').textContent = `${doneCount} / 270`;
+      document.getElementById('dashAvgScore').textContent = avgBest !== null ? `${avgBest}%` : '-';
+
       const cards = document.getElementById('homeTodayCards');
       const items = getLessonsForDay(d);
       cards.innerHTML = items.map(item => {
@@ -675,7 +656,25 @@
       let html = '';
       for (let i = 1; i <= 90; i++) {
         const active = i === d;
-        html += `<button type="button" onclick="jumpToDay(${i})" class="py-1.5 rounded-xl text-[11px] font-bold border transition-all ${active ? 'bg-eucalyptus text-white border-eucalyptus' : 'bg-white text-stone-600 border-stone-200 hover:border-eucalyptus'}">D${i}</button>`;
+        const dayLessons = getLessonsForDay(i);
+        const dayScores = dayLessons.map(l => state.best[l.id] || 0).filter(s => s > 0);
+        const hasAttempt = dayScores.length > 0;
+        const avgDay = hasAttempt ? Math.round(dayScores.reduce((a, b) => a + b, 0) / dayScores.length) : 0;
+
+        let colorCls = 'bg-white text-stone-600 border-stone-200 hover:border-eucalyptus';
+        if (hasAttempt) {
+          if (avgDay >= 85) colorCls = 'bg-eucalyptus text-white border-eucalyptus';
+          else if (avgDay >= 70) colorCls = 'bg-eucalyptus-soft text-eucalyptus border-eucalyptus/30';
+          else colorCls = 'bg-ochre-light text-ochre-dark border-ochre/30';
+        }
+        const activeCls = active ? 'ring-2 ring-offset-1 ring-eucalyptus font-extrabold' : '';
+
+        html += `
+          <button type="button" onclick="jumpToDay(${i})" class="py-1.5 px-1 rounded-xl text-[10px] font-bold border transition-all flex flex-col items-center justify-center leading-tight ${colorCls} ${activeCls}">
+            <span>D${i}</span>
+            <span class="text-[9px] tabular-nums opacity-85">${hasAttempt ? `${avgDay}%` : '—'}</span>
+          </button>
+        `;
       }
       grid.innerHTML = html;
     }
