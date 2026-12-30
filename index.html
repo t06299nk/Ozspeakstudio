@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OzSpeak Studio v3.9.5 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.10 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -136,7 +136,7 @@
         <div class="leading-tight">
           <div class="flex items-center gap-1.5">
             <span class="text-base font-extrabold tracking-tight">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.9.5</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.10</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70">Australian Native Fluency Engine</span>
         </div>
@@ -231,7 +231,7 @@
             <div class="leading-tight">
               <div class="flex items-center gap-1.5">
                 <h1 class="text-sm sm:text-base font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.9.5</span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.10</span>
               </div>
               <p class="text-[10px] opacity-60 hidden sm:block">ホーム・90日ロードマップへ</p>
             </div>
@@ -365,10 +365,10 @@
             </div>
           </div>
 
-          <!-- Coach Result (Word-level for Shadowing / Communication summary for Speaking) -->
+          <!-- Coach Result -->
           <div id="coachResult" class="hidden rounded-2xl border border-stone-200 bg-sand/50 p-4 space-y-3"></div>
 
-          <!-- Gemini AI Coach Result (Always shown after diagnosis with clear CTA if key missing) -->
+          <!-- Gemini AI Coach Result -->
           <div id="geminiCoachResult" class="hidden rounded-2xl border border-eucalyptus/30 bg-eucalyptus-soft/40 p-4 space-y-2.5 text-xs"></div>
 
           <!-- History Chart (Last 8 Attempts) -->
@@ -452,7 +452,7 @@
         <button type="button" onclick="closeAiSettings()" class="text-stone-400 hover:text-slateink font-bold">✕</button>
       </div>
       <p class="text-xs text-stone-500 leading-relaxed">
-        Gemini APIキーを設定すると、<strong>口頭英作文の意味評価・自然なオージー表現の提案・シャドーイング添削・AI実践会話</strong>がすべて本格AIコーチングに切り替わります。キーはあなたの端末（localStorage）にのみ保存されます。
+        Gemini APIキーを設定すると、<strong>英語ネイティブのプロコーチ（豪州ベース＋英寄り／日本人の癖を熟知）</strong>による、厳しめかつモチベーションが上がる添削が全機能で有効になります。キーはあなたの端末（localStorage）にのみ保存されます。
       </p>
       <input id="geminiKeyInput" type="password" placeholder="AIza..." class="w-full rounded-xl border border-stone-200 px-3.5 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-eucalyptus/30" />
       <div id="aiTestResult" class="hidden rounded-xl border border-stone-200 bg-sand/60 px-3 py-2 text-[11px] leading-relaxed"></div>
@@ -469,6 +469,18 @@
   </div>
 
   <script>
+    // =========================================================
+    // AI COACH PERSONA (Native AU/UK-oriented Pro Coach)
+    // =========================================================
+    const COACH_SYSTEM_PROMPT = `あなたは「英語ネイティブ」でありながら、英語を第二言語（ESL）として学び「第一言語（ネイティブ）並みに話したい」と本気で目指す学習者を指導する、英語コーチングのプロフェッショナルです。
+【指導スタイル】
+- 甘やかさず、比較的しっかりと厳しく・正確に評価すること（曖昧な褒め言葉だけで終わらせない）。
+- 一方で、学習者のモチベーションと自信をしっかり引き上げる、前向きで伴走感のある言葉遣いを心がけること。
+【アクセント・表現の軸】
+- 基本はオーストラリア英語（en-AU）をベースにし、イギリス英語（en-GB）の自然な表現・ニュアンスも許容・提案すること。
+【日本人学習者の癖への理解】
+- 日本語からの直訳調、冠詞・前置詞の抜け、単調なリズム、過剰な謝罪（Sorryの多用）や回りくどい表現など、日本人特有の癖を見抜いて具体的に指摘すること。`;
+
     // =========================================================
     // LESSON DATA
     // =========================================================
@@ -822,7 +834,6 @@
       document.getElementById('englishRevealBox').classList.remove('hidden');
 
       if (practiceMode === 'speak') {
-        // 口頭英作文モード：定型文との単語一致率ではなく「意味が伝わる表現が出たか」を主軸に評価
         const wordCount = spokenRaw.split(/\s+/).filter(Boolean).length;
         const estScore = Math.min(95, Math.max(40, 45 + Math.min(5, wordCount) * 8));
         const xpGain = 15;
@@ -847,7 +858,6 @@
         return;
       }
 
-      // シャドーイングモード：お手本との単語一致率を可視化
       const targetWords = normalizeText(lesson.en).split(/\s+/).filter(Boolean);
       const spokenWords = new Set(normalizeText(spokenRaw).split(/\s+/).filter(Boolean));
 
@@ -918,8 +928,8 @@
             <div>
               <p class="font-bold text-eucalyptus">✨ Gemini AIコーチング（未接続）</p>
               <p class="text-stone-600 mt-0.5">${mode === 'speak'
-                ? '口頭英作文では、APIキーを設定すると「日本語の意味が伝わるか」「より自然なオージー表現」をAIが添削します。'
-                : 'APIキーを設定すると、発話の癖や自然な言い換えをAIがコーチングします。'}</p>
+                ? '口頭英作文では、APIキーを設定すると英語ネイティブのプロコーチが厳密かつ前向きに添削します。'
+                : 'APIキーを設定すると、英語ネイティブのプロコーチが日本人の癖を見抜いて添削します。'}</p>
             </div>
             <button type="button" onclick="openAiSettings()" class="px-3 py-1.5 rounded-full bg-eucalyptus text-white font-bold text-[11px] hover:bg-eucalyptus-light shrink-0">AI設定を開く</button>
           </div>
@@ -929,16 +939,26 @@
 
       box.innerHTML = '✨ Gemini AIコーチが分析中...';
       const prompt = mode === 'speak'
-        ? `You are a friendly Australian English coach evaluating an oral translation exercise (口頭英作文).
+        ? `${COACH_SYSTEM_PROMPT}
+
+今回は「口頭英作文（Step 2）」の評価です。
 Japanese intent: "${lesson.jp}"
 Reference expression (for context only, learner does NOT need to match it word-for-word): "${lesson.en}"
 Learner said: "${spokenRaw}"
 
-Respond in Japanese with this exact concise format:
+Respond in Japanese with this exact concise format (厳密かつ前向きに):
 ・伝わる度：0〜100%（理由ひとこと）
-・良かった点：1行
-・より自然な表現：オージー職場で通じる英語を1つだけ`
-        : `You are a concise Australian English coach. Target: "${lesson.en}". Learner said: "${spokenRaw}". Word match score: ${score}%. Give 1 brief practical tip in Japanese (under 80 chars).`;
+・良かった点：1行（ネイティブに近づいている点）
+・厳しめ指摘：日本人の癖や不自然さがあれば1つ具体的に
+・より自然な表現：豪州/英職場でそのまま通じる英語を1つだけ`
+        : `${COACH_SYSTEM_PROMPT}
+
+今回は「シャドーイング（Step 1）」の評価です。
+Target: "${lesson.en}"
+Learner said: "${spokenRaw}"
+Word match score: ${score}%
+
+厳しくもモチベーションが上がる日本語アドバイスを2行以内で返してください（落とした音・日本人の癖の指摘＋次の一歩）。`;
 
       try {
         const { text, lastError } = await callGeminiAuto(key, prompt);
@@ -1027,7 +1047,7 @@ Respond in Japanese with this exact concise format:
       if (key) {
         try {
           const scenario = document.getElementById('chatScenario').value;
-          const { text } = await callGeminiAuto(key, `Roleplay scenario: ${scenario} in an Australian workplace. Reply naturally in 1-2 short English sentences to: "${msg}"`);
+          const { text } = await callGeminiAuto(key, `${COACH_SYSTEM_PROMPT}\nRoleplay scenario: ${scenario} in an Australian/British-leaning workplace. Reply naturally in 1-2 short English sentences as a native colleague to: "${msg}"`);
           if (text) reply = text;
         } catch (_) {}
       }
@@ -1049,7 +1069,7 @@ Respond in Japanese with this exact concise format:
       const key = localStorage.getItem('ozspeak_gemini_key');
       if (key) {
         try {
-          const { text } = await callGeminiAuto(key, `Rewrite the following message into natural English with tone "${tone}" (for an Australian/global workplace). Provide only the converted text:\n${input}`);
+          const { text } = await callGeminiAuto(key, `${COACH_SYSTEM_PROMPT}\nRewrite the following message into natural native-level English with tone "${tone}" (Australian/British workplace standard). Provide only the converted text:\n${input}`);
           out.textContent = text || input;
           return;
         } catch (_) {}
@@ -1064,7 +1084,7 @@ Respond in Japanese with this exact concise format:
     }
 
     // =========================================================
-    // GEMINI AUTO MODEL RESOLVER (No hardcoded legacy models)
+    // GEMINI AUTO MODEL RESOLVER
     // =========================================================
     let cachedAutoModels = [];
 
@@ -1082,7 +1102,6 @@ Respond in Japanese with this exact concise format:
           return !excluded.some(word => name.includes(word));
         }).map(m => m.name.replace(/^models\//, ''));
 
-        // flash系を優先し、次にpro系を並べて複数候補を返す
         available.sort((a, b) => {
           const score = (n) => (n.includes('flash') ? 2 : 0) + (n.includes('lite') ? -0.5 : 0);
           return score(b) - score(a);
