@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OzSpeak Studio v3.9.2 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.9.4 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -136,7 +136,7 @@
         <div class="leading-tight">
           <div class="flex items-center gap-1.5">
             <span class="text-base font-extrabold tracking-tight">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.9.2</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.9.4</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70">Australian Native Fluency Engine</span>
         </div>
@@ -231,7 +231,7 @@
             <div class="leading-tight">
               <div class="flex items-center gap-1.5">
                 <h1 class="text-sm sm:text-base font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.9.2</span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.9.4</span>
               </div>
               <p class="text-[10px] opacity-60 hidden sm:block">ホーム・90日ロードマップへ</p>
             </div>
@@ -941,24 +941,7 @@ Respond in Japanese with this exact concise format:
         : `You are a concise Australian English coach. Target: "${lesson.en}". Learner said: "${spokenRaw}". Word match score: ${score}%. Give 1 brief practical tip in Japanese (under 80 chars).`;
 
       try {
-        const models = ['gemini-2.0-flash', 'gemini-1.5-flash'];
-        let text = '';
-        let lastError = '';
-
-        for (const model of models) {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-          });
-          const data = await res.json();
-          if (res.ok && data?.candidates?.[0]?.content?.parts?.[0]?.text) {
-            text = data.candidates[0].content.parts[0].text;
-            break;
-          } else {
-            lastError = `${model}: ${data?.error?.message || `HTTP ${res.status}`}`;
-          }
-        }
+        const { text, lastError } = await callGeminiAuto(key, prompt);
 
         if (!text) {
           box.innerHTML = `<p class="font-bold text-red-600">⚠️ Gemini AIの取得に失敗しました</p><p class="text-[11px] text-stone-600 mt-1 break-all">${escapeHtml(lastError)}</p><button type="button" onclick="openAiSettings()" class="mt-2 px-3 py-1 rounded-full bg-eucalyptus text-white font-bold text-[11px]">AI設定を確認</button>`;
@@ -1044,15 +1027,8 @@ Respond in Japanese with this exact concise format:
       if (key) {
         try {
           const scenario = document.getElementById('chatScenario').value;
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: `Roleplay scenario: ${scenario} in an Australian workplace. Reply naturally in 1-2 short English sentences to: "${msg}"` }] }]
-            })
-          });
-          const data = await res.json();
-          reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || reply;
+          const { text } = await callGeminiAuto(key, `Roleplay scenario: ${scenario} in an Australian workplace. Reply naturally in 1-2 short English sentences to: "${msg}"`);
+          if (text) reply = text;
         } catch (_) {}
       }
       log.innerHTML += `<div class="bg-white border border-stone-200 rounded-2xl p-3 text-xs max-w-[85%]"><strong>Partner:</strong> ${escapeHtml(reply)}</div>`;
@@ -1073,15 +1049,8 @@ Respond in Japanese with this exact concise format:
       const key = localStorage.getItem('ozspeak_gemini_key');
       if (key) {
         try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: `Rewrite the following message into natural English with tone "${tone}" (for an Australian/global workplace). Provide only the converted text:\n${input}` }] }]
-            })
-          });
-          const data = await res.json();
-          out.textContent = data?.candidates?.[0]?.content?.parts?.[0]?.text || input;
+          const { text } = await callGeminiAuto(key, `Rewrite the following message into natural English with tone "${tone}" (for an Australian/global workplace). Provide only the converted text:\n${input}`);
+          out.textContent = text || input;
           return;
         } catch (_) {}
       }
@@ -1092,6 +1061,74 @@ Respond in Japanese with this exact concise format:
         facili: `Thanks everyone. Keeping an eye on the time regarding: ${input} Let's align on the key priorities first.`
       };
       out.textContent = templates[tone] || templates.polite;
+    }
+
+    // =========================================================
+    // GEMINI AUTO MODEL RESOLVER (No hardcoded legacy models)
+    // =========================================================
+    let cachedAutoModel = '';
+
+    async function resolveLatestGeminiModel(key) {
+      if (cachedAutoModel) return cachedAutoModel;
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+        if (!res.ok) return '';
+        const data = await res.json();
+        const available = (data.models || []).filter(m =>
+          Array.isArray(m.supportedGenerationMethods) &&
+          m.supportedGenerationMethods.includes('generateContent') &&
+          typeof m.name === 'string' &&
+          m.name.includes('gemini')
+        );
+        if (!available.length) return '';
+        const preferred = available.find(m => m.name.includes('flash')) || available[0];
+        cachedAutoModel = preferred.name.replace(/^models\//, '');
+        return cachedAutoModel;
+      } catch (_) {
+        return '';
+      }
+    }
+
+    async function callGeminiAuto(key, prompt) {
+      const tried = [];
+      const errors = [];
+      const candidates = ['gemini-3.8-flash'];
+
+      for (const model of candidates) {
+        tried.push(model);
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          });
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          if (res.ok && text) return { text, modelUsed: model, lastError: '' };
+          errors.push(`${model}: ${data?.error?.message || `HTTP ${res.status}`}`);
+        } catch (e) {
+          errors.push(`${model}: ${e?.message || '通信エラー'}`);
+        }
+      }
+
+      const detected = await resolveLatestGeminiModel(key);
+      if (detected && !tried.includes(detected)) {
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${detected}:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          });
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          if (res.ok && text) return { text, modelUsed: detected, lastError: '' };
+          errors.push(`${detected}: ${data?.error?.message || `HTTP ${res.status}`}`);
+        } catch (e) {
+          errors.push(`${detected}: ${e?.message || '通信エラー'}`);
+        }
+      }
+
+      return { text: '', modelUsed: '', lastError: errors.join(' / ') };
     }
 
     // =========================================================
@@ -1118,28 +1155,15 @@ Respond in Japanese with this exact concise format:
       }
 
       resEl.innerHTML = '⏳ 接続テスト中...';
-      const models = ['gemini-2.0-flash', 'gemini-1.5-flash'];
-      const errors = [];
+      cachedAutoModel = '';
+      const { text, modelUsed, lastError } = await callGeminiAuto(key, 'Say OK in one word.');
 
-      for (const model of models) {
-        try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: 'Say OK in one word.' }] }] })
-          });
-          const data = await res.json();
-          if (res.ok && data?.candidates?.[0]?.content?.parts?.[0]?.text) {
-            resEl.innerHTML = `<span class="font-bold text-eucalyptus">✅ 接続成功！</span>（使用モデル: <code>${model}</code>）`;
-            return;
-          }
-          errors.push(`${model}: ${data?.error?.message || `HTTP ${res.status}`}`);
-        } catch (e) {
-          errors.push(`${model}: ${e?.message || '通信エラー'}`);
-        }
+      if (text) {
+        resEl.innerHTML = `<span class="font-bold text-eucalyptus">✅ 接続成功！</span>（使用モデル: <code>${escapeHtml(modelUsed)}</code>）`;
+        return;
       }
 
-      resEl.innerHTML = `<span class="font-bold text-red-600">❌ 接続エラー</span><div class="mt-1 break-all text-stone-600">${escapeHtml(errors.join(' / '))}</div>`;
+      resEl.innerHTML = `<span class="font-bold text-red-600">❌ 接続エラー</span><div class="mt-1 break-all text-stone-600">${escapeHtml(lastError)}</div>`;
     }
 
     function closeAiSettings() {
