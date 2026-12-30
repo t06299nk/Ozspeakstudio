@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OzSpeak Studio v3.14 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.17.1 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -136,7 +136,7 @@
         <div class="leading-tight">
           <div class="flex items-center gap-1.5">
             <span class="text-base font-extrabold tracking-tight">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.14</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.17.1</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70">Australian Native Fluency Engine</span>
         </div>
@@ -231,7 +231,7 @@
             <div class="leading-tight">
               <div class="flex items-center gap-1.5">
                 <h1 class="text-sm sm:text-base font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.14</span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.17.1</span>
               </div>
               <p class="text-[10px] opacity-60 hidden sm:block">ホーム・90日ロードマップへ</p>
             </div>
@@ -240,10 +240,10 @@
           <div class="flex items-center gap-1.5 sm:gap-2">
             <div class="hidden sm:inline-flex items-center bg-white border border-stone-200/90 rounded-full p-0.5 shadow-sm" role="group" aria-label="画面テーマ切替">
               <button type="button" onclick="setThemeMode('auto')" data-theme-btn="auto" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="デバイス設定に自動連動">💻</button>
-              <button type="button" onclick="setThemeMode('light')" data-theme-btn="light" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ライトモード">☀️</button>
-              <button type="button" onclick="setThemeMode('dark')" data-theme-btn="dark" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ダークモード">🌙</button>
-              <button type="button" onclick="setThemeMode('bedtime')" data-theme-btn="bedtime" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="Bedtime">🕯️</button>
-            </div>
+            <button type="button" onclick="openProfileModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-stone-200/90 text-[11px] font-bold text-slateink hover:border-eucalyptus transition-colors shadow-sm" title="家族プロフィール切替">
+              <span id="headerProfileAvatar">👤</span>
+              <span id="headerProfileName" class="max-w-[70px] truncate hidden sm:inline">メイン</span>
+            </button>
 
             <button type="button" onclick="openAiSettings()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-stone-200/90 text-[11px] font-bold text-slateink hover:border-eucalyptus transition-colors shadow-sm" title="AIコーチ設定">
               <i data-lucide="settings" class="w-3.5 h-3.5 text-eucalyptus"></i>
@@ -326,6 +326,19 @@
               <p class="text-base font-extrabold text-eucalyptus tabular-nums" id="dashAvgScore">-</p>
             </div>
           </div>
+
+          <!-- FAMILY LEADERBOARD / BENCHMARK -->
+          <div class="pt-3 border-t border-stone-100 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slateink flex items-center gap-1.5">
+                <span>🏆</span> ファミリーランキング（ベンチマーク）
+              </h3>
+              <button type="button" onclick="openProfileModal()" class="text-[11px] font-bold text-eucalyptus hover:underline">
+                + メンバー追加 / 切替
+              </button>
+            </div>
+            <div id="familyLeaderboard" class="space-y-1.5"></div>
+          </div>
         </div>
 
         <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-4">
@@ -382,36 +395,36 @@
           <div id="convertOutput" class="hidden rounded-2xl border border-stone-200 bg-sand/60 p-4 text-sm whitespace-pre-wrap leading-relaxed"></div>
         </div>
       </section>
-
-    </main>
-
-    <!-- MOBILE BOTTOM NAVIGATION (Thumb-friendly) -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-sand/95 backdrop-blur border-t border-stone-200/90 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]" role="tablist" aria-label="モバイルナビゲーション">
-      <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
-        <button type="button" data-tab="home" onclick="switchTab('home')" class="tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold transition-all">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-          <span>ホーム</span>
-        </button>
-        <button type="button" data-tab="shadowing" onclick="switchTab('shadowing')" class="tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold transition-all">
-          <i data-lucide="headphones" class="w-4 h-4"></i>
-          <span>1トレ</span>
-        </button>
-        <button type="button" data-tab="phrases" onclick="switchTab('phrases')" class="tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold transition-all">
-          <i data-lucide="book-open" class="w-4 h-4"></i>
-          <span>フレーズ</span>
-        </button>
-        <button type="button" data-tab="chat" onclick="switchTab('chat')" class="tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold transition-all">
-          <i data-lucide="message-square" class="w-4 h-4"></i>
-          <span>会話</span>
-        </button>
-        <button type="button" data-tab="converter" onclick="switchTab('converter')" class="tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold transition-all">
-          <i data-lucide="wand-2" class="w-4 h-4"></i>
-          <span>変換</span>
-        </button>
+  <!-- PROFILE / FAMILY MODAL -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-stone-200 shadow-xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slateink">👨‍👩‍👧‍👦 ファミリー切替・Googleログイン</h3>
+        <button type="button" onclick="closeProfileModal()" class="text-stone-400 hover:text-slateink font-bold">✕</button>
       </div>
-    </nav>
-  </div>
-
+      <!-- GOOGLE SIGN-IN / CLOUD SYNC -->
+      <div class="p-3.5 rounded-2xl border border-eucalyptus/30 bg-eucalyptus-soft/50 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs font-extrabold text-eucalyptus">☁️ 別々の場所からリアルタイム同期</p>
+          <span id="cloudSyncBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-stone-500 border border-stone-200">未接続</span>
+        </div>
+        <p id="cloudUserInfo" class="text-[11px] text-stone-600 leading-relaxed">
+          Googleアカウントで1タップログインすると、離れて暮らす家族ともXP・ランキングを自動共有できます。
+        </p>
+        <div class="flex items-center gap-2 pt-0.5">
+          <button type="button" id="googleSignInBtn" onclick="signInWithGoogle()" class="flex-1 py-2.5 px-3 rounded-xl bg-white border border-stone-200 text-xs font-extrabold text-slateink hover:border-eucalyptus transition-all flex items-center justify-center gap-2 shadow-sm">
+            <span>🔵 Googleでログイン</span>
+          </button>
+          <button type="button" id="googleSignOutBtn" onclick="signOutGoogle()" class="hidden py-2.5 px-3 rounded-xl bg-stone-100 text-xs font-bold text-stone-600 hover:bg-stone-200 transition-all">
+            ログアウト
+          </button>
+        </div>
+        <p id="cloudSyncStatus" class="hidden text-[10px] font-bold text-stone-500"></p>
+      </div>
+      <p class="text-xs text-stone-500 leading-relaxed">
+        または同じ端末内での簡易切替（ローカルプロフィール）：
+      </p>
+      <div id="profileList" class="space-y-2 max-h-48 overflow-y-auto"></div>
   <!-- AI SETTINGS MODAL -->
   <div id="aiSettingsModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl border border-stone-200 shadow-xl max-w-md w-full p-6 space-y-4">
@@ -423,6 +436,10 @@
         Gemini APIキーを設定すると、<strong>英語ネイティブのプロコーチ（豪州ベース＋英寄り／日本人の癖を熟知）</strong>による、厳しめかつモチベーションが上がる添削が全機能で有効になります。キーはあなたの端末（localStorage）にのみ保存されます。
       </p>
       <input id="geminiKeyInput" type="password" placeholder="AIza..." class="w-full rounded-xl border border-stone-200 px-3.5 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-eucalyptus/30" />
+      <label class="flex items-center gap-2 text-xs text-stone-600 cursor-pointer select-none">
+        <input id="shareKeyFamilyCheckbox" type="checkbox" checked class="rounded border-stone-300 text-eucalyptus focus:ring-eucalyptus" />
+        <span>☁️ <strong>家族全員に自動共有する</strong>（Googleログイン中のメンバーに反映）</span>
+      </label>
       <div id="aiTestResult" class="hidden rounded-xl border border-stone-200 bg-sand/60 px-3 py-2 text-[11px] leading-relaxed"></div>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <button type="button" onclick="testGeminiConnection()" class="px-3.5 py-2 rounded-full text-xs font-bold border border-eucalyptus/30 bg-eucalyptus-soft text-eucalyptus hover:opacity-90 flex items-center gap-1">
@@ -438,12 +455,24 @@
 
   <script>
     // =========================================================
-    // LESSON DATA (10 Days x 3 = 30 Native-Level Templates)
+    // AI COACH SYSTEM PROMPT (ENGLISH NATIVE PROFESSIONAL)
+    // =========================================================
+    const COACH_SYSTEM_PROMPT = `あなたは英語ネイティブであり、英語を第二言語（ESL）として学び「第一言語並みに話したい」と本気で目指す学習者を指導する、プロの英語コーチです。
+【指導スタイル】
+- 甘やかさず、比較的しっかりと厳しく・正確に評価すること（曖昧な褒め言葉だけで終わらせない）。
+- 一方で、学習者の意欲と自信をしっかり引き上げる、前向きで伴走感のある言葉遣いを心がけること。
+【アクセント・表現の軸】
+- 基本はオーストラリア英語（en-AU）をベースにし、必要に応じてイギリス英語（en-GB）の自然な表現・ニュアンスも許容・提案すること。
+【日本人学習者の癖への理解】
+- 直訳調、冠詞・前置詞の抜け、単調なリズム、過剰な謝罪や回りくどい表現など、日本語母語話者特有の癖を見抜いて具体的に指摘すること。`;
+
+    // =========================================================
+    // LESSON DATA (Atsueigo-inspired + Relative Clauses / Modifiers)
     // =========================================================
     const LESSONS = [
       // Day 1
       { id: 'd1-1', day: 1, scope: 'global', badge: '🌐 世界共通', jp: 'この前提を踏まえると、まずは優先順位を整理した方が良さそうです。そうすれば金曜のクライアント確認の前に予期せぬトラブルを避けられます。', en: "Given that, let's clarify our priorities first, which will help us avoid any last-minute surprises before the client review on Friday.", note: '構文：非制限用法の which（前の文全体を受けて「そうすることで〜」と自然に繋ぐ）。' },
-      { id: 'd1-2', day: 1, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: '承知しました、私の方でうまく進めておきますね。さっき話していた、少し調整が要る部分についても対応しておきます。', en: "No worries, I'll sort it out on my end, including the bit that we mentioned earlier about adjusting the timeline.", note: '構文：the bit that ...（関係代名詞thatで後から詳細を足す）＋ sort out（解決する・整える）。' },
+      { id: 'd1-2', day: 1, scope: 'ukau', badge: '🇬🇧🇦🇺 英豪寄り', jp: '承知しました、私の方でうまく進めておきますね。さっき話していた、少し調整が要る部分についても対応しておきます。', en: "No worries, I'll sort it out on my end, including the bit that we mentioned earlier about adjusting the timeline.", note: '構文：the bit that ...（名詞＋関係代名詞thatの後置修飾で後から詳細を足す）。' },
       { id: 'd1-3', day: 1, scope: 'au', badge: '🇦🇺 豪州限定', jp: '今日の午後、ちょっと一息ついてコーヒーでもどう？ほら、午後の打ち合わせの前ってちょっと一息つきたいじゃないですか。', en: "You know how it gets right before an afternoon meeting — keen for a quick arvo coffee to reset?", note: '構文：You know how ...（ネイティブ頻出の共感・導入構文。arvo = afternoon）。' },
       // Day 2
       { id: 'd2-1', day: 2, scope: 'global', badge: '🌐 世界共通', jp: '今の意見、特にスケジュールについて挙げてくれた点にはすごく納得感があります。チームが詰まっている部分をもう少し深掘りできますか？', en: "That makes total sense, especially the point that you raised about the timeline. Could we unpack the part where the team feels blocked?", note: '構文：the point that ...（目的格that）＋ the part where ...（関係副詞where）。' },
@@ -491,10 +520,47 @@
     }
 
     // =========================================================
-    // STATE & STORAGE
+    // STATE & STORAGE (MULTI-PROFILE / FAMILY SUPPORT)
     // =========================================================
     const STORE_KEY = 'ozspeak_studio_state_v38';
-    let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    const FAMILY_STORE_KEY = 'ozspeak_family_profiles_v1';
+
+    function loadFamilyStore() {
+      const raw = JSON.parse(localStorage.getItem(FAMILY_STORE_KEY) || 'null');
+      if (raw && Array.isArray(raw.profiles) && raw.profiles.length > 0) return raw;
+      // 既存の単一ユーザーデータを初回プロフィールとして自動移行
+      const legacy = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      const initialId = 'member-main';
+      const migrated = {
+        activeProfileId: initialId,
+        profiles: [
+          {
+            id: initialId,
+            name: 'メイン',
+            avatar: '👤',
+            data: {
+              startDate: legacy.startDate || new Date().toISOString().slice(0, 10),
+              xp: legacy.xp || 0,
+              streak: legacy.streak || 1,
+              theme: legacy.theme || 'auto',
+              history: legacy.history || {},
+              best: legacy.best || {},
+              activeDay: legacy.activeDay || 1,
+              activeLessonId: legacy.activeLessonId || getLessonsForDay(1)[0].id
+            }
+          }
+        ]
+      };
+      localStorage.setItem(FAMILY_STORE_KEY, JSON.stringify(migrated));
+      return migrated;
+    }
+
+    let familyStore = loadFamilyStore();
+    function getActiveProfile() {
+      return familyStore.profiles.find(p => p.id === familyStore.activeProfileId) || familyStore.profiles[0];
+    }
+
+    let state = getActiveProfile().data;
     if (!state.startDate) state.startDate = new Date().toISOString().slice(0, 10);
     if (!state.xp) state.xp = 0;
     if (!state.streak) state.streak = 1;
@@ -503,6 +569,7 @@
     if (!state.best) state.best = {};
     if (!state.activeDay) state.activeDay = calcTodayDay();
     if (!state.activeLessonId) state.activeLessonId = getLessonsForDay(state.activeDay)[0].id;
+
     let practiceMode = 'shadow';
     let speakTimer = null;
     let recognition = null;
@@ -511,7 +578,122 @@
     let phraseFilter = 'all';
 
     function saveState() {
+      const profile = getActiveProfile();
+      profile.data = state;
+      localStorage.setItem(FAMILY_STORE_KEY, JSON.stringify(familyStore));
       localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    }
+
+    function openProfileModal() {
+      renderProfileList();
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    function renderProfileList() {
+      const list = document.getElementById('profileList');
+      list.innerHTML = familyStore.profiles.map(p => {
+        const active = p.id === familyStore.activeProfileId;
+        const lv = Math.floor((p.data.xp || 0) / 100) + 1;
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border transition-all ${active ? 'border-eucalyptus bg-eucalyptus-soft/60' : 'border-stone-200 bg-sand/40'}">
+            <button type="button" onclick="switchFamilyMember('${p.id}')" class="flex-1 flex items-center gap-2.5 text-left">
+              <span class="text-xl">${escapeHtml(p.avatar || '👤')}</span>
+              <div>
+                <p class="text-xs font-extrabold text-slateink">${escapeHtml(p.name)} ${active ? '<span class="text-[10px] text-eucalyptus font-bold ml-1">ログイン中</span>' : ''}</p>
+                <p class="text-[10px] text-stone-500">Lv.${lv} ・ ${p.data.xp || 0} XP ・ ${p.data.streak || 1}日連続</p>
+              </div>
+            </button>
+            ${familyStore.profiles.length > 1 ? `<button type="button" onclick="deleteFamilyMember('${p.id}')" class="text-[11px] font-bold text-stone-400 hover:text-red-500 px-2 py-1">削除</button>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addFamilyMember() {
+      const nameInput = document.getElementById('newProfileName');
+      const avatar = document.getElementById('newProfileAvatar').value || '👤';
+      const name = (nameInput.value || '').trim();
+      if (!name) {
+        nameInput.focus();
+        return;
+      }
+      const newId = 'member-' + Date.now();
+      familyStore.profiles.push({
+        id: newId,
+        name,
+        avatar,
+        data: {
+          startDate: new Date().toISOString().slice(0, 10),
+          xp: 0,
+          streak: 1,
+          theme: state.theme || 'auto',
+          history: {},
+          best: {},
+          activeDay: 1,
+          activeLessonId: getLessonsForDay(1)[0].id
+        }
+      });
+      nameInput.value = '';
+      switchFamilyMember(newId);
+    }
+
+    function switchFamilyMember(id) {
+      familyStore.activeProfileId = id;
+      state = getActiveProfile().data;
+      localStorage.setItem(FAMILY_STORE_KEY, JSON.stringify(familyStore));
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      applyTheme();
+      renderHeader();
+      renderHome();
+      renderProfileList();
+      closeProfileModal();
+    }
+
+    function deleteFamilyMember(id) {
+      if (familyStore.profiles.length <= 1) return;
+      familyStore.profiles = familyStore.profiles.filter(p => p.id !== id);
+      if (familyStore.activeProfileId === id) {
+        familyStore.activeProfileId = familyStore.profiles[0].id;
+        state = getActiveProfile().data;
+      }
+      saveState();
+      renderHeader();
+      renderHome();
+      renderProfileList();
+    }
+
+    function renderFamilyLeaderboard() {
+      const board = document.getElementById('familyLeaderboard');
+      if (!board) return;
+      const ranked = [...familyStore.profiles].map(p => {
+        const xp = p.data.xp || 0;
+        const lv = Math.floor(xp / 100) + 1;
+        const bestScores = Object.values(p.data.best || {}).filter(v => typeof v === 'number' && v > 0);
+        const avg = bestScores.length > 0 ? Math.round(bestScores.reduce((a, b) => a + b, 0) / bestScores.length) : null;
+        return { id: p.id, name: p.name, avatar: p.avatar || '👤', xp, lv, streak: p.data.streak || 1, avg };
+      }).sort((a, b) => b.xp - a.xp || (b.avg || 0) - (a.avg || 0));
+
+      board.innerHTML = ranked.map((m, idx) => {
+        const isMe = m.id === familyStore.activeProfileId;
+        const medal = idx === 0 ? '👑' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}`;
+        return `
+          <button type="button" onclick="switchFamilyMember('${m.id}')" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-2xl border text-left transition-all ${isMe ? 'border-eucalyptus bg-eucalyptus-soft/50' : 'border-stone-200/80 bg-sand/40 hover:border-eucalyptus/50'}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-5 text-center text-xs font-extrabold text-stone-500">${medal}</span>
+              <span class="text-base">${escapeHtml(m.avatar)}</span>
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-slateink truncate">${escapeHtml(m.name)} ${isMe ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-eucalyptus text-white ml-1">あなた</span>' : ''}</p>
+                <p class="text-[10px] text-stone-500">Lv.${m.lv} ・ ${m.streak}日連続 ・ 平均ベスト ${m.avg !== null ? `${m.avg}%` : '-'}</p>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold text-eucalyptus tabular-nums shrink-0">${m.xp} XP</span>
+          </button>
+        `;
+      }).join('');
     }
 
     function calcTodayDay() {
@@ -587,6 +769,11 @@
     }
 
     function renderHeader() {
+      const profile = getActiveProfile();
+      const avatarEl = document.getElementById('headerProfileAvatar');
+      const nameEl = document.getElementById('headerProfileName');
+      if (avatarEl) avatarEl.textContent = profile.avatar || '👤';
+      if (nameEl) nameEl.textContent = profile.name || 'メイン';
       document.getElementById('streakCount').textContent = state.streak;
       document.getElementById('headerXpText').textContent = `${state.xp} XP`;
     }
@@ -629,6 +816,7 @@
       document.getElementById('dashStreak').textContent = `${state.streak || 1}日`;
       document.getElementById('dashDoneLessons').textContent = `${doneCount} / 270`;
       document.getElementById('dashAvgScore').textContent = avgBest !== null ? `${avgBest}%` : '-';
+      renderFamilyLeaderboard();
 
       const cards = document.getElementById('homeTodayCards');
       const items = getLessonsForDay(d);
@@ -1307,14 +1495,261 @@ Word match score: ${score}%
 
     function saveAiSettings() {
       const val = document.getElementById('geminiKeyInput').value.trim();
+      const shareWithFamily = document.getElementById('shareKeyFamilyCheckbox')?.checked;
       if (val) localStorage.setItem('ozspeak_gemini_key', val);
       else localStorage.removeItem('ozspeak_gemini_key');
+      if (shareWithFamily && val && typeof window.saveFamilyGeminiKey === 'function') {
+        window.saveFamilyGeminiKey(val);
+      }
       closeAiSettings();
     }
 
     // INIT
     applyTheme();
     lucide.createIcons();
+  </script>
+
+  <!-- FIREBASE GOOGLE LOGIN & FIRESTORE CLOUD SYNC -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      collection,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Firebase 初期化用変数とヘルパー
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'ozspeak-studio';
+    const hasFirebaseConfig = typeof __firebase_config !== 'undefined' && Boolean(__firebase_config);
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let unsubscribeLeaderboard = null;
+
+    function setCloudStatus(msg, badgeText, ok = false) {
+      const statusEl = document.getElementById('cloudSyncStatus');
+      const badgeEl = document.getElementById('cloudSyncBadge');
+      if (statusEl) {
+        statusEl.textContent = msg;
+        statusEl.classList.remove('hidden');
+      }
+      if (badgeEl) {
+        badgeEl.textContent = badgeText;
+        badgeEl.className = ok
+          ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-eucalyptus text-white border border-eucalyptus'
+          : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-stone-500 border border-stone-200';
+      }
+    }
+
+    async function loadMyProgressFromCloud() {
+      if (!db || !currentUser) return;
+      try {
+        const userStateRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'data', 'ozspeak_state');
+        const snap = await getDoc(userStateRef);
+        if (snap.exists()) {
+          const cloudState = snap.data()?.state;
+          if (cloudState && typeof cloudState === 'object') {
+            const cloudXp = cloudState.xp || 0;
+            const localXp = state.xp || 0;
+            if (cloudXp >= localXp) {
+              state = { ...state, ...cloudState };
+              const profile = getActiveProfile();
+              profile.data = state;
+              localStorage.setItem(FAMILY_STORE_KEY, JSON.stringify(familyStore));
+              localStorage.setItem(STORE_KEY, JSON.stringify(state));
+              applyTheme();
+              renderHeader();
+              renderHome();
+              setCloudStatus('✅ クラウドから前回の学習記録を引き継ぎました', '同期中', true);
+            }
+          }
+        }
+      } catch (e) {
+        setCloudStatus(`⚠️ 記録の読み込みエラー: ${e?.message || e}`, '同期エラー', false);
+      }
+    }
+
+    async function loadFamilyGeminiKey() {
+      if (!db || !currentUser) return;
+      try {
+        const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'family_config', 'ai');
+        const snap = await getDoc(configRef);
+        if (snap.exists()) {
+          const sharedKey = snap.data()?.geminiKey;
+          if (sharedKey && typeof sharedKey === 'string') {
+            localStorage.setItem('ozspeak_gemini_key', sharedKey);
+          }
+        }
+      } catch (e) {
+        console.warn('家族用AIキーの取得に失敗:', e);
+      }
+    }
+
+    window.saveFamilyGeminiKey = async function(key) {
+      if (!db || !currentUser || !key) return;
+      try {
+        const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'family_config', 'ai');
+        await setDoc(configRef, {
+          geminiKey: key,
+          updatedBy: currentUser.displayName || currentUser.email || 'member',
+          updatedAt: Date.now()
+        }, { merge: true });
+        setCloudStatus('✅ AIキーを家族全員に自動共有しました', '同期中', true);
+      } catch (e) {
+        setCloudStatus(`⚠️ AIキー共有エラー: ${e?.message || e}`, '共有エラー', false);
+      }
+    };
+
+    async function syncMyProgressToCloud() {
+      if (!db || !currentUser) return;
+      try {
+        const bestScores = Object.values(state.best || {}).filter(v => typeof v === 'number' && v > 0);
+        const avg = bestScores.length > 0
+          ? Math.round(bestScores.reduce((a, b) => a + b, 0) / bestScores.length)
+          : null;
+        // 1. 個人の詳細学習記録（90日ロードマップ・ベスト・履歴・XP）を完全保存
+        const userStateRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'data', 'ozspeak_state');
+        await setDoc(userStateRef, {
+          state,
+          updatedAt: Date.now()
+        }, { merge: true });
+
+        // 2. ファミリーランキング用の集計データも更新
+        const profileRef = doc(db, 'artifacts', appId, 'public', 'data', 'family_leaderboard', currentUser.uid);
+        await setDoc(profileRef, {
+          uid: currentUser.uid,
+          name: currentUser.displayName || 'メンバー',
+          avatar: '🔵',
+          photoURL: currentUser.photoURL || '',
+          xp: state.xp || 0,
+          streak: state.streak || 1,
+          avg,
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch (e) {
+        setCloudStatus(`⚠️ 同期エラー: ${e?.message || e}`, '同期エラー', false);
+      }
+    }
+
+    function startCloudLeaderboardListener() {
+      if (!db || unsubscribeLeaderboard) return;
+      const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'family_leaderboard');
+      unsubscribeLeaderboard = onSnapshot(colRef, (snapshot) => {
+        const cloudMembers = [];
+        snapshot.forEach(docSnap => {
+          const d = docSnap.data();
+          if (d && d.uid) cloudMembers.push(d);
+        });
+        if (cloudMembers.length > 0) {
+          cloudMembers.sort((a, b) => (b.xp || 0) - (a.xp || 0) || (b.avg || 0) - (a.avg || 0));
+          const board = document.getElementById('familyLeaderboard');
+          if (board) {
+            board.innerHTML = cloudMembers.map((m, idx) => {
+              const isMe = currentUser && m.uid === currentUser.uid;
+              const lv = Math.floor((m.xp || 0) / 100) + 1;
+              const medal = idx === 0 ? '👑' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}`;
+              return `
+                <div class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-2xl border text-left ${isMe ? 'border-eucalyptus bg-eucalyptus-soft/50' : 'border-stone-200/80 bg-sand/40'}">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-5 text-center text-xs font-extrabold text-stone-500">${medal}</span>
+                    ${m.photoURL
+                      ? `<img src="${escapeHtml(m.photoURL)}" alt="" class="w-6 h-6 rounded-full object-cover border border-stone-200" onerror="this.style.display='none'" />`
+                      : `<span class="text-base">${escapeHtml(m.avatar || '👤')}</span>`}
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold text-slateink truncate">${escapeHtml(m.name)} ${isMe ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-eucalyptus text-white ml-1">あなた</span>' : ''}</p>
+                      <p class="text-[10px] text-stone-500">Lv.${lv} ・ ${m.streak || 1}日連続 ・ 平均ベスト ${m.avg !== null && m.avg !== undefined ? `${m.avg}%` : '-'}</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-extrabold text-eucalyptus tabular-nums shrink-0">${m.xp || 0} XP</span>
+                </div>
+              `;
+            }).join('');
+          }
+        }
+      }, (err) => {
+        setCloudStatus(`⚠️ ランキング取得エラー: ${err?.message || err}`, '取得エラー', false);
+      });
+    }
+
+    // 既存の saveState にクラウド同期をフック
+    const originalSaveState = window.saveState;
+    window.saveState = function() {
+      if (typeof originalSaveState === 'function') originalSaveState();
+      if (currentUser) syncMyProgressToCloud();
+    };
+
+    window.signInWithGoogle = async function() {
+      if (!auth) {
+        setCloudStatus('ℹ️ クラウド接続設定が見つからないため、現在は端末内プロフィールで動作中です。', 'ローカル動作', false);
+        return;
+      }
+      try {
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        setCloudStatus(`⚠️ Googleログインに失敗しました: ${e?.message || e}`, 'ログイン失敗', false);
+      }
+    };
+
+    window.signOutGoogle = async function() {
+      if (!auth) return;
+      try {
+        await signOut(auth);
+        if (unsubscribeLeaderboard) {
+          unsubscribeLeaderboard();
+          unsubscribeLeaderboard = null;
+        }
+        renderFamilyLeaderboard();
+      } catch (e) {
+        setCloudStatus(`⚠️ ログアウトに失敗しました: ${e?.message || e}`, 'エラー', false);
+      }
+    };
+
+    if (hasFirebaseConfig) {
+      try {
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        onAuthStateChanged(auth, async (user) => {
+          currentUser = user;
+          const signInBtn = document.getElementById('googleSignInBtn');
+          const signOutBtn = document.getElementById('googleSignOutBtn');
+          const userInfo = document.getElementById('cloudUserInfo');
+          const headerName = document.getElementById('headerProfileName');
+
+          if (user) {
+            if (signInBtn) signInBtn.classList.add('hidden');
+            if (signOutBtn) signOutBtn.classList.remove('hidden');
+            if (userInfo) userInfo.textContent = `ログイン中: ${user.displayName || user.email}`;
+            if (headerName) headerName.textContent = user.displayName || 'Google';
+            setCloudStatus('✅ ファミリーランキングとリアルタイム同期中です', '同期中', true);
+            await loadFamilyGeminiKey();
+            await loadMyProgressFromCloud();
+            await syncMyProgressToCloud();
+            startCloudLeaderboardListener();
+          } else {
+            if (signInBtn) signInBtn.classList.remove('hidden');
+            if (signOutBtn) signOutBtn.classList.add('hidden');
+            if (userInfo) userInfo.textContent = 'Googleアカウントで1タップログインすると、離れて暮らす家族ともXP・ランキングを自動共有できます。';
+            setCloudStatus('未ログイン（端末内データで動作中）', '未接続', false);
+          }
+        });
+      } catch (e) {
+        setCloudStatus(`⚠️ クラウド初期化エラー: ${e?.message || e}`, '設定エラー', false);
+      }
+    }
   </script>
 </body>
 </html>
