@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OzSpeak Studio v3.11.1 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.11.3 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -136,7 +136,7 @@
         <div class="leading-tight">
           <div class="flex items-center gap-1.5">
             <span class="text-base font-extrabold tracking-tight">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.11.1</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.11.3</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70">Australian Native Fluency Engine</span>
         </div>
@@ -231,7 +231,7 @@
             <div class="leading-tight">
               <div class="flex items-center gap-1.5">
                 <h1 class="text-sm sm:text-base font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.11.1</span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.11.3</span>
               </div>
               <p class="text-[10px] opacity-60 hidden sm:block">ホーム・90日ロードマップへ</p>
             </div>
@@ -286,18 +286,14 @@
     </header>
 
     <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 pb-24 md:pb-6 space-y-5">
-          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
-            <button type="button" onclick="playModelAudio()" class="col-span-2 sm:col-span-1 justify-center px-4 py-3 sm:py-2.5 rounded-full bg-white border border-stone-200 text-xs font-bold text-slateink hover:border-eucalyptus flex items-center gap-1.5 shadow-sm">
-              <i data-lucide="volume-2" class="w-4 h-4 text-eucalyptus"></i> お手本を聞く
-            </button>
-            <button type="button" id="recordBtn" onclick="toggleRecording()" class="justify-center px-4 sm:px-5 py-3 sm:py-2.5 rounded-full bg-eucalyptus hover:bg-eucalyptus-light text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition-all">
-              <i data-lucide="mic" class="w-4 h-4"></i> <span id="recordBtnLabel">録音スタート</span>
-            </button>
-            <button type="button" onclick="triggerAiCoaching()" class="justify-center px-4 py-3 sm:py-2.5 rounded-full bg-ochre-light text-ochre-dark border border-ochre/30 text-xs font-bold flex items-center gap-1.5 shadow-sm hover:opacity-90 transition-all">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AIコーチング
-            </button>
-            <span id="recordStatus" class="col-span-2 sm:col-span-1 text-center sm:text-left text-xs font-semibold text-stone-500">準備OK</span>
-          </div>
+      <!-- TAB 1: HOME -->
+      <section id="tab-home" class="tab-panel space-y-5">
+        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slateink">Day <span id="homeDayNum">1</span> のトレーニング</h2>
+              <p class="text-xs text-stone-500">タップして「今日の1トレ」へ移動</p>
+            </div>
             <div class="inline-flex items-center gap-1 bg-sand rounded-full p-1 border border-stone-200/80">
               <button type="button" onclick="stepActiveDay(-1)" class="w-7 h-7 rounded-full hover:bg-white text-stone-600 flex items-center justify-center"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
               <span id="homeDayBadge" class="text-xs font-extrabold text-eucalyptus px-2 tabular-nums">Day 1 / 90</span>
@@ -345,17 +341,17 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button type="button" onclick="playModelAudio()" class="px-4 py-2.5 rounded-full bg-white border border-stone-200 text-xs font-bold text-slateink hover:border-eucalyptus flex items-center gap-1.5 shadow-sm">
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
+            <button type="button" onclick="playModelAudio()" class="col-span-2 sm:col-span-1 justify-center px-4 py-3 sm:py-2.5 rounded-full bg-white border border-stone-200 text-xs font-bold text-slateink hover:border-eucalyptus flex items-center gap-1.5 shadow-sm">
               <i data-lucide="volume-2" class="w-4 h-4 text-eucalyptus"></i> お手本を聞く
             </button>
-            <button type="button" id="recordBtn" onclick="toggleRecording()" class="px-5 py-2.5 rounded-full bg-eucalyptus hover:bg-eucalyptus-light text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition-all">
+            <button type="button" id="recordBtn" onclick="toggleRecording()" class="justify-center px-4 sm:px-5 py-3 sm:py-2.5 rounded-full bg-eucalyptus hover:bg-eucalyptus-light text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition-all">
               <i data-lucide="mic" class="w-4 h-4"></i> <span id="recordBtnLabel">録音スタート</span>
             </button>
-            <button type="button" onclick="triggerAiCoaching()" class="px-4 py-2.5 rounded-full bg-ochre-light text-ochre-dark border border-ochre/30 text-xs font-bold flex items-center gap-1.5 shadow-sm hover:opacity-90 transition-all">
+            <button type="button" onclick="triggerAiCoaching()" class="justify-center px-4 py-3 sm:py-2.5 rounded-full bg-ochre-light text-ochre-dark border border-ochre/30 text-xs font-bold flex items-center gap-1.5 shadow-sm hover:opacity-90 transition-all">
               <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AIコーチング
             </button>
-            <span id="recordStatus" class="text-xs font-semibold text-stone-500">準備OK</span>
+            <span id="recordStatus" class="col-span-2 sm:col-span-1 text-center sm:text-left text-xs font-semibold text-stone-500">準備OK</span>
           </div>
 
           <div class="space-y-2">
@@ -417,10 +413,14 @@
             </select>
           </div>
           <div id="chatLog" class="space-y-3 max-h-72 overflow-y-auto bg-sand/60 rounded-2xl p-4 border border-stone-200/70"></div>
-          <div class="flex gap-2">
-            <input id="chatInput" type="text" placeholder="英語で返信してみよう..." onkeydown="if(event.key==='Enter') sendChat()" class="flex-1 rounded-xl border border-stone-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-eucalyptus/30" />
-            <button type="button" onclick="sendChat()" class="px-5 py-2.5 rounded-xl bg-eucalyptus text-white text-xs font-bold hover:bg-eucalyptus-light">送信</button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="chatMicBtn" onclick="toggleChatRecording()" class="px-3 py-2.5 rounded-xl bg-white border border-stone-200 text-eucalyptus hover:border-eucalyptus transition-all flex items-center justify-center shrink-0" title="音声入力（en-AU）" aria-label="音声入力">
+              <i data-lucide="mic" class="w-4 h-4"></i>
+            </button>
+            <input id="chatInput" type="text" placeholder="英語で話すか、入力してみよう..." onkeydown="if(event.key==='Enter') sendChat()" class="flex-1 min-w-0 rounded-xl border border-stone-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-eucalyptus/30" />
+            <button type="button" onclick="sendChat()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-eucalyptus text-white text-xs font-bold hover:bg-eucalyptus-light shrink-0">送信</button>
           </div>
+          <p id="chatMicStatus" class="hidden text-[11px] font-semibold text-stone-500"></p>
         </div>
       </section>
 
@@ -1069,6 +1069,68 @@ Word match score: ${score}%
     // =========================================================
     // TAB 4: AI CHAT
     // =========================================================
+    let chatRecognition = null;
+    let isChatRecording = false;
+
+    function toggleChatRecording() {
+      const btn = document.getElementById('chatMicBtn');
+      const status = document.getElementById('chatMicStatus');
+      const input = document.getElementById('chatInput');
+
+      if (isChatRecording) {
+        isChatRecording = false;
+        if (chatRecognition) {
+          try { chatRecognition.stop(); } catch (_) {}
+        }
+        btn.className = 'px-3 py-2.5 rounded-xl bg-white border border-stone-200 text-eucalyptus hover:border-eucalyptus transition-all flex items-center justify-center shrink-0';
+        status.textContent = '音声入力を停止しました（そのまま送信できます）';
+        status.classList.remove('hidden');
+        return;
+      }
+
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        status.textContent = '⚠️ このブラウザは音声入力に非対応です';
+        status.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        chatRecognition = new SR();
+        chatRecognition.lang = 'en-AU';
+        chatRecognition.interimResults = true;
+        chatRecognition.continuous = false;
+
+        chatRecognition.onstart = () => {
+          isChatRecording = true;
+          btn.className = 'px-3 py-2.5 rounded-xl bg-red-500 border border-red-500 text-white transition-all flex items-center justify-center shrink-0 animate-pulse';
+          status.textContent = '🎙️ 聞き取り中... 英語で話してください';
+          status.classList.remove('hidden');
+        };
+        chatRecognition.onresult = (event) => {
+          let text = '';
+          for (let i = 0; i < event.results.length; i++) {
+            text += event.results[i][0].transcript + ' ';
+          }
+          input.value = text.trim();
+        };
+        chatRecognition.onerror = (event) => {
+          isChatRecording = false;
+          btn.className = 'px-3 py-2.5 rounded-xl bg-white border border-stone-200 text-eucalyptus hover:border-eucalyptus transition-all flex items-center justify-center shrink-0';
+          status.textContent = event.error === 'not-allowed' ? '⚠️ マイク許可がオフになっています' : `⚠️ 音声入力エラー: ${event.error}`;
+          status.classList.remove('hidden');
+        };
+        chatRecognition.onend = () => {
+          isChatRecording = false;
+          btn.className = 'px-3 py-2.5 rounded-xl bg-white border border-stone-200 text-eucalyptus hover:border-eucalyptus transition-all flex items-center justify-center shrink-0';
+        };
+        chatRecognition.start();
+      } catch (_) {
+        status.textContent = '⚠️ マイク起動に失敗しました';
+        status.classList.remove('hidden');
+      }
+    }
+
     function initChat() {
       const log = document.getElementById('chatLog');
       if (!log.innerHTML.trim()) {
