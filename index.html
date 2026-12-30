@@ -772,13 +772,19 @@
 
       if (isRecording) {
         isRecording = false;
-        if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
-        if (recognition) { try { recognition.stop(); } catch (_) {} }
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          try { mediaRecorder.stop(); } catch (_) {}
+        }
+        if (recognition) {
+          try { recognition.stop(); } catch (_) {}
+        }
         btnLabel.textContent = '録音スタート';
         status.textContent = '自動診断中...';
         setTimeout(() => {
           runShadowCoach();
-          status.textContent = (transcriptEl.value || '').trim() ? '診断完了' : '録音完了（文字起こしなし）';
+          status.textContent = (transcriptEl.value || '').trim()
+            ? '診断完了'
+            : '録音完了（文字起こしなし・下に直接入力もOK）';
         }, 900);
         return;
       }
@@ -792,23 +798,13 @@
         recordedAudioUrl = null;
       }
 
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          audio: { noiseSuppression: true, echoCancellation: true, autoGainControl: true }
-        });
-        recordedChunks = [];
-        mediaRecorder = new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
-        mediaRecorder.onstop = () => {
-          const blob = new Blob(recordedChunks, { type: 'audio/webm' });
-          recordedAudioUrl = URL.createObjectURL(blob);
-          document.getElementById('playMyVoiceBtn').disabled = false;
-          stream.getTracks().forEach(t => t.stop());
-        };
-        mediaRecorder.start();
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let speechStarted = false;
+      let recorderStarted = false;
 
-        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (SpeechRec) {
+      // 1. まず音声認識（SpeechRecognition）を安全に起動
+      if (SpeechRec) {
+        try {
           recognition = new SpeechRec();
           recognition.lang = 'en-AU';
           recognition.continuous = true;
@@ -820,18 +816,60 @@
             }
             transcriptEl.value = finalText.trim();
           };
-          recognition.onerror = () => {
-            status.textContent = '音声認識が不安定です（録音は継続中）';
+          recognition.onerror = e => {
+            const err = e && e.error;
+            if (err === 'not-allowed' || err === 'service-not-allowed') {
+              status.textContent = '⚠️ マイク許可がオフです（ブラウザ設定で許可してください）';
+            } else if (err === 'no-speech') {
+              status.textContent = '声が入っていません。少し大きめに話してみてください';
+            } else if (err === 'network') {
+              status.textContent = '⚠️ 音声認識の通信エラーです';
+            } else {
+              status.textContent = '音声認識が不安定です（録音は継続中）';
+            }
           };
           recognition.start();
+          speechStarted = true;
+        } catch (_) {
+          speechStarted = false;
         }
-
-        isRecording = true;
-        btnLabel.textContent = '停止して自動診断';
-        status.textContent = '● 録音中...';
-      } catch (_) {
-        showToast('マイクの使用が許可されていません');
       }
+
+      // 2. 自分の声の録音（MediaRecorder）を別枠で起動（競合しても音声認識は活かす）
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            audio: { noiseSuppression: true, echoCancellation: true, autoGainControl: true }
+          });
+          recordedChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(recordedChunks, { type: recordedChunks[0]?.type || 'audio/webm' });
+            recordedAudioUrl = URL.createObjectURL(blob);
+            document.getElementById('playMyVoiceBtn').disabled = false;
+            stream.getTracks().forEach(t => t.stop());
+          };
+          mediaRecorder.start();
+          recorderStarted = true;
+        } catch (err) {
+          if (!speechStarted) {
+            showToast('マイクの使用が許可されていません');
+            status.textContent = '⚠️ マイク許可を確認してください（設定 → サイトの設定 → マイク）';
+            return;
+          }
+        }
+      }
+
+      if (!speechStarted && !recorderStarted) {
+        showToast('このブラウザはマイク録音・音声認識に対応していません');
+        status.textContent = 'Safari / Chrome 最新版でお試しください';
+        return;
+      }
+
+      isRecording = true;
+      btnLabel.textContent = '停止して自動診断';
+      status.textContent = speechStarted ? '● 録音＆文字起こし中...' : '● 録音中（文字起こし非対応）...';
     }
 
     function playMyVoice() {
