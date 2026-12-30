@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OzSpeak Studio v3.19 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.21 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -159,7 +159,7 @@
         <div class="leading-tight min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.19</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.21</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70 truncate">Australian Native Fluency Engine</span>
         </div>
@@ -305,7 +305,7 @@
             <div class="leading-tight shrink-0">
               <div class="flex items-center gap-1.5">
                 <h1 class="text-sm sm:text-base font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
-                <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.19</span>
+                <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.21</span>
               </div>
               <p class="text-[10px] opacity-60 hidden sm:block">ホーム・90日ロードマップへ</p>
             </div>
@@ -404,6 +404,17 @@
               <p class="text-[10px] font-bold text-stone-500">平均ベストスコア</p>
               <p class="text-base font-extrabold text-eucalyptus tabular-nums" id="dashAvgScore">-</p>
             </div>
+          </div>
+
+          <!-- REWARD PREVIEW & SOUND TOGGLE -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="triggerSmallReward('', 10)" class="px-3 py-1.5 rounded-full bg-eucalyptus-soft text-eucalyptus text-[11px] font-bold hover:opacity-90 transition-all">🐨 小さな報酬テスト (+10 XP)</button>
+              <button type="button" onclick="triggerBigReward('Sydney Opera House 花火！', 25)" class="px-3 py-1.5 rounded-full bg-ochre-light text-ochre-dark border border-ochre/30 text-[11px] font-bold hover:opacity-90 transition-all">🎆 大きな報酬テスト</button>
+            </div>
+            <button type="button" id="soundToggleBtn" onclick="toggleSound()" class="px-3 py-1.5 rounded-full bg-stone-100 text-stone-600 text-[11px] font-bold hover:bg-stone-200 transition-all">
+              🔊 効果音 ON
+            </button>
           </div>
 
           <!-- FAMILY LEADERBOARD / BENCHMARK -->
@@ -672,7 +683,204 @@
     </div>
   </div>
 
+  <!-- REWARD CELEBRATION OVERLAY (Canvas Fireworks + Australian Skyline) -->
+  <div id="rewardOverlay" class="pointer-events-none fixed inset-0 z-[100] hidden overflow-hidden">
+    <canvas id="fireworksCanvas" class="absolute inset-0 w-full h-full"></canvas>
+    <!-- Small / Big Toast Banner -->
+    <div id="rewardBanner" class="absolute top-16 left-1/2 -translate-x-1/2 transition-all duration-300 opacity-0 scale-90">
+      <div class="px-5 py-2.5 rounded-full bg-slateink/90 text-white shadow-xl border border-white/20 backdrop-blur flex items-center gap-2 whitespace-nowrap">
+        <span id="rewardBannerIcon" class="text-lg">🎉</span>
+        <span id="rewardBannerText" class="text-xs sm:text-sm font-extrabold tracking-tight"></span>
+      </div>
+    </div>
+    <!-- Sydney Opera House Silhouette (shown for Big Reward) -->
+    <div id="skylineSydney" class="hidden absolute bottom-0 inset-x-0 h-32 sm:h-44 flex items-end justify-center opacity-0 transition-opacity duration-500">
+      <svg class="w-full max-w-4xl h-full text-slateink/85" viewBox="0 0 800 180" fill="currentColor" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <path d="M0 160 L800 160 L800 180 L0 180 Z"/>
+        <!-- Opera House Sails -->
+        <path d="M180 160 Q220 90 275 110 Q255 135 250 160 Z M245 160 Q295 45 365 75 Q335 120 330 160 Z M325 160 Q380 25 455 65 Q415 115 410 160 Z M415 160 Q455 85 505 105 Q485 135 480 160 Z M475 160 Q520 110 565 125 Q545 142 542 160 Z"/>
+      </svg>
+    </div>
+  </div>
+
   <script>
+    // =========================================================
+    // REWARD ENGINE (Small & Big Celebrations + Web Audio API)
+    // =========================================================
+    let soundEnabled = localStorage.getItem('ozspeak_sound_enabled') !== 'false';
+    let fwAnimId = null;
+    let fwParticles = [];
+    const AUSSIE_EMOJIS = ['🐨', '🦘', '☕', '🏄', '🪃', '⭐'];
+    const AUSSIE_PRAISES = [
+      'Good on ya, mate!',
+      'Beauty! Ripper!',
+      'No worries at all!',
+      'Too easy!',
+      'Fair dinkum effort!',
+      'Awesome stuff!'
+    ];
+
+    function updateSoundButton() {
+      const btn = document.getElementById('soundToggleBtn');
+      if (btn) btn.textContent = soundEnabled ? '🔊 効果音 ON' : '🔇 効果音 OFF';
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem('ozspeak_sound_enabled', String(soundEnabled));
+      updateSoundButton();
+    }
+
+    function playRewardSound(type = 'small') {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        if (type === 'small') {
+          const freqs = [523.25, 659.25, 783.99];
+          freqs.forEach((f, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f, now + i * 0.06);
+            gain.gain.setValueAtTime(0.14, now + i * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.28);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.06);
+            osc.stop(now + i * 0.06 + 0.3);
+          });
+        } else {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((f, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + i * 0.07);
+            gain.gain.setValueAtTime(0.16, now + i * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.65);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.07);
+            osc.stop(now + i * 0.07 + 0.7);
+          });
+        }
+      } catch (_) {}
+    }
+
+    function spawnBurst(cx, cy, count, palette, withEmojis = false) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const speed = 2.2 + Math.random() * 5.2;
+        fwParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.015 + Math.random() * 0.016,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          size: 2.5 + Math.random() * 2.5,
+          emoji: (withEmojis && i % 4 === 0) ? AUSSIE_EMOJIS[Math.floor(Math.random() * AUSSIE_EMOJIS.length)] : null
+        });
+      }
+    }
+
+    function runFireworksLoop(durationMs = 2600) {
+      const overlay = document.getElementById('rewardOverlay');
+      const canvas = document.getElementById('fireworksCanvas');
+      if (!overlay || !canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      overlay.classList.remove('hidden');
+
+      const start = performance.now();
+      if (fwAnimId) cancelAnimationFrame(fwAnimId);
+
+      const tick = (now) => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        fwParticles = fwParticles.filter(p => p.alpha > 0.02);
+        for (const p of fwParticles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08;
+          p.alpha -= p.decay;
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          if (p.emoji) {
+            ctx.font = '22px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(p.emoji, p.x, p.y);
+          } else {
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        if (now - start < durationMs || fwParticles.length > 0) {
+          fwAnimId = requestAnimationFrame(tick);
+        } else {
+          overlay.classList.add('hidden');
+          fwAnimId = null;
+        }
+      };
+      fwAnimId = requestAnimationFrame(tick);
+    }
+
+    function showRewardBanner(icon, text, duration = 2200) {
+      const banner = document.getElementById('rewardBanner');
+      const iconEl = document.getElementById('rewardBannerIcon');
+      const textEl = document.getElementById('rewardBannerText');
+      if (!banner || !iconEl || !textEl) return;
+      iconEl.textContent = icon;
+      textEl.textContent = text;
+      banner.classList.remove('opacity-0', 'scale-90');
+      banner.classList.add('opacity-100', 'scale-100');
+      setTimeout(() => {
+        banner.classList.remove('opacity-100', 'scale-100');
+        banner.classList.add('opacity-0', 'scale-90');
+      }, duration);
+    }
+
+    window.triggerSmallReward = function(label = '', xp = 10) {
+      playRewardSound('small');
+      if (navigator.vibrate) navigator.vibrate(25);
+      const icon = AUSSIE_EMOJIS[Math.floor(Math.random() * AUSSIE_EMOJIS.length)];
+      const praise = label || AUSSIE_PRAISES[Math.floor(Math.random() * AUSSIE_PRAISES.length)];
+      showRewardBanner(icon, `+${xp} XP ・ ${praise}`, 1800);
+      fwParticles = [];
+      spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.32, 28, ['#2B7A76', '#FCD34D', '#FB923C', '#5EEAD4', '#FFFFFF'], true);
+      runFireworksLoop(1400);
+    };
+
+    window.triggerBigReward = function(label = '自己ベスト更新！', xp = 25) {
+      playRewardSound('big');
+      if (navigator.vibrate) navigator.vibrate([40, 50, 80]);
+      const skyline = document.getElementById('skylineSydney');
+      if (skyline) {
+        skyline.classList.remove('hidden');
+        requestAnimationFrame(() => skyline.classList.remove('opacity-0'));
+        setTimeout(() => {
+          skyline.classList.add('opacity-0');
+          setTimeout(() => skyline.classList.add('hidden'), 500);
+        }, 2800);
+      }
+      showRewardBanner('🎆', `+${xp} XP ・ ${label}`, 2600);
+      fwParticles = [];
+      const pal = ['#F59E0B', '#FCD34D', '#5EEAD4', '#FB7185', '#A78BFA', '#FFFFFF'];
+      spawnBurst(window.innerWidth * 0.3, window.innerHeight * 0.28, 42, pal);
+      setTimeout(() => spawnBurst(window.innerWidth * 0.7, window.innerHeight * 0.24, 48, pal), 350);
+      setTimeout(() => spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.2, 56, pal), 750);
+      runFireworksLoop(3000);
+    };
+
     // =========================================================
     // AI COACH SYSTEM PROMPT (ENGLISH NATIVE PROFESSIONAL)
     // =========================================================
@@ -747,7 +955,6 @@
     function loadFamilyStore() {
       const raw = JSON.parse(localStorage.getItem(FAMILY_STORE_KEY) || 'null');
       if (raw && Array.isArray(raw.profiles) && raw.profiles.length > 0) return raw;
-      // 既存の単一ユーザーデータを初回プロフィールとして自動移行
       const legacy = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
       const initialId = 'member-main';
       const migrated = {
@@ -1013,7 +1220,6 @@
       document.getElementById('homeDayBadge').textContent = `Day ${d} / 90`;
       document.getElementById('homeProgressLabel').textContent = `Day ${d} / 90`;
 
-      // Dashboard & Level calculation
       const xp = state.xp || 0;
       const level = Math.floor(xp / 100) + 1;
       const xpInLevel = xp % 100;
@@ -1035,6 +1241,7 @@
       document.getElementById('dashStreak').textContent = `${state.streak || 1}日`;
       document.getElementById('dashDoneLessons').textContent = `${doneCount} / 270`;
       document.getElementById('dashAvgScore').textContent = avgBest !== null ? `${avgBest}%` : '-';
+      updateSoundButton();
       renderFamilyLeaderboard();
 
       const cards = document.getElementById('homeTodayCards');
@@ -1287,6 +1494,7 @@
         state.xp += xpGain;
         saveState();
         renderHeader();
+        triggerSmallReward('口頭英作文完了', xpGain);
 
         resultEl.classList.remove('hidden');
         resultEl.innerHTML = `
@@ -1326,6 +1534,11 @@
       if (!state.history[lesson.id]) state.history[lesson.id] = [];
       state.history[lesson.id].push({ score, mode: 'ｼｬﾄﾞ' });
       if (state.history[lesson.id].length > 8) state.history[lesson.id].shift();
+      if (score > prevBest) {
+        triggerBigReward(`自己ベスト更新 ${score}%！`, xpGain);
+      } else {
+        triggerSmallReward('シャドーイング完了', xpGain);
+      }
       saveState();
       renderHeader();
 
@@ -1725,6 +1938,7 @@ Word match score: ${score}%
 
     // INIT
     applyTheme();
+    updateSoundButton();
     lucide.createIcons();
   </script>
 
@@ -1749,7 +1963,6 @@ Word match score: ${score}%
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Firebase 初期化用変数とヘルパー
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyCG13jXtVMIUpsPyNhuOHsOHy0l9XwGcto",
       authDomain: "ozspeak-studio.firebaseapp.com",
@@ -1847,14 +2060,12 @@ Word match score: ${score}%
         const avg = bestScores.length > 0
           ? Math.round(bestScores.reduce((a, b) => a + b, 0) / bestScores.length)
           : null;
-        // 1. 個人の詳細学習記録（90日ロードマップ・ベスト・履歴・XP）を完全保存
         const userStateRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'data', 'ozspeak_state');
         await setDoc(userStateRef, {
           state,
           updatedAt: Date.now()
         }, { merge: true });
 
-        // 2. ファミリーランキング用の集計データも更新
         const profileRef = doc(db, 'artifacts', appId, 'public', 'data', 'family_leaderboard', currentUser.uid);
         await setDoc(profileRef, {
           uid: currentUser.uid,
@@ -1911,7 +2122,6 @@ Word match score: ${score}%
       });
     }
 
-    // 既存の saveState にクラウド同期をフック
     const originalSaveState = window.saveState;
     window.saveState = function() {
       if (typeof originalSaveState === 'function') originalSaveState();
@@ -1934,7 +2144,6 @@ Word match score: ${score}%
         landingFeedback.classList.remove('hidden');
       };
 
-      // 押下した瞬間の視覚フィードバック（マウス/タッチ両対応）
       if (landingBtn) {
         landingBtn.classList.add('is-pressed');
         setTimeout(() => landingBtn.classList.remove('is-pressed'), 180);
@@ -1993,7 +2202,6 @@ Word match score: ${score}%
         auth = getAuth(app);
         db = getFirestore(app);
 
-        // ログイン状態をブラウザに永続保持（一度ログインしたら維持）
         setPersistence(auth, browserLocalPersistence).catch(() => {});
 
         onAuthStateChanged(auth, async (user) => {
@@ -2015,10 +2223,10 @@ Word match score: ${score}%
             await loadMyProgressFromCloud();
             await syncMyProgressToCloud();
             startCloudLeaderboardListener();
-            // ログイン済みなら自動でダッシュボード（ベンチマーク画面）へ直行
             enterApp('home');
           } else {
             if (signInBtn) signInBtn.classList.remove('hidden');
+            if (signOutBtn) signOutBtn.classList.remove('hidden');
             if (signOutBtn) signOutBtn.classList.add('hidden');
             if (userInfo) userInfo.textContent = 'Googleアカウントで1タップログインすると、離れて暮らす家族ともXP・ランキングを自動共有できます。';
             if (landingNote) landingNote.textContent = '一度ログインすると、次回からはログインしたまま自動でダッシュボード（ベンチマーク）が開きます。';
