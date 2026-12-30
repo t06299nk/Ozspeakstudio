@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OzSpeak Studio v3.18.1 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.18.6 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -61,6 +61,12 @@
     body.theme-dark .border-stone-200\/80,
     body.theme-dark .border-stone-200\/70,
     body.theme-dark .border-stone-100 { border-color: #334155 !important; }
+    body.theme-dark #landingGoogleSignInBtn {
+      background-color: #131314 !important;
+      color: #E3E3E3 !important;
+      border-color: #8E918F !important;
+    }
+    body.theme-dark #landingGoogleSignInBtn:hover { background-color: #202124 !important; }
     body.theme-dark .bg-eucalyptus-soft,
     body.theme-dark .bg-eucalyptus-soft\/70,
     body.theme-dark .bg-eucalyptus-soft\/60,
@@ -97,21 +103,28 @@
     body.theme-bedtime .border-stone-200\/80,
     body.theme-bedtime .border-stone-200\/70,
     body.theme-bedtime .border-stone-100 { border-color: #3E2D20 !important; }
-    body.theme-bedtime .bg-eucalyptus { background-color: #B45309 !important; border-color: #B45309 !important; }
-    body.theme-bedtime .bg-eucalyptus-soft,
-    body.theme-bedtime .bg-eucalyptus-soft\/70,
-    body.theme-bedtime .bg-eucalyptus-soft\/60,
-    body.theme-bedtime .bg-eucalyptus-soft\/40 { background-color: rgba(217, 119, 6, 0.16) !important; }
-    body.theme-bedtime .text-eucalyptus { color: #FBBF24 !important; }
-    body.theme-bedtime .bg-ochre-light,
-    body.theme-bedtime .bg-ochre-light\/50 { background-color: rgba(245, 158, 11, 0.2) !important; }
-    body.theme-bedtime .text-ochre-dark { color: #FDE68A !important; }
-    body.theme-bedtime textarea,
-    body.theme-bedtime input,
-    body.theme-bedtime select { background-color: #16100B !important; color: #FBEAD6 !important; border-color: #3E2D20 !important; }
-
-    .card-surface { background-color: #FFFFFF; border-color: #E7E5E4; }
-
+    body.theme-bedtime #landingGoogleSignInBtn {
+      background-color: #2D2016 !important;
+      color: #FBEAD6 !important;
+      border-color: #8C6D53 !important;
+    }
+    body.theme-bedtime #landingGoogleSignInBtn:hover { background-color: #3A2A1E !important; }
+    #landingGoogleSignInBtn.is-pressed {
+      transform: scale(0.965) !important;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) inset !important;
+    }
+    @keyframes ozSpin {
+      to { transform: rotate(360deg); }
+    }
+    .oz-spinner {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      border: 2.5px solid currentColor;
+      border-right-color: transparent;
+      animation: ozSpin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -128,31 +141,51 @@
        1. LANDING PAGE
        ========================================================= -->
   <div id="landingPage" class="min-h-screen flex flex-col bg-sand">
-    <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-eucalyptus text-white flex items-center justify-center shadow-sm">
-          <i data-lucide="waves" class="w-5 h-5"></i>
+    <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-[10px] overflow-hidden shadow-sm shrink-0 bg-gradient-to-br from-[#2B7A76] to-[#134E4A] flex items-center justify-center ring-1 ring-black/10">
+          <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" aria-label="OzSpeak Studio Logo">
+            <rect width="40" height="40" rx="10" fill="url(#ozLogoGradLanding)"/>
+            <path d="M12 20V16M16.5 25V15M21 28V12M25.5 24V16M30 21V19" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="29.5" cy="11.5" r="2.2" fill="#FCD34D"/>
+            <defs>
+              <linearGradient id="ozLogoGradLanding" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2B7A76"/>
+                <stop offset="1" stop-color="#134E4A"/>
+              </linearGradient>
+            </defs>
+          </svg>
         </div>
-        <div class="leading-tight">
+        <div class="leading-tight min-w-0">
           <div class="flex items-center gap-1.5">
-            <span class="text-base font-extrabold tracking-tight">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.18.1</span>
+            <span class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.18.6</span>
           </div>
-          <span class="block text-[10px] font-medium opacity-70">Australian Native Fluency Engine</span>
+          <span class="block text-[10px] font-medium opacity-70 truncate">Australian Native Fluency Engine</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <div class="inline-flex items-center bg-white border border-stone-200 rounded-full p-0.5 shadow-sm" role="group" aria-label="テーマ切替">
+      <div class="flex items-center gap-2 shrink-0 ml-auto">
+        <div class="hidden sm:inline-flex items-center bg-white border border-stone-200 rounded-full p-0.5 shadow-sm" role="group" aria-label="テーマ切替">
           <button type="button" onclick="setThemeMode('auto')" data-theme-btn="auto" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="デバイス設定に自動連動">💻</button>
           <button type="button" onclick="setThemeMode('light')" data-theme-btn="light" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ライト">☀️</button>
           <button type="button" onclick="setThemeMode('dark')" data-theme-btn="dark" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ダーク">🌙</button>
           <button type="button" onclick="setThemeMode('bedtime')" data-theme-btn="bedtime" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="Bedtime（おやすみ）">🕯️</button>
         </div>
 
-        <button type="button" onclick="enterApp('home')" class="text-xs font-bold px-3.5 py-2 rounded-full bg-white border border-stone-200 text-slateink hover:border-eucalyptus transition-colors shadow-sm">
+        <button type="button" onclick="enterApp('home')" class="text-xs font-bold px-3.5 py-2 rounded-full bg-white border border-stone-200 text-slateink hover:border-eucalyptus transition-colors shadow-sm whitespace-nowrap">
           アプリを開く
         </button>
+      </div>
+
+      <!-- Mobile-only theme switcher row (prevents overlap with logo) -->
+      <div class="w-full sm:hidden flex justify-end pt-0.5">
+        <div class="inline-flex items-center bg-white border border-stone-200 rounded-full p-0.5 shadow-sm" role="group" aria-label="テーマ切替（モバイル）">
+          <button type="button" onclick="setThemeMode('auto')" data-theme-btn="auto" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="デバイス設定に自動連動">💻</button>
+          <button type="button" onclick="setThemeMode('light')" data-theme-btn="light" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ライト">☀️</button>
+          <button type="button" onclick="setThemeMode('dark')" data-theme-btn="dark" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ダーク">🌙</button>
+          <button type="button" onclick="setThemeMode('bedtime')" data-theme-btn="bedtime" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="Bedtime（おやすみ）">🕯️</button>
+        </div>
       </div>
     </header>
 
@@ -183,16 +216,17 @@
                 学習記録・XP・ファミリーランキング・AIコーチ設定が、どの端末からでも自動で同期されます。
               </p>
             </div>
-
-            <button type="button" id="landingGoogleSignInBtn" onclick="signInWithGoogle()" class="w-full h-12 px-5 rounded-xl bg-white hover:bg-stone-50 active:scale-[0.99] text-[#1F1F1F] border border-[#747775]/40 shadow-sm hover:shadow transition-all flex items-center justify-center gap-3 text-sm font-bold disabled:opacity-60 disabled:cursor-not-allowed">
+            <button type="button" id="landingGoogleSignInBtn" onclick="signInWithGoogle()" class="w-full h-12 px-5 rounded-xl bg-white hover:bg-stone-50 active:scale-[0.965] active:shadow-inner text-[#1F1F1F] border border-[#747775]/40 shadow-sm hover:shadow transition-all duration-150 flex items-center justify-center gap-3 text-sm font-bold disabled:opacity-75 disabled:cursor-not-allowed select-none">
               <svg id="landingGoogleIcon" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
                 <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
                 <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
                 <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
               </svg>
+              <span id="landingGoogleSpinner" class="hidden oz-spinner" aria-hidden="true"></span>
               <span id="landingGoogleBtnLabel">Googleで続ける</span>
             </button>
+            <p id="landingGoogleFeedback" class="hidden text-[11px] font-bold text-eucalyptus text-center transition-opacity" aria-live="polite"></p>
 
             <div class="relative flex items-center py-0.5">
               <div class="flex-grow border-t border-stone-200/80"></div>
@@ -253,21 +287,31 @@
   <div id="appShell" class="hidden min-h-screen flex flex-col">
     <header class="sticky top-0 z-30 bg-sand/95 backdrop-blur border-b border-stone-200/80">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="h-14 flex items-center justify-between gap-2">
+        <div class="h-14 flex items-center justify-between gap-2 min-w-0">
           <button type="button" onclick="switchTab('home')" class="flex items-center gap-2 shrink-0 text-left group" title="ホーム（90日インデックス）を開く">
-            <div class="w-8 h-8 rounded-xl bg-eucalyptus group-hover:bg-eucalyptus-light text-white flex items-center justify-center shadow-sm transition-colors">
-              <i data-lucide="waves" class="w-4 h-4"></i>
+            <div class="w-8 h-8 rounded-[9px] overflow-hidden shadow-sm shrink-0 bg-gradient-to-br from-[#2B7A76] to-[#134E4A] flex items-center justify-center ring-1 ring-black/10 group-hover:scale-105 transition-transform">
+              <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" aria-label="OzSpeak Studio Logo">
+                <rect width="40" height="40" rx="10" fill="url(#ozLogoGradApp)"/>
+                <path d="M12 20V16M16.5 25V15M21 28V12M25.5 24V16M30 21V19" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="29.5" cy="11.5" r="2.2" fill="#FCD34D"/>
+                <defs>
+                  <linearGradient id="ozLogoGradApp" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#2B7A76"/>
+                    <stop offset="1" stop-color="#134E4A"/>
+                  </linearGradient>
+                </defs>
+              </svg>
             </div>
-            <div class="leading-tight">
+            <div class="leading-tight shrink-0">
               <div class="flex items-center gap-1.5">
-                <h1 class="text-sm sm:text-base font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.18.1</span>
+                <h1 class="text-sm sm:text-base font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
+                <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.18.6</span>
               </div>
               <p class="text-[10px] opacity-60 hidden sm:block">ホーム・90日ロードマップへ</p>
             </div>
           </button>
 
-          <div class="flex items-center gap-1.5 sm:gap-2">
+          <div class="flex items-center gap-1 sm:gap-2 shrink-0">
             <div class="hidden sm:inline-flex items-center bg-white border border-stone-200/90 rounded-full p-0.5 shadow-sm" role="group" aria-label="画面テーマ切替">
               <button type="button" onclick="setThemeMode('auto')" data-theme-btn="auto" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="デバイス設定に自動連動">💻</button>
               <button type="button" onclick="setThemeMode('light')" data-theme-btn="light" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="ライト">☀️</button>
@@ -275,22 +319,22 @@
               <button type="button" onclick="setThemeMode('bedtime')" data-theme-btn="bedtime" class="theme-pill px-2 py-1 rounded-full text-[11px] font-bold transition-all" title="Bedtime（おやすみ）">🕯️</button>
             </div>
 
-            <button type="button" onclick="openProfileModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-stone-200/90 text-[11px] font-bold text-slateink hover:border-eucalyptus transition-colors shadow-sm" title="家族プロフィール切替">
+            <button type="button" onclick="openProfileModal()" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-full bg-white border border-stone-200/90 text-[11px] font-bold text-slateink hover:border-eucalyptus transition-colors shadow-sm" title="家族プロフィール切替">
               <span id="headerProfileAvatar">👤</span>
               <span id="headerProfileName" class="max-w-[70px] truncate hidden sm:inline">メイン</span>
             </button>
 
-            <button type="button" onclick="openAiSettings()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-stone-200/90 text-[11px] font-bold text-slateink hover:border-eucalyptus transition-colors shadow-sm" title="AIコーチ設定">
+            <button type="button" onclick="openAiSettings()" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-full bg-white border border-stone-200/90 text-[11px] font-bold text-slateink hover:border-eucalyptus transition-colors shadow-sm" title="AIコーチ設定">
               <i data-lucide="settings" class="w-3.5 h-3.5 text-eucalyptus"></i>
               <span class="hidden sm:inline">AI設定</span>
             </button>
 
-            <button type="button" onclick="showLanding()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-stone-200/90 text-[11px] font-bold text-slateink hover:border-eucalyptus transition-colors shadow-sm" title="トップページへ戻る">
+            <button type="button" onclick="showLanding()" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-full bg-white border border-stone-200/90 text-[11px] font-bold text-slateink hover:border-eucalyptus transition-colors shadow-sm" title="トップページへ戻る">
               <i data-lucide="home" class="w-3.5 h-3.5 text-eucalyptus"></i>
               <span class="hidden sm:inline">トップ</span>
             </button>
 
-            <div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-full border border-stone-200/90 shadow-sm">
+            <div class="flex items-center gap-1 bg-white px-2 sm:px-2.5 py-1 rounded-full border border-stone-200/90 shadow-sm">
               <span class="text-[11px] font-bold text-ochre-dark flex items-center gap-1">
                 <i data-lucide="flame" class="w-3.5 h-3.5 text-ochre"></i>
                 <span id="streakCount">1</span>日
@@ -1866,21 +1910,53 @@ Word match score: ${score}%
     };
 
     window.signInWithGoogle = async function() {
+      const landingBtn = document.getElementById('landingGoogleSignInBtn');
+      const landingLabel = document.getElementById('landingGoogleBtnLabel');
+      const landingIcon = document.getElementById('landingGoogleIcon');
+      const landingSpinner = document.getElementById('landingGoogleSpinner');
+      const landingFeedback = document.getElementById('landingGoogleFeedback');
+
+      const setFeedback = (msg, isError = false) => {
+        if (!landingFeedback) return;
+        landingFeedback.textContent = msg;
+        landingFeedback.className = isError
+          ? 'text-[11px] font-bold text-red-500 text-center'
+          : 'text-[11px] font-bold text-eucalyptus text-center';
+        landingFeedback.classList.remove('hidden');
+      };
+
+      // 押下した瞬間の視覚フィードバック（マウス/タッチ両対応）
+      if (landingBtn) {
+        landingBtn.classList.add('is-pressed');
+        setTimeout(() => landingBtn.classList.remove('is-pressed'), 180);
+      }
+
       if (!auth) {
+        setFeedback('ローカルモードで動作中（クラウド未設定）。ゲスト利用でそのまま開けます。', true);
         setCloudStatus('ℹ️ クラウド接続設定が見つからないため、現在は端末内プロフィールで動作中です。', 'ローカル動作', false);
         return;
       }
-      const landingBtn = document.getElementById('landingGoogleSignInBtn');
-      const landingLabel = document.getElementById('landingGoogleBtnLabel');
+
       try {
         if (landingBtn) landingBtn.disabled = true;
+        if (landingIcon) landingIcon.classList.add('hidden');
+        if (landingSpinner) landingSpinner.classList.remove('hidden');
         if (landingLabel) landingLabel.textContent = 'Googleアカウントを確認中...';
+        setFeedback('ポップアップを確認中... 押下を受け付けました。');
+
         const provider = new GoogleAuthProvider();
         await signInWithPopup(auth, provider);
+        setFeedback('ログイン完了！ダッシュボードへ移動します...');
       } catch (e) {
-        setCloudStatus(`⚠️ Googleログインに失敗しました: ${e?.message || e}`, 'ログイン失敗', false);
+        const msg = e?.code === 'auth/popup-closed-by-user'
+          ? 'ログイン画面が閉じられました。もう一度タップしてください。'
+          : `Googleログインに失敗しました: ${e?.message || e}`;
+        setFeedback(msg, true);
+        setCloudStatus(`⚠️ ${msg}`, 'ログイン失敗', false);
       } finally {
         if (landingBtn) landingBtn.disabled = false;
+        if (landingIcon) landingIcon.classList.remove('hidden');
+        if (landingSpinner) landingSpinner.classList.add('hidden');
         if (landingLabel) landingLabel.textContent = 'Googleで続ける';
       }
     };
