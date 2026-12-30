@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OzSpeak Studio v3.8 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.9 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -136,7 +136,7 @@
         <div class="leading-tight">
           <div class="flex items-center gap-1.5">
             <span class="text-base font-extrabold tracking-tight">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.8</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.9</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70">Australian Native Fluency Engine</span>
         </div>
@@ -231,7 +231,7 @@
             <div class="leading-tight">
               <div class="flex items-center gap-1.5">
                 <h1 class="text-sm sm:text-base font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors">OzSpeak <span class="text-eucalyptus">Studio</span></h1>
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.8</span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20">v3.9</span>
               </div>
               <p class="text-[10px] opacity-60 hidden sm:block">ホーム・90日ロードマップへ</p>
             </div>
@@ -337,7 +337,7 @@
               <p id="lessonNote" class="text-xs text-stone-500"></p>
             </div>
             <div id="speakTimerBar" class="hidden flex items-center justify-between pt-2">
-              <span class="text-xs font-bold text-ochre-dark">10秒以内に口頭で言ってみよう！</span>
+              <span class="text-xs font-bold text-ochre-dark">10秒以内に、自分の英語で言ってみよう！（お手本通りでなくてOK）</span>
               <span id="speakTimerCount" class="text-sm font-extrabold text-ochre tabular-nums">10s</span>
             </div>
           </div>
@@ -362,11 +362,11 @@
             </div>
           </div>
 
-          <!-- Coach Result -->
+          <!-- Coach Result (Word-level for Shadowing / Communication summary for Speaking) -->
           <div id="coachResult" class="hidden rounded-2xl border border-stone-200 bg-sand/50 p-4 space-y-3"></div>
 
-          <!-- Gemini Result -->
-          <div id="geminiCoachResult" class="hidden rounded-2xl border border-eucalyptus/30 bg-eucalyptus-soft/40 p-4 space-y-2 text-xs"></div>
+          <!-- Gemini AI Coach Result (Always shown after diagnosis with clear CTA if key missing) -->
+          <div id="geminiCoachResult" class="hidden rounded-2xl border border-eucalyptus/30 bg-eucalyptus-soft/40 p-4 space-y-2.5 text-xs"></div>
 
           <!-- History Chart (Last 8 Attempts) -->
           <div class="pt-3 border-t border-stone-100 space-y-2.5">
@@ -449,7 +449,7 @@
         <button type="button" onclick="closeAiSettings()" class="text-stone-400 hover:text-slateink font-bold">✕</button>
       </div>
       <p class="text-xs text-stone-500 leading-relaxed">
-        Gemini APIキーを設定すると、発話診断・AI実践会話・英文変換で本格的なAIフィードバックが受けられます。キーはあなたの端末（localStorage）にのみ保存されます。
+        Gemini APIキーを設定すると、<strong>口頭英作文の意味評価・自然なオージー表現の提案・シャドーイング添削・AI実践会話</strong>がすべて本格AIコーチングに切り替わります。キーはあなたの端末（localStorage）にのみ保存されます。
       </p>
       <input id="geminiKeyInput" type="password" placeholder="AIza..." class="w-full rounded-xl border border-stone-200 px-3.5 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-eucalyptus/30" />
       <div class="flex justify-end gap-2">
@@ -739,7 +739,6 @@
         return;
       }
 
-      // Reset current attempt UI (history chart stays intact)
       transcriptEl.value = '';
       document.getElementById('coachResult').classList.add('hidden');
       document.getElementById('geminiCoachResult').classList.add('hidden');
@@ -784,6 +783,12 @@
       }
     }
 
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
     function runShadowCoach() {
       const lesson = getActiveLesson();
       const spokenRaw = document.getElementById('shadowTranscript').value.trim();
@@ -795,6 +800,35 @@
         return;
       }
 
+      document.getElementById('englishRevealBox').classList.remove('hidden');
+
+      if (practiceMode === 'speak') {
+        // 口頭英作文モード：定型文との単語一致率ではなく「意味が伝わる表現が出たか」を主軸に評価
+        const wordCount = spokenRaw.split(/\s+/).filter(Boolean).length;
+        const estScore = Math.min(95, Math.max(40, 45 + Math.min(5, wordCount) * 8));
+        const xpGain = 15;
+        state.xp += xpGain;
+        saveState();
+        renderHeader();
+
+        resultEl.classList.remove('hidden');
+        resultEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-extrabold text-slateink">口頭英作文：表現チェック完了</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-ochre-light text-ochre-dark">+${xpGain} XP</span>
+          </div>
+          <div class="space-y-1.5 text-xs">
+            <p class="text-stone-600"><span class="font-bold text-slateink">あなた：</span>${escapeHtml(spokenRaw)}</p>
+            <p class="text-stone-600"><span class="font-bold text-eucalyptus">模範表現：</span>${escapeHtml(lesson.en)}</p>
+          </div>
+          <p class="text-[11px] text-stone-500">※ 口頭英作文はお手本通りでなくてもOK！下のAIコーチで「意味の伝わりやすさ」と「より自然な表現」を確認しましょう。</p>
+        `;
+        status.textContent = '診断完了（口頭英作文）';
+        runGeminiFeedbackIfEnabled(lesson, spokenRaw, estScore, 'speak');
+        return;
+      }
+
+      // シャドーイングモード：お手本との単語一致率を可視化
       const targetWords = normalizeText(lesson.en).split(/\s+/).filter(Boolean);
       const spokenWords = new Set(normalizeText(spokenRaw).split(/\s+/).filter(Boolean));
 
@@ -814,16 +848,15 @@
       }
       state.xp += xpGain;
       if (!state.history[lesson.id]) state.history[lesson.id] = [];
-      state.history[lesson.id].push({ score, mode: practiceMode === 'speak' ? '英作' : 'ｼｬﾄﾞ' });
+      state.history[lesson.id].push({ score, mode: 'ｼｬﾄﾞ' });
       if (state.history[lesson.id].length > 8) state.history[lesson.id].shift();
       saveState();
       renderHeader();
 
-      document.getElementById('englishRevealBox').classList.remove('hidden');
       resultEl.classList.remove('hidden');
       resultEl.innerHTML = `
         <div class="flex items-center justify-between">
-          <span class="text-sm font-extrabold text-slateink">診断スコア：<span class="text-eucalyptus text-lg">${score}%</span></span>
+          <span class="text-sm font-extrabold text-slateink">シャドーイング一致率：<span class="text-eucalyptus text-lg">${score}%</span></span>
           <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-ochre-light text-ochre-dark">+${xpGain} XP</span>
         </div>
         <div class="flex flex-wrap">${tokens.join('')}</div>
@@ -831,7 +864,7 @@
       `;
       status.textContent = '診断完了';
       renderScoreChart(lesson.id);
-      runGeminiFeedbackIfEnabled(lesson, spokenRaw, score);
+      runGeminiFeedbackIfEnabled(lesson, spokenRaw, score, 'shadow');
     }
 
     function renderScoreChart(lessonId) {
@@ -855,25 +888,63 @@
       `).join('');
     }
 
-    async function runGeminiFeedbackIfEnabled(lesson, spokenRaw, score) {
+    async function runGeminiFeedbackIfEnabled(lesson, spokenRaw, score, mode) {
       const key = localStorage.getItem('ozspeak_gemini_key');
       const box = document.getElementById('geminiCoachResult');
-      if (!key) return;
       box.classList.remove('hidden');
-      box.innerHTML = '✨ AIコーチがフィードバックを作成中...';
+
+      if (!key) {
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-eucalyptus">✨ Gemini AIコーチング（未接続）</p>
+              <p class="text-stone-600 mt-0.5">${mode === 'speak'
+                ? '口頭英作文では、APIキーを設定すると「日本語の意味が伝わるか」「より自然なオージー表現」をAIが添削します。'
+                : 'APIキーを設定すると、発話の癖や自然な言い換えをAIがコーチングします。'}</p>
+            </div>
+            <button type="button" onclick="openAiSettings()" class="px-3 py-1.5 rounded-full bg-eucalyptus text-white font-bold text-[11px] hover:bg-eucalyptus-light shrink-0">AI設定を開く</button>
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = '✨ Gemini AIコーチが分析中...';
+      const prompt = mode === 'speak'
+        ? `You are a friendly Australian English coach evaluating an oral translation exercise (口頭英作文).
+Japanese intent: "${lesson.jp}"
+Reference expression (for context only, learner does NOT need to match it word-for-word): "${lesson.en}"
+Learner said: "${spokenRaw}"
+
+Respond in Japanese with this exact concise format:
+・伝わる度：0〜100%（理由ひとこと）
+・良かった点：1行
+・より自然な表現：オージー職場で通じる英語を1つだけ`
+        : `You are a concise Australian English coach. Target: "${lesson.en}". Learner said: "${spokenRaw}". Word match score: ${score}%. Give 1 brief practical tip in Japanese (under 80 chars).`;
+
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: `You are a concise Australian English coach. Target: "${lesson.en}". Learner said: "${spokenRaw}". Score: ${score}%. Give 1 brief practical tip in Japanese (under 80 chars).` }] }]
-          })
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
         });
         const data = await res.json();
         const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'フィードバックを取得できませんでした。';
-        box.innerHTML = `<p class="font-bold text-eucalyptus">✨ AIコーチのひとこと</p><p class="text-slateink">${text}</p>`;
+
+        if (mode === 'speak') {
+          const m = text.match(/(\d{1,3})\s*%/);
+          const aiScore = m ? Math.min(100, Math.max(0, parseInt(m[1], 10))) : score;
+          const prevBest = state.best[lesson.id] || 0;
+          if (aiScore > prevBest) state.best[lesson.id] = aiScore;
+          if (!state.history[lesson.id]) state.history[lesson.id] = [];
+          state.history[lesson.id].push({ score: aiScore, mode: '英作' });
+          if (state.history[lesson.id].length > 8) state.history[lesson.id].shift();
+          saveState();
+          renderScoreChart(lesson.id);
+        }
+
+        box.innerHTML = `<p class="font-bold text-eucalyptus">✨ Gemini AIコーチング（${mode === 'speak' ? '口頭英作文・意味評価' : 'シャドーイング'}）</p><div class="text-slateink whitespace-pre-wrap leading-relaxed">${escapeHtml(text)}</div>`;
       } catch (_) {
-        box.innerHTML = '⚠️ AIフィードバックの取得に失敗しました。';
+        box.innerHTML = '⚠️ AIフィードバックの取得に失敗しました。APIキーや通信状況をご確認ください。';
       }
     }
 
@@ -932,7 +1003,7 @@
       const msg = input.value.trim();
       if (!msg) return;
       input.value = '';
-      log.innerHTML += `<div class="ml-auto bg-eucalyptus text-white rounded-2xl p-3 text-xs max-w-[85%]">${msg}</div>`;
+      log.innerHTML += `<div class="ml-auto bg-eucalyptus text-white rounded-2xl p-3 text-xs max-w-[85%]">${escapeHtml(msg)}</div>`;
       const key = localStorage.getItem('ozspeak_gemini_key');
       let reply = "No worries! That sounds like a solid plan. Let's align on the next step.";
       if (key) {
@@ -949,7 +1020,7 @@
           reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || reply;
         } catch (_) {}
       }
-      log.innerHTML += `<div class="bg-white border border-stone-200 rounded-2xl p-3 text-xs max-w-[85%]"><strong>Partner:</strong> ${reply}</div>`;
+      log.innerHTML += `<div class="bg-white border border-stone-200 rounded-2xl p-3 text-xs max-w-[85%]"><strong>Partner:</strong> ${escapeHtml(reply)}</div>`;
       log.scrollTop = log.scrollHeight;
     }
 
