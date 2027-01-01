@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OzSpeak Studio v3.57 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.59 — Australian Native Fluency Engine</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#1E5E4F">
   <script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }</script>
@@ -116,9 +116,7 @@
       color: #1F1F1F !important;
       border: 1px solid #DADCE0 !important;
     }
-    .google-signin-fixed:hover {
-      background-color: #F8F9FA !important;
-    }
+    .google-signin-fixed:hover { background-color: #F8F9FA !important; }
     body.theme-dark .google-signin-fixed,
     body.theme-bedtime .google-signin-fixed {
       background-color: #131314 !important;
@@ -126,9 +124,7 @@
       border: 1px solid #8E918F !important;
     }
     body.theme-dark .google-signin-fixed:hover,
-    body.theme-bedtime .google-signin-fixed:hover {
-      background-color: #1F1F20 !important;
-    }
+    body.theme-bedtime .google-signin-fixed:hover { background-color: #1F1F20 !important; }
 
     button, summary, [role="button"] {
       -webkit-tap-highlight-color: transparent;
@@ -207,9 +203,7 @@
       gap: 6px;
       animation: shapeFireworkPop 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .shape-firework svg {
-      filter: drop-shadow(0 0 12px currentColor);
-    }
+    .shape-firework svg { filter: drop-shadow(0 0 12px currentColor); }
     .firework-particle {
       position: fixed;
       pointer-events: none;
@@ -232,6 +226,40 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Phrase Discovery Card Theme Adaptation (Dark / Bedtime) */
+    .phrase-card-global { background: linear-gradient(135deg, rgba(230,241,237,0.85), #FFFFFF 55%, rgba(247,245,240,0.65)); border-color: rgba(30,94,79,0.25); }
+    .phrase-card-ukau { background: linear-gradient(135deg, #F0F9FF, #FFFFFF 55%, rgba(247,245,240,0.65)); border-color: rgba(186,230,253,0.85); }
+    .phrase-card-au { background: linear-gradient(135deg, #FFFBEB, #FFFFFF 55%, rgba(255,247,237,0.7)); border-color: rgba(253,230,138,0.85); }
+
+    body.theme-dark .phrase-card-global { background: linear-gradient(135deg, rgba(30,94,79,0.34), #1E293B 58%, #0F172A); border-color: rgba(52,211,153,0.28); }
+    body.theme-dark .phrase-card-ukau { background: linear-gradient(135deg, rgba(30,96,145,0.34), #1E293B 58%, #0F172A); border-color: rgba(56,189,248,0.28); }
+    body.theme-dark .phrase-card-au { background: linear-gradient(135deg, rgba(200,125,50,0.28), #1E293B 58%, #0F172A); border-color: rgba(251,191,36,0.28); }
+
+    body.theme-bedtime .phrase-card-global { background: linear-gradient(135deg, rgba(46,64,56,0.55), #26201A 58%, #1A1612); border-color: rgba(224,159,86,0.25); }
+    body.theme-bedtime .phrase-card-ukau { background: linear-gradient(135deg, rgba(40,56,72,0.55), #26201A 58%, #1A1612); border-color: rgba(224,159,86,0.25); }
+    body.theme-bedtime .phrase-card-au { background: linear-gradient(135deg, rgba(92,60,34,0.55), #26201A 58%, #1A1612); border-color: rgba(224,159,86,0.32); }
+
+    body.theme-dark .phrase-card-trivia { background-color: rgba(120,53,15,0.28) !important; border-color: rgba(251,191,36,0.28) !important; color: #FDE68A !important; }
+    body.theme-bedtime .phrase-card-trivia { background-color: rgba(92,60,34,0.45) !important; border-color: rgba(224,159,86,0.32) !important; color: #F5E6D3 !important; }
+    body.theme-dark .phrase-card-en { color: #34D399 !important; }
+    body.theme-bedtime .phrase-card-en { color: #F2B872 !important; }
+
+    /* Phrase Discovery Swipe Carousel */
+    #phraseCarouselViewport {
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #phraseCardTrack {
+      display: flex;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    #phraseCardTrack.is-dragging {
+      transition: none !important;
+    }
   </style>
 </head>
 <body class="min-h-screen pb-24">
@@ -244,7 +272,7 @@
         <div class="leading-tight min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.57</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.59</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70 truncate">Australian Native Fluency Engine</span>
         </div>
@@ -311,7 +339,7 @@
     </main>
 
     <footer class="text-center text-[11px] text-stone-400">
-      OzSpeak Studio v3.57 — Built for Global Business &amp; Australian Fluency
+      OzSpeak Studio v3.59 — Built for Global Business &amp; Australian Fluency
     </footer>
   </div>
 
@@ -324,7 +352,7 @@
           <div class="leading-tight min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-sm font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.57</span>
+              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.59</span>
             </div>
           </div>
         </button>
@@ -361,6 +389,9 @@
               <span id="dailyRingText" class="absolute text-xs font-extrabold text-eucalyptus tabular-nums">0/3</span>
             </div>
           </div>
+
+          <!-- ① 昨日のリベンジ1語（記録があるときだけ1行出現） -->
+          <div id="homeRevengeRow" class="hidden"></div>
 
           <div id="homeTodayLessons" class="space-y-2.5"></div>
 
@@ -482,9 +513,15 @@
               <h2 class="text-base font-extrabold text-slateink">📚 フレーズ帳（全270件）</h2>
               <p class="text-[11px] text-stone-500">マスター済み <span id="phraseMasterCount" class="font-extrabold text-eucalyptus">0</span> / 270（🔊で+1 XP）</p>
             </div>
-            <button type="button" id="playFavBtn" onclick="togglePlayFavPhrases()" class="px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-extrabold">
-              ▶ お気に入りを連続再生
-            </button>
+            <div class="flex items-center gap-2">
+              <div class="inline-flex bg-sand rounded-full p-0.5 border border-stone-200/70">
+                <button type="button" id="pvListBtn" onclick="setPhraseViewMode('list')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-colors bg-white text-eucalyptus shadow-sm">一覧</button>
+                <button type="button" id="pvCardBtn" onclick="setPhraseViewMode('card')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-colors text-stone-500">🃏 めくる</button>
+              </div>
+              <button type="button" id="playFavBtn" onclick="togglePlayFavPhrases()" class="px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-extrabold">
+                ▶ お気に入りを連続再生
+              </button>
+            </div>
           </div>
 
           <div class="w-full h-2 rounded-full bg-sand overflow-hidden">
@@ -492,7 +529,7 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <input id="phraseSearch" type="search" oninput="phraseDisplayLimit = 60; renderPhrases()" placeholder="検索（英語・日本語・#非制限which など）" class="flex-1 min-w-0 px-3.5 py-2 rounded-2xl bg-sand border border-stone-200/70 text-xs focus:outline-none focus:border-eucalyptus" />
+            <input id="phraseSearch" type="search" oninput="phraseDisplayLimit = 60; phraseCardIdx = 0; if (this.value.trim()) phraseViewMode = 'list'; renderPhrases()" placeholder="検索（英語・日本語・#非制限which など）" class="flex-1 min-w-0 px-3.5 py-2 rounded-2xl bg-sand border border-stone-200/70 text-xs focus:outline-none focus:border-eucalyptus" />
             <button type="button" onclick="clearPhraseSearch()" class="px-3 py-2 rounded-2xl bg-sand text-xs font-bold text-stone-500 whitespace-nowrap shrink-0">クリア</button>
           </div>
 
@@ -519,6 +556,7 @@
           <div id="syntaxTagBar" class="flex gap-1.5 overflow-x-auto no-scrollbar pt-0.5"></div>
         </div>
 
+        <div id="phrasesCardView" class="hidden"></div>
         <div id="phrasesList" class="space-y-2.5"></div>
         <div id="phrasesMoreWrap" class="hidden text-center">
           <button type="button" onclick="phraseDisplayLimit += 60; renderPhrases()" class="px-5 py-2.5 rounded-full bg-white border border-stone-200 text-xs font-extrabold text-eucalyptus shadow-sm hover:bg-eucalyptus-soft">もっと見る (+60件)</button>
@@ -540,7 +578,6 @@
             </div>
           </div>
 
-          <!-- 3-way Accent & Persona Selector -->
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             <button type="button" data-chat-persona="au" onclick="setChatPersona('au')" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 border transition-colors">🇦🇺 豪州（シドニー）</button>
             <button type="button" data-chat-persona="uk" onclick="setChatPersona('uk')" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 border transition-colors">🇬🇧 イギリス</button>
@@ -552,7 +589,6 @@
           <div id="chatStarterChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pt-1"></div>
 
           <div class="pt-1 space-y-2">
-            <!-- 音声入力（デフォルト） -->
             <div id="chatVoiceBox" class="flex flex-col items-center gap-1.5">
               <button type="button" id="chatVoiceBtn" onclick="toggleChatVoiceInput()" class="w-full py-3 rounded-2xl bg-eucalyptus text-white text-xs sm:text-sm font-extrabold shadow-sm hover:bg-eucalyptus-light flex items-center justify-center gap-2 transition-all">
                 <span>🎙</span><span>押して英語で話す（音声入力）</span>
@@ -562,7 +598,6 @@
                 ⌨️ テキストで入力する
               </button>
             </div>
-            <!-- テキスト入力（サブ） -->
             <div id="chatTextBox" class="hidden space-y-1.5">
               <div class="flex items-center gap-2">
                 <input id="chatInput" type="text" onkeydown="if(event.key==='Enter') sendChatMessage()" placeholder="英語で返信してみよう…" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl bg-sand border border-stone-200/70 text-xs focus:outline-none focus:border-eucalyptus" />
@@ -736,6 +771,13 @@
         <button type="button" onclick="nextGuideStep()" id="guideNextBtn" class="flex-1 py-2 rounded-full bg-eucalyptus text-white text-xs font-extrabold">次へ</button>
       </div>
     </div>
+  </div>
+
+  <!-- ③ 記録を守るログイン誘導（未ログインで完走・自己ベスト更新時だけ1行表示） -->
+  <div id="loginNudgeBar" class="hidden fixed bottom-28 left-1/2 -translate-x-1/2 z-40 px-3.5 py-2 rounded-full bg-white border border-eucalyptus/30 shadow-lg flex items-center gap-2.5 whitespace-nowrap">
+    <span class="text-[11px] font-bold text-slateink">☁️ この記録を消さないよう保存</span>
+    <button type="button" onclick="signInWithGoogle()" class="px-2.5 py-1 rounded-full bg-eucalyptus text-white text-[10px] font-extrabold hover:bg-eucalyptus-light">Googleで保存 →</button>
+    <button type="button" onclick="document.getElementById('loginNudgeBar').classList.add('hidden')" class="text-xs text-stone-400 hover:text-slateink px-0.5" aria-label="閉じる">✕</button>
   </div>
 
   <!-- MICRO TOAST -->
@@ -969,6 +1011,8 @@
     let phraseScope = 'all';
     let phraseScene = 'all';
     let phraseDisplayLimit = 60;
+    let phraseViewMode = 'card';
+    let phraseCardIdx = 0;
     let isRecording = false;
     let mediaRecorder = null;
     let audioChunks = [];
@@ -988,7 +1032,7 @@
     let chatLiveTranscript = '';
     let chatRallyCount = 0;
 
-    // --- GEMINI DYNAMIC MODEL RESOLVER (AUTO FALLBACK + DETAILED ERROR) ---
+    // --- GEMINI DYNAMIC MODEL RESOLVER ---
     async function getGeminiCandidateModels(key) {
       const defaults = ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash', 'gemini-1.5-flash'];
       try {
@@ -996,8 +1040,7 @@
         if (res.ok) {
           const data = await res.json();
           const models = (data.models || []).filter(m =>
-            m.name &&
-            /gemini/i.test(m.name) &&
+            m.name && /gemini/i.test(m.name) &&
             !/embedding|tts|image|vision|aqa|bisect|robotics|computer-use|learnlm/i.test(m.name) &&
             Array.isArray(m.supportedGenerationMethods) &&
             m.supportedGenerationMethods.includes('generateContent')
@@ -1038,25 +1081,16 @@
           body: JSON.stringify(body)
         });
         lastRes = res;
-        if (res.ok) {
-          cachedGeminiModel = model;
-          return { res, model, errorMessage: '' };
-        }
-        try {
-          const errJson = await res.clone().json();
-          lastErrMsg = errJson?.error?.message || '';
-        } catch (e) {}
-        if (res.status !== 404) {
-          break;
-        }
+        if (res.ok) { cachedGeminiModel = model; return { res, model, errorMessage: '' }; }
+        try { const errJson = await res.clone().json(); lastErrMsg = errJson?.error?.message || ''; } catch (e) {}
+        if (res.status !== 404) break;
       }
       return { res: lastRes, model: lastModel, errorMessage: lastErrMsg };
     }
 
     const CHAT_PERSONAS = {
       au: {
-        label: 'シドニーの同僚',
-        lang: 'en-AU',
+        label: 'シドニーの同僚', lang: 'en-AU',
         promptRole: 'friendly Sydney business colleague using natural Australian English',
         greeting: 'G’day! How’s your week shaping up? Ready for a quick catch-up on the rollout?',
         greetingTip: 'まずは短く返してみましょう。例："Pretty busy, thanks! Happy to run through it."',
@@ -1068,8 +1102,7 @@
         ]
       },
       uk: {
-        label: 'イギリスの同僚',
-        lang: 'en-GB',
+        label: 'イギリスの同僚', lang: 'en-GB',
         promptRole: 'polite London business colleague using natural British English',
         greeting: 'Hello! Lovely to catch up. Shall we have a quick look at how things are progressing?',
         greetingTip: '丁寧めに返してみましょう。例："Hi! Yes, happy to walk you through the update."',
@@ -1081,8 +1114,7 @@
         ]
       },
       neutral: {
-        label: '国際標準の同僚',
-        lang: 'en-US',
+        label: '国際標準の同僚', lang: 'en-US',
         promptRole: 'clear, neutral international business colleague using easy-to-understand standard English with minimal slang',
         greeting: 'Hi! Thanks for joining. Are you ready for a quick update on the project?',
         greetingTip: 'シンプルで分かりやすく返してみましょう。例："Hi! Yes, I’m ready to share the latest update."',
@@ -1100,13 +1132,8 @@
     function loadState() {
       try {
         const currentRaw = localStorage.getItem(STORAGE_KEY);
-        if (currentRaw) {
-          state = { ...state, ...JSON.parse(currentRaw) };
-          return;
-        }
-        let bestCandidate = null;
-        let bestScore = -1;
-        let bestKey = '';
+        if (currentRaw) { state = { ...state, ...JSON.parse(currentRaw) }; return; }
+        let bestCandidate = null, bestScore = -1, bestKey = '';
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
           if (!k || !/ozspeak/i.test(k) || k === STORAGE_KEY) continue;
@@ -1199,10 +1226,8 @@
           gain.gain.setValueAtTime(0.001, t0);
           gain.gain.exponentialRampToValueAtTime(cfg.vol, t0 + 0.015);
           gain.gain.exponentialRampToValueAtTime(0.0008, t0 + cfg.dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(t0);
-          osc.stop(t0 + cfg.dur + 0.04);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(t0); osc.stop(t0 + cfg.dur + 0.04);
         });
       } catch (e) {}
     }
@@ -1221,8 +1246,7 @@
       }
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang;
-      u.rate = rate;
+      u.lang = lang; u.rate = rate;
       const voices = window.speechSynthesis.getVoices();
       const matchedVoice = voices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
         || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
@@ -1234,19 +1258,16 @@
     function speakLessonById(id, addXp = false) {
       const l = LESSONS.find(x => x.id === id);
       if (!l) return;
-      triggerHaptic(10);
-      speakText(l.en, state.audioRate);
+      triggerHaptic(10); speakText(l.en, state.audioRate);
       if (addXp) {
         playChime('micro');
         state.xp = (state.xp || 0) + 1;
-        saveState();
-        safeSetText('homeXp', state.xp);
-        popXpElement();
+        saveState(); safeSetText('homeXp', state.xp); popXpElement();
         showMicroToast('🔊', '+1 XP！いい耳です', 1200);
       }
     }
 
-    // --- TOAST & FIREWORKS ---
+    // --- TOAST, FIREWORKS & LOGIN NUDGE ---
     let toastTimer = null;
     function showMicroToast(icon, text, ms = 1900) {
       safeSetText('toastIcon', icon);
@@ -1256,6 +1277,12 @@
       t.classList.remove('hidden');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.add('hidden'), ms);
+    }
+    function showLoginNudge() {
+      if (state.googleLinked) return;
+      const bar = document.getElementById('loginNudgeBar');
+      if (!bar) return;
+      bar.classList.remove('hidden');
     }
     function launchFireworks(big = false) {
       const theme = AUSSIE_FIREWORK_THEMES[Math.floor(Math.random() * AUSSIE_FIREWORK_THEMES.length)];
@@ -1310,13 +1337,13 @@
       const isLucky = Math.random() < 0.2;
       if (isLucky) {
         state.xp = (state.xp || 0) + 10;
-        saveState();
-        safeSetText('homeXp', state.xp);
+        saveState(); safeSetText('homeXp', state.xp);
       }
       const bonusNote = isLucky ? ' ☕ Flat White Bonus! +10 XP' : '';
       const praise = AUSSIE_PRAISES[Math.floor(Math.random() * AUSSIE_PRAISES.length)];
       const callName = formatCallName(getDisplayName());
       showMicroToast('🎆', `${praise} ${callName ? callName + '、' : ''}${msg} [${fwName}] +${xp} XP${bonusNote}`, 3200);
+      showLoginNudge();
     }
 
     // --- NAVIGATION & AUTH ---
@@ -1369,6 +1396,15 @@
     function showStreakToast() { showMicroToast('🔥', `現在 ${state.streak || 1}日連続学習中！合計 ${state.xp || 0} XP`); }
 
     // --- HOME ---
+    function practiceRevengeWord(encoded) {
+      const w = decodeURIComponent(encoded || '');
+      if (!w) return;
+      triggerHaptic(12); playChime('micro');
+      speakText(w, 0.78);
+      state.xp = (state.xp || 0) + 3;
+      saveState(); safeSetText('homeXp', state.xp); popXpElement();
+      showMicroToast('🔁', `「${w}」リベンジ！ +3 XP`, 1800);
+    }
     function renderHome() {
       const h = new Date().getHours();
       const callName = formatCallName(getDisplayName());
@@ -1391,6 +1427,19 @@
       safeSetText('homeGoalHint', 3 - doneCount > 0 ? `あと${3 - doneCount}レッスンで今日の3/3完走！` : '🎆 Ripper! 今日の3/3完走済み！');
       const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
       safeSetText('homeAussieTrivia', AUSSIE_TRIVIA[Math.abs(dayOfYear) % AUSSIE_TRIVIA.length]);
+
+      const revengeEl = document.getElementById('homeRevengeRow');
+      if (revengeEl) {
+        const topMissed = Object.entries(state.missedWordCounts || {}).sort((a, b) => b[1] - a[1])[0];
+        if (topMissed && topMissed[0]) {
+          const [w, c] = topMissed;
+          revengeEl.classList.remove('hidden');
+          revengeEl.innerHTML = `<button type="button" onclick="practiceRevengeWord('${encodeURIComponent(w)}')" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-left hover:bg-amber-100/70 transition-colors"><span class="text-[11px] font-extrabold text-amber-800 truncate">🔁 昨日のリベンジ1語：<span class="underline">${escapeHtml(w)}</span>（${c}回つまずき）</span><span class="text-[10px] font-extrabold text-amber-700 shrink-0">🔊 +3 XP</span></button>`;
+        } else {
+          revengeEl.classList.add('hidden');
+          revengeEl.innerHTML = '';
+        }
+      }
 
       const scopeBadge = { global: '🌐 世界共通', ukau: '🇬🇧🇦🇺 英豪寄り', au: '🇦🇺 豪州限定' };
       document.getElementById('homeTodayLessons').innerHTML = todayLessons.map(l => {
@@ -1547,21 +1596,17 @@
       switchTab('phrases');
       const input = document.getElementById('phraseSearch');
       if (input) input.value = (tag || '').trim();
-      phrasePhase = 'all'; phraseScope = 'all'; phraseScene = 'all'; phraseDisplayLimit = 60;
+      phrasePhase = 'all'; phraseScope = 'all'; phraseScene = 'all'; phraseDisplayLimit = 60; phraseCardIdx = 0; phraseViewMode = 'list';
       renderPhrases();
     }
 
-    // --- RECORDING (HYBRID: SpeechRecognition + MediaRecorder) ---
+    // --- RECORDING ---
     async function toggleRecording() {
       unlockAudioContext();
       const btn = document.getElementById('recordBtn');
       const status = document.getElementById('recordStatus');
       if (!isRecording) {
-        liveTranscript = '';
-        audioChunks = [];
-        recognition = null;
-        mediaRecorder = null;
-
+        liveTranscript = ''; audioChunks = []; recognition = null; mediaRecorder = null;
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         let srStarted = false;
         if (SR) {
@@ -1581,19 +1626,16 @@
             srStarted = true;
           } catch (e) { recognition = null; }
         }
-
         let mrStarted = false;
         if (state.geminiKey && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
           try {
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
             const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', ''];
             const chosenMime = (typeof MediaRecorder !== 'undefined' && typeof MediaRecorder.isTypeSupported === 'function')
-              ? (candidates.find(t => !t || MediaRecorder.isTypeSupported(t)) || '')
-              : '';
+              ? (candidates.find(t => !t || MediaRecorder.isTypeSupported(t)) || '') : '';
             mediaRecorder = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime }) : new MediaRecorder(stream);
             mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
-            mediaRecorder.start();
-            mrStarted = true;
+            mediaRecorder.start(); mrStarted = true;
           } catch (err) {
             mediaRecorder = null;
             if (!srStarted) {
@@ -1611,13 +1653,11 @@
             }
           }
         }
-
         if (!srStarted && !mrStarted) {
           showMicroToast('⚠️', 'このブラウザは音声認識・録音に対応していません', 3200);
           status.textContent = '⚠️ Chrome / Safari の最新版でお試しください';
           return;
         }
-
         isRecording = true;
         btn.classList.add('animate-wave');
         btn.textContent = '⏹ 停止して診断する';
@@ -1627,10 +1667,8 @@
         btn.classList.remove('animate-wave');
         btn.textContent = '🎙 録音して生音声AIコーチ診断';
         status.textContent = '🧠 AIコーチが文字起こし＆4軸を分析中…';
-
         if (recognition) { try { recognition.stop(); } catch (e) {} }
-        let audioBase64 = '';
-        let mimeType = 'audio/webm';
+        let audioBase64 = '', mimeType = 'audio/webm';
         if (mediaRecorder) {
           const blob = await new Promise((resolve) => {
             mediaRecorder.onstop = () => resolve(new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' }));
@@ -1654,10 +1692,8 @@
     async function runCoachDiagnosis(transcript = '', audioBase64 = '', mimeType = 'audio/webm') {
       const l = LESSONS.find(x => x.id === currentLessonId);
       if (!l) return;
-
       const clean = (s) => (s || '').toLowerCase().replace(/[^a-z0-9'\s]/g, '').split(/\s+/).filter(Boolean);
       const targetWords = (l.en || '').split(/\s+/).filter(Boolean);
-
       let geminiResult = null;
       let geminiErrorNote = state.geminiKey ? '' : 'Gemini APIキー未設定のためローカル推定';
       let axisUsedModel = '';
@@ -1665,7 +1701,7 @@
         try {
           const prevLog = (state.coachLogs || []).slice(0, 2).map(x => `Day${x.day}(${x.score}点): ${x.habit}`).join(' / ') || '初回診断';
           const prompt = `あなたはシドニー在住で、日本人ビジネスパーソンの指導経験が豊富なプロ英語発音・コミュニケーションコーチです。
-まず添付された音声を正確に英語で文字起こし（"transcript"）したうえで、ただの文字起こし採点ではなく以下の観点で具体的かつ正直に（一言だけ・無音なら厳しめに低得点で）評価してください。
+まず添付された音声を正確に英語で文字起こし（"transcript"）したうえで、以下の観点で具体的かつ正直に評価してください。
 - お手本フレーズ: "${l.en}"（対象地域: ${l.scope === 'au' ? 'オーストラリア限定' : (l.scope === 'ukau' ? '英豪寄り' : '世界共通')} / Day ${l.day}）
 - 補助文字起こし: "${transcript}"
 - 過去の学習傾向: ${prevLog}
@@ -1678,8 +1714,8 @@
   "rhythm": 0-100,
   "linking": 0-100,
   "good": "今回の発話で具体的に良かった点（1文）",
-  "habit": "日本人学習者特有の癖や、今回の具体的な改善点・言い直しポイント（1〜2文）",
-  "nuance": "オーストラリア英語としての自然さ／英米との違い／日本人が陥りやすいニュアンス差（1〜2文）",
+  "habit": "日本人学習者特有の癖や、今回の具体的な改善点（1〜2文）",
+  "nuance": "オーストラリア英語としての自然さ／英米との違い（1〜2文）",
   "next": "次の1回で試すべき具体的なアクション（1文）"
 }`;
           const parts = [{ text: prompt }];
@@ -1695,14 +1731,11 @@
             geminiErrorNote = '';
             axisUsedModel = model;
           }
-        } catch (e) {
-          geminiErrorNote = 'Gemini API解析失敗のため文字起こしベースで判定';
-        }
+        } catch (e) { geminiErrorNote = 'Gemini API解析失敗のため文字起こしベースで判定'; }
       }
 
       const finalTranscript = (geminiResult && typeof geminiResult.transcript === 'string' && geminiResult.transcript.trim())
-        ? geminiResult.transcript.trim()
-        : (transcript || '');
+        ? geminiResult.transcript.trim() : (transcript || '');
       const spokenWords = clean(finalTranscript);
       const spokenSet = new Set(spokenWords);
       const hasTranscript = spokenWords.length > 0;
@@ -1794,10 +1827,166 @@
     }
 
     // --- PHRASEBOOK ---
-    function setPhrasePhase(p) { phrasePhase = p; phraseDisplayLimit = 60; renderPhrases(); }
-    function setPhraseScope(s) { phraseScope = s; phraseDisplayLimit = 60; renderPhrases(); }
-    function setPhraseScene(sc) { phraseScene = sc; phraseDisplayLimit = 60; renderPhrases(); }
-    function clearPhraseSearch() { document.getElementById('phraseSearch').value = ''; phraseDisplayLimit = 60; renderPhrases(); }
+    function setPhrasePhase(p) { phrasePhase = p; phraseDisplayLimit = 60; phraseCardIdx = 0; renderPhrases(); }
+    function setPhraseScope(s) { phraseScope = s; phraseDisplayLimit = 60; phraseCardIdx = 0; renderPhrases(); }
+    function setPhraseScene(sc) { phraseScene = sc; phraseDisplayLimit = 60; phraseCardIdx = 0; renderPhrases(); }
+    function clearPhraseSearch() { document.getElementById('phraseSearch').value = ''; phraseDisplayLimit = 60; phraseCardIdx = 0; renderPhrases(); }
+    function setPhraseViewMode(mode) { phraseViewMode = mode === 'card' ? 'card' : 'list'; renderPhrases(); }
+    let phraseSwipeTotal = 0;
+    let phraseSwipeStartX = 0;
+    let phraseSwipeStartY = 0;
+    let phraseSwipeDeltaX = 0;
+    let phraseSwipeStartTime = 0;
+    let isPhraseSwiping = false;
+    let isPhraseSwipeAxisLocked = false;
+    let isPhraseSwipeHorizontal = false;
+    let phraseCardAnimating = false;
+
+    function buildSinglePhraseCardHtml(l, idx, total, showNavBtns = true) {
+      const fav = state.favorites.includes(l.id);
+      const sc = state.bestScores[l.id] || 0;
+      const themeMap = {
+        global: 'phrase-card-global',
+        ukau: 'phrase-card-ukau',
+        au: 'phrase-card-au'
+      };
+      const scopeLabel = { global: '🌐 世界共通', ukau: '🇬🇧🇦🇺 英豪寄り', au: '🇦🇺 豪州限定' };
+      const triviaHtml = (idx > 0 && idx % 5 === 0)
+        ? `<div class="phrase-card-trivia mt-3 p-2.5 rounded-2xl bg-white/80 border border-amber-200/60 text-[11px] font-bold text-amber-800">${escapeHtml(AUSSIE_TRIVIA[idx % AUSSIE_TRIVIA.length])}</div>`
+        : '';
+      return `
+        <div class="w-full shrink-0 px-0.5">
+          <div class="rounded-3xl p-5 sm:p-6 ${themeMap[l.scope] || themeMap.global} border shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white text-eucalyptus border border-eucalyptus/20">Day ${l.day}</span>
+                <span class="text-[11px] font-bold text-stone-500">${scopeLabel[l.scope] || ''}</span>
+                <button type="button" onclick="jumpToPhraseTag('${l.syntaxTag}')" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-harbour border border-sky-200/80">${l.syntaxTag}</button>
+              </div>
+              <span class="text-[11px] font-extrabold text-stone-400 tabular-nums">${idx + 1} / ${total}</span>
+            </div>
+            <div class="py-3 space-y-2.5 text-center">
+              <p class="phrase-card-en text-lg sm:text-xl font-extrabold text-eucalyptus leading-snug">${escapeHtml(l.en)}</p>
+              <p class="text-sm font-bold text-slateink">${escapeHtml(l.jp)}</p>
+              <p class="text-xs text-stone-500 leading-relaxed">${escapeHtml(l.note)}</p>
+              ${sc > 0 ? `<div class="pt-1"><span class="inline-flex text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${sc >= 80 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">${sc >= 80 ? `✓ マスター ${sc}%` : `練習中 ${sc}%`}</span></div>` : ''}
+              ${triviaHtml}
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-200/60">
+              <button type="button" onclick="stepPhraseCard(-1, ${total})" class="px-3.5 py-2 rounded-full bg-white border border-stone-200 text-xs font-extrabold text-slateink shadow-xs">← 前へ</button>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="speakLessonById('${l.id}', true)" class="px-4 py-2 rounded-full bg-eucalyptus text-white text-xs font-extrabold shadow-sm hover:bg-eucalyptus-light">🔊 聞く (+1 XP)</button>
+                <button type="button" onclick="toggleFavById('${l.id}')" class="w-9 h-9 rounded-full bg-white border border-stone-200 text-sm flex items-center justify-center shadow-xs">${fav ? '★' : '☆'}</button>
+              </div>
+              <button type="button" onclick="stepPhraseCard(1, ${total})" class="px-3.5 py-2 rounded-full bg-white border border-stone-200 text-xs font-extrabold text-eucalyptus shadow-xs">次へ →</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function stepPhraseCard(delta, total) {
+      if (!total || total <= 0 || phraseCardAnimating) return;
+      const track = document.getElementById('phraseCardTrack');
+      if (track && total > 1 && (delta === 1 || delta === -1)) {
+        phraseCardAnimating = true;
+        track.classList.remove('is-dragging');
+        track.style.transform = `translateX(${delta > 0 ? '-66.6667%' : '0%'})`;
+        setTimeout(() => {
+          phraseCardIdx = (phraseCardIdx + delta + total) % total;
+          phraseCardAnimating = false;
+          triggerHaptic(8);
+          renderPhrases();
+        }, 300);
+        return;
+      }
+      phraseCardIdx = (phraseCardIdx + delta + total) % total;
+      triggerHaptic(8);
+      renderPhrases();
+    }
+
+    function attachPhraseCarouselSwipe() {
+      const vp = document.getElementById('phraseCarouselViewport');
+      const track = document.getElementById('phraseCardTrack');
+      if (!vp || !track || phraseSwipeTotal <= 1) return;
+      vp.addEventListener('touchstart', (e) => {
+        if (phraseCardAnimating || !e.touches || !e.touches.length) return;
+        isPhraseSwiping = true;
+        isPhraseSwipeAxisLocked = false;
+        isPhraseSwipeHorizontal = false;
+        phraseSwipeStartX = e.touches[0].clientX;
+        phraseSwipeStartY = e.touches[0].clientY;
+        phraseSwipeDeltaX = 0;
+        phraseSwipeStartTime = Date.now();
+        track.classList.add('is-dragging');
+      }, { passive: true });
+      vp.addEventListener('touchmove', (e) => {
+        if (!isPhraseSwiping || !e.touches || !e.touches.length) return;
+        const dx = e.touches[0].clientX - phraseSwipeStartX;
+        const dy = e.touches[0].clientY - phraseSwipeStartY;
+        if (!isPhraseSwipeAxisLocked) {
+          if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+          isPhraseSwipeAxisLocked = true;
+          isPhraseSwipeHorizontal = Math.abs(dx) > Math.abs(dy);
+        }
+        if (!isPhraseSwipeHorizontal) return;
+        phraseSwipeDeltaX = dx;
+        track.style.transform = `translateX(calc(-33.3333% + ${dx}px))`;
+      }, { passive: true });
+      vp.addEventListener('touchend', () => {
+        if (!isPhraseSwiping) return;
+        isPhraseSwiping = false;
+        track.classList.remove('is-dragging');
+        if (!isPhraseSwipeHorizontal) {
+          track.style.transform = 'translateX(-33.3333%)';
+          return;
+        }
+        const elapsed = Math.max(1, Date.now() - phraseSwipeStartTime);
+        const velocity = Math.abs(phraseSwipeDeltaX) / elapsed;
+        const threshold = Math.min(80, vp.clientWidth * 0.22);
+        if (phraseSwipeDeltaX < -threshold || (phraseSwipeDeltaX < -24 && velocity > 0.45)) {
+          stepPhraseCard(1, phraseSwipeTotal);
+        } else if (phraseSwipeDeltaX > threshold || (phraseSwipeDeltaX > 24 && velocity > 0.45)) {
+          stepPhraseCard(-1, phraseSwipeTotal);
+        } else {
+          track.style.transform = 'translateX(-33.3333%)';
+        }
+        phraseSwipeDeltaX = 0;
+      }, { passive: true });
+      vp.addEventListener('touchcancel', () => {
+        isPhraseSwiping = false;
+        track.classList.remove('is-dragging');
+        track.style.transform = 'translateX(-33.3333%)';
+      }, { passive: true });
+    }
+
+    function renderPhraseCardView(filtered) {
+      const cardEl = document.getElementById('phrasesCardView');
+      if (!cardEl) return;
+      if (!filtered.length) {
+        cardEl.innerHTML = `<div class="bg-white rounded-3xl p-8 border border-stone-200/70 text-center text-xs text-stone-400">一致するフレーズがありません。フィルターを調整してください。</div>`;
+        return;
+      }
+      if (phraseCardIdx >= filtered.length) phraseCardIdx = 0;
+      phraseSwipeTotal = filtered.length;
+      const total = filtered.length;
+      const prevIdx = (phraseCardIdx - 1 + total) % total;
+      const nextIdx = (phraseCardIdx + 1) % total;
+
+      if (total === 1) {
+        cardEl.innerHTML = buildSinglePhraseCardHtml(filtered[0], 0, 1);
+        return;
+      }
+      cardEl.innerHTML = `
+        <div id="phraseCarouselViewport" class="w-full">
+          <div id="phraseCardTrack" style="width: 300%; transform: translateX(-33.3333%);">
+            <div style="width: 33.3333%;">${buildSinglePhraseCardHtml(filtered[prevIdx], prevIdx, total)}</div>
+            <div style="width: 33.3333%;">${buildSinglePhraseCardHtml(filtered[phraseCardIdx], phraseCardIdx, total)}</div>
+            <div style="width: 33.3333%;">${buildSinglePhraseCardHtml(filtered[nextIdx], nextIdx, total)}</div>
+          </div>
+        </div>
+        <p class="text-center text-[10px] font-bold text-stone-400 mt-2">← 左右にスワイプしてめくる →</p>`;
+      attachPhraseCarouselSwipe();
+    }
     function toggleFavById(id) {
       triggerHaptic(10); playChime('micro');
       const idx = state.favorites.indexOf(id);
@@ -1848,6 +2037,26 @@
         if (q && !(`${l.en} ${l.jp} ${l.syntaxTag} ${l.note}`.toLowerCase().includes(q))) return false;
         return true;
       });
+
+      const pvListBtn = document.getElementById('pvListBtn');
+      const pvCardBtn = document.getElementById('pvCardBtn');
+      const cardEl = document.getElementById('phrasesCardView');
+      const listEl = document.getElementById('phrasesList');
+      const moreWrap = document.getElementById('phrasesMoreWrap');
+      if (pvListBtn && pvCardBtn) {
+        const isCard = phraseViewMode === 'card';
+        pvListBtn.className = `px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-colors ${!isCard ? 'bg-white text-eucalyptus shadow-sm' : 'text-stone-500'}`;
+        pvCardBtn.className = `px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-colors ${isCard ? 'bg-white text-eucalyptus shadow-sm' : 'text-stone-500'}`;
+      }
+      if (phraseViewMode === 'card') {
+        if (cardEl) cardEl.classList.remove('hidden');
+        if (listEl) listEl.classList.add('hidden');
+        if (moreWrap) moreWrap.classList.add('hidden');
+        renderPhraseCardView(filtered);
+        return;
+      }
+      if (cardEl) cardEl.classList.add('hidden');
+      if (listEl) listEl.classList.remove('hidden');
 
       const shown = filtered.slice(0, phraseDisplayLimit);
       let lastPhase = null;
@@ -1952,43 +2161,29 @@
           };
           chatRecognition.onerror = () => {};
           chatRecognition.start();
-        } catch (e) {
-          showMicroToast('⚠️', '音声入力を開始できませんでした', 2400);
-          return;
-        }
+        } catch (e) { showMicroToast('⚠️', '音声入力を開始できませんでした', 2400); return; }
         isChatRecording = true;
         if (btn) {
           btn.classList.remove('bg-eucalyptus', 'hover:bg-eucalyptus-light');
           btn.classList.add('bg-red-600', 'hover:bg-red-700', 'animate-wave');
           btn.innerHTML = '<span>⏹</span><span>話し終わったら押して送信</span>';
         }
-        if (status) {
-          status.classList.remove('hidden');
-          status.textContent = '🔴 聞き取り中… 英語で話しかけてください';
-        }
+        if (status) { status.classList.remove('hidden'); status.textContent = '🔴 聞き取り中… 英語で話しかけてください'; }
       } else {
         isChatRecording = false;
-        if (chatRecognition) {
-          try { chatRecognition.stop(); } catch (e) {}
-          chatRecognition = null;
-        }
+        if (chatRecognition) { try { chatRecognition.stop(); } catch (e) {} chatRecognition = null; }
         if (btn) {
           btn.classList.remove('bg-red-600', 'hover:bg-red-700', 'animate-wave');
           btn.classList.add('bg-eucalyptus', 'hover:bg-eucalyptus-light');
           btn.innerHTML = '<span>🎙</span><span>押して英語で話す（音声入力）</span>';
         }
         const spoken = (chatLiveTranscript || '').trim();
-        if (status) {
-          status.classList.add('hidden');
-          status.textContent = '';
-        }
+        if (status) { status.classList.add('hidden'); status.textContent = ''; }
         if (spoken) {
           const input = document.getElementById('chatInput');
           if (input) input.value = spoken;
           sendChatMessage();
-        } else {
-          showMicroToast('ℹ️', '音声が聞き取れませんでした。もう一度お試しください', 2200);
-        }
+        } else { showMicroToast('ℹ️', '音声が聞き取れませんでした。もう一度お試しください', 2200); }
       }
     }
     function speakChatMessage(idx) {
@@ -2059,15 +2254,12 @@
       let earned = 5;
       if (usedKeyword || usedToday) earned += 10;
       state.xp = (state.xp || 0) + earned;
-      saveState();
-      safeSetText('homeXp', state.xp);
-      popXpElement();
+      saveState(); safeSetText('homeXp', state.xp); popXpElement();
 
       renderChat();
       if (chatRallyCount % 3 === 0) {
         state.xp = (state.xp || 0) + 15;
-        saveState();
-        safeSetText('homeXp', state.xp);
+        saveState(); safeSetText('homeXp', state.xp);
         triggerBigReward('3往復ラリー達成！', 15 + earned);
       } else if (usedKeyword || usedToday) {
         triggerMiniReward('🎯 表現活用ボーナス！', earned);
@@ -2177,8 +2369,7 @@
     function practiceWordInChat(encodedWord) {
       const w = decodeURIComponent(encodedWord || '');
       if (!w) return;
-      switchTab('chat');
-      setChatInputMode('text');
+      switchTab('chat'); setChatInputMode('text');
       const input = document.getElementById('chatInput');
       if (input) { input.value = w; input.focus(); }
       showMicroToast('💬', `「${w}」をAI会話に入力しました`, 1600);
@@ -2234,8 +2425,7 @@
     function saveGeminiKey() {
       state.geminiKey = (document.getElementById('geminiKeyInput').value || '').trim();
       state.shareKey = Boolean(document.getElementById('shareKeyCheckbox').checked);
-      cachedGeminiModel = '';
-      saveState();
+      cachedGeminiModel = ''; saveState();
       safeSetText('geminiTestStatus', '✅ 保存しました');
     }
     async function testGeminiConnection() {
@@ -2246,14 +2436,9 @@
       try {
         cachedGeminiModel = '';
         const { res, model, errorMessage } = await fetchGeminiGenerate(key, { contents: [{ parts: [{ text: 'Reply with OK' }] }] });
-        if (res && res.ok) {
-          status.textContent = `✅ 接続成功！（使用モデル: ${model}）`;
-        } else {
-          status.textContent = `❌ エラー (${res?.status || 'ERR'}) [モデル: ${model}] ${errorMessage || ''}`;
-        }
-      } catch (e) {
-        status.textContent = `❌ 通信エラーが発生しました (${e?.message || 'unknown'})`;
-      }
+        if (res && res.ok) status.textContent = `✅ 接続成功！（使用モデル: ${model}）`;
+        else status.textContent = `❌ エラー (${res?.status || 'ERR'}) [モデル: ${model}] ${errorMessage || ''}`;
+      } catch (e) { status.textContent = `❌ 通信エラーが発生しました (${e?.message || 'unknown'})`; }
     }
 
     // --- GUIDE MODAL ---
