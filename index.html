@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OzSpeak Studio v3.55 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.56 — Australian Native Fluency Engine</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#1E5E4F">
   <script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }</script>
@@ -223,7 +223,7 @@
         <div class="leading-tight min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.55</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.56</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70 truncate">Australian Native Fluency Engine</span>
         </div>
@@ -290,7 +290,7 @@
     </main>
 
     <footer class="text-center text-[11px] text-stone-400">
-      OzSpeak Studio v3.55 — Built for Global Business &amp; Australian Fluency
+      OzSpeak Studio v3.56 — Built for Global Business &amp; Australian Fluency
     </footer>
   </div>
 
@@ -303,7 +303,7 @@
           <div class="leading-tight min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-sm font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.55</span>
+              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.56</span>
             </div>
           </div>
         </button>
@@ -570,6 +570,15 @@
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-sm font-extrabold text-slateink">🏅 獲得バッジ</h3>
             <span id="nextBadgePct" class="text-[11px] font-extrabold text-eucalyptus tabular-nums">0%</span>
+          </div>
+          <div id="aussieJourneyBox" class="p-2.5 rounded-2xl bg-sky-50/70 border border-sky-200/70 space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-extrabold text-harbour">
+              <span id="aussieJourneyCity">🇦🇺 現在地：パース</span>
+              <span id="aussieJourneyNext" class="tabular-nums">次の街まであと -- XP</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-white overflow-hidden">
+              <div id="aussieJourneyBar" class="h-full bg-harbour rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
           </div>
           <div class="space-y-1">
             <p id="nextBadgeLabel" class="text-[11px] font-bold text-stone-500"></p>
@@ -840,6 +849,19 @@
       '💡 豪州豆知識：“Too easy” は「お安い御用」「すぐやるよ！」という頼もしい了解の返事です。'
     ];
     const AUSSIE_PRAISES = ['Ripper!', 'Beauty!', 'Good on ya!', 'Fair dinkum!'];
+    const AUSSIE_FIREWORK_THEMES = [
+      { name: 'ブリスベン Riverfire', colors: ['#0EA5E9', '#F97316', '#FACC15', '#14B8A6', '#FFFFFF'], emojis: ['🎆', '🌉', '✨', '🐨', '🇦🇺'] },
+      { name: 'シドニー Harbour', colors: ['#D4AF37', '#1E6091', '#1E5E4F', '#C87D32', '#34D399'], emojis: ['🎆', '⛵', '✨', '🦘', '🇦🇺'] },
+      { name: 'メルボルン Moomba', colors: ['#78350F', '#FDE68A', '#D97706', '#10B981', '#F59E0B'], emojis: ['🎆', '☕', '✨', '🐨', '🎉'] }
+    ];
+    const AUSSIE_JOURNEY_STOPS = [
+      { city: 'パース', minXp: 0 },
+      { city: 'アデレード', minXp: 100 },
+      { city: 'メルボルン', minXp: 250 },
+      { city: 'シドニー', minXp: 450 },
+      { city: 'ブリスベン', minXp: 700 },
+      { city: 'ケアンズ', minXp: 1000 }
+    ];
     const SYNTAX_TAGS = ['#前提共有', '#非制限which', '#名詞節・後置修飾', '#譲歩・対比', '#深掘り', '#柔らか反論', '#締め・合意', '#職場スラング', '#ビジネス略語', '#相槌・クッション', '#文末確認'];
 
     const LESSONS = [];
@@ -1108,9 +1130,9 @@
         const ctx = sharedAudioCtx || new (window.AudioContext || window.webkitAudioContext)();
         const now = ctx.currentTime;
         const configs = {
-          micro: { notes: [587.33], step: 0, dur: 0.14, vol: 0.055 },
-          mini: { notes: [523.25, 659.25, 783.99], step: 0.07, dur: 0.28, vol: 0.075 },
-          big: { notes: [523.25, 659.25, 783.99, 1046.5], step: 0.085, dur: 0.5, vol: 0.09 }
+          micro: { notes: [783.99, 1046.5], step: 0.045, dur: 0.12, vol: 0.055 },
+          mini: { notes: [659.25, 987.77, 1318.5], step: 0.055, dur: 0.24, vol: 0.075 },
+          big: { notes: [523.25, 659.25, 783.99, 1046.5, 1318.5], step: 0.075, dur: 0.52, vol: 0.09 }
         };
         const cfg = configs[type] || configs.mini;
         cfg.notes.forEach((freq, i) => {
@@ -1181,8 +1203,9 @@
       toastTimer = setTimeout(() => t.classList.add('hidden'), ms);
     }
     function launchFireworks(big = false) {
-      const emojis = big ? ['🎆', '✨', '🐨', '🦘', '🇦🇺', '🎉'] : ['🐨', '✨', '🍃'];
-      const sydneyColors = ['#D4AF37', '#1E6091', '#1E5E4F', '#C87D32', '#34D399'];
+      const theme = AUSSIE_FIREWORK_THEMES[Math.floor(Math.random() * AUSSIE_FIREWORK_THEMES.length)];
+      const emojis = big ? theme.emojis : ['🐨', '✨', '🍃'];
+      const sydneyColors = theme.colors;
       const count = big ? 16 : 6;
       const cx = window.innerWidth / 2;
       const cy = window.innerHeight * 0.42;
@@ -1213,18 +1236,26 @@
           setTimeout(() => cf.remove(), 1300);
         }
       }
+      return theme.name;
     }
     function triggerMiniReward(msg, xp) {
       triggerHaptic(15); playChime('mini'); launchFireworks(false); popXpElement();
       showMicroToast('🐨', `${msg} +${xp} XP`, 2000);
     }
     function triggerBigReward(msg, xp) {
-      triggerHaptic([20, 40, 35]); playChime('big'); launchFireworks(true); popXpElement();
+      triggerHaptic([20, 40, 35]); playChime('big'); const fwName = launchFireworks(true); popXpElement();
       const ring = document.getElementById('dailyRingWrap');
       if (ring) { ring.classList.remove('animate-ring-pop'); void ring.offsetWidth; ring.classList.add('animate-ring-pop'); }
+      const isLucky = Math.random() < 0.2;
+      if (isLucky) {
+        state.xp = (state.xp || 0) + 10;
+        saveState();
+        safeSetText('homeXp', state.xp);
+      }
+      const bonusNote = isLucky ? ' ☕ Flat White Bonus! +10 XP' : '';
       const praise = AUSSIE_PRAISES[Math.floor(Math.random() * AUSSIE_PRAISES.length)];
       const callName = formatCallName(getDisplayName());
-      showMicroToast('🎆', `${praise} ${callName ? callName + '、' : ''}${msg} +${xp} XP`, 2800);
+      showMicroToast('🎆', `${praise} ${callName ? callName + '、' : ''}${msg} [${fwName}] +${xp} XP${bonusNote}`, 3200);
     }
 
     // --- NAVIGATION & AUTH ---
@@ -1981,6 +2012,28 @@
           <div class="text-xl">${b.icon}</div>
           <div class="text-[10px] font-extrabold mt-0.5">${b.name}</div>
         </div>`).join('');
+
+      const xpNow = state.xp || 0;
+      let curStop = AUSSIE_JOURNEY_STOPS[0];
+      let nextStop = null;
+      for (let i = 0; i < AUSSIE_JOURNEY_STOPS.length; i++) {
+        if (xpNow >= AUSSIE_JOURNEY_STOPS[i].minXp) {
+          curStop = AUSSIE_JOURNEY_STOPS[i];
+          nextStop = AUSSIE_JOURNEY_STOPS[i + 1] || null;
+        }
+      }
+      safeSetText('aussieJourneyCity', `🇦🇺 現在地：${curStop.city}（${xpNow} XP）`);
+      if (nextStop) {
+        const span = Math.max(1, nextStop.minXp - curStop.minXp);
+        const pctCity = Math.min(100, Math.round(((xpNow - curStop.minXp) / span) * 100));
+        safeSetText('aussieJourneyNext', `次の街「${nextStop.city}」まであと ${nextStop.minXp - xpNow} XP`);
+        const jBar = document.getElementById('aussieJourneyBar');
+        if (jBar) jBar.style.width = `${pctCity}%`;
+      } else {
+        safeSetText('aussieJourneyNext', '🎉 オーストラリア縦断クリア！');
+        const jBar = document.getElementById('aussieJourneyBar');
+        if (jBar) jBar.style.width = '100%';
+      }
 
       const nextGoal = [
         { target: 1, cur: done, label: '「Flat White Beginner」まであと', unit: '回' },
