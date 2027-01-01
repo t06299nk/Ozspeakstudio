@@ -70,10 +70,7 @@
 
     body.theme-dark .bg-white,
     body.theme-dark .bg-white\/95,
-    body.theme-dark .bg-white\/90 {
-      background-color: var(--bg-card) !important;
-      color: var(--text-main) !important;
-    }
+    body.theme-dark .bg-white\/90,
     body.theme-bedtime .bg-white,
     body.theme-bedtime .bg-white\/95,
     body.theme-bedtime .bg-white\/90 {
@@ -114,7 +111,6 @@
       border-color: var(--border-soft) !important;
     }
 
-    /* Official Google Sign-In Fixed Colors (Light / Dark / Bedtime) */
     .google-signin-fixed {
       background-color: #FFFFFF !important;
       color: #1F1F1F !important;
@@ -134,40 +130,27 @@
       background-color: #1F1F20 !important;
     }
 
-    /* Tactile & Material-style micro-feedback */
     button, summary, [role="button"] {
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
       transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
-    button:active:not(:disabled), summary:active {
-      transform: scale(0.96);
-    }
-    button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
+    button:active:not(:disabled), summary:active { transform: scale(0.96); }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    /* Smooth tab panel transition */
     @keyframes tabFadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .tab-enter {
-      animation: tabFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .tab-enter { animation: tabFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* Smooth Guide Carousel Track */
     #guideTrack {
       display: flex;
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
-    #guideTrack.is-dragging {
-      transition: none !important;
-    }
+    #guideTrack.is-dragging { transition: none !important; }
 
-    /* Motion & Micro-interactions */
     @keyframes harbourWave {
       0% { transform: scale(1); opacity: 0.55; }
       100% { transform: scale(1.42); opacity: 0; }
@@ -202,12 +185,6 @@
     }
     .ring-complete-glow { animation: ringCompleteGlow 1.8s ease-in-out infinite; }
 
-    @keyframes gentleBreeze {
-      0%, 100% { transform: rotate(-6deg); }
-      50% { transform: rotate(8deg); }
-    }
-    .animate-breeze { display: inline-block; animation: gentleBreeze 1.6s ease-in-out infinite; }
-
     @keyframes floatUpFade {
       0% { transform: translate(-50%, 0) scale(0.6) rotate(0deg); opacity: 1; }
       100% { transform: translate(var(--dx), var(--dy)) scale(1.15) rotate(var(--rot, 180deg)); opacity: 0; }
@@ -229,7 +206,7 @@
       animation: floatUpFade 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @media (prefers-reduced-motion: reduce) {
-      .animate-wave::after, .animate-breeze, .animate-ring-pop, .animate-xp-pop, .ring-complete-glow, .tab-enter { animation: none !important; }
+      .animate-wave::after, .animate-ring-pop, .animate-xp-pop, .ring-complete-glow, .tab-enter { animation: none !important; }
       #guideTrack, button, summary, [role="button"] { transition: none !important; }
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -240,7 +217,6 @@
 
   <!-- LANDING PAGE -->
   <div id="landingScreen" class="min-h-screen flex flex-col justify-between max-w-2xl mx-auto px-5 py-6">
-    <!-- Header (no overlap on mobile) -->
     <header class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-2xl bg-eucalyptus text-white flex items-center justify-center text-lg shadow-sm shrink-0">🇦🇺</div>
@@ -261,7 +237,6 @@
       </div>
     </header>
 
-    <!-- Hero -->
     <main class="flex-1 flex flex-col items-center justify-center text-center py-5 sm:py-8 space-y-6">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-eucalyptus-soft text-eucalyptus text-xs font-extrabold border border-eucalyptus/20">
         🇦🇺 90日・全270ユニークフレーズの実務オージー英語
@@ -321,7 +296,6 @@
 
   <!-- MAIN APP -->
   <div id="appScreen" class="hidden min-h-screen flex flex-col">
-    <!-- Top Header -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200/70">
       <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
         <button type="button" onclick="backToLanding()" class="flex items-center gap-2 min-w-0 group text-left">
@@ -346,7 +320,6 @@
       </div>
     </header>
 
-    <!-- Main Container -->
     <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-4 space-y-4">
 
       <!-- TAB 1: HOME -->
@@ -359,7 +332,6 @@
               <p id="homeGoalHint" class="text-xs text-eucalyptus font-bold">あと3レッスンで今日の3/3完走！</p>
               <p id="homeAussieTrivia" class="text-[11px] text-stone-500 leading-relaxed pt-0.5"></p>
             </div>
-            <!-- Goal Ring -->
             <div id="dailyRingWrap" class="relative w-14 h-14 shrink-0 flex items-center justify-center">
               <svg class="w-14 h-14 -rotate-90" viewBox="0 0 44 44">
                 <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(30,94,79,0.14)" stroke-width="4.5"></circle>
@@ -382,7 +354,6 @@
           </div>
         </div>
 
-        <!-- Weekly Activity -->
         <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-sm font-extrabold text-slateink min-w-0">📅 週間アクティビティ（直近7日間）</h3>
@@ -391,7 +362,6 @@
           <div id="weeklyCalendar" class="grid grid-cols-7 gap-1.5 text-center"></div>
         </div>
 
-        <!-- Family Ranking -->
         <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2 min-w-0">
@@ -411,7 +381,6 @@
           <div id="familyRankingList" class="space-y-2"></div>
         </div>
 
-        <!-- 90-day Roadmap -->
         <details class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm group" open>
           <summary class="flex items-center justify-between cursor-pointer list-none">
             <h3 class="text-sm font-extrabold text-slateink">🗺 90日ロードマップ（全270フレーズ）</h3>
@@ -424,7 +393,6 @@
       <!-- TAB 2: SHADOWING / DAILY TRAINING -->
       <section id="tab-shadowing" class="hidden space-y-4">
         <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-4">
-          <!-- Day & Lesson Switcher -->
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-100">
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="stepPracticeDay(-1)" class="px-2.5 py-1 rounded-full bg-sand text-xs font-bold hover:border-eucalyptus border border-transparent">← 前の日</button>
@@ -434,7 +402,6 @@
             <div class="flex items-center gap-1" id="lessonInDayPills"></div>
           </div>
 
-          <!-- Badges & Mode -->
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
               <span id="lessonBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus">🌐 世界共通</span>
@@ -447,7 +414,6 @@
             </div>
           </div>
 
-          <!-- Prompt Card -->
           <div class="rounded-2xl bg-sand/60 p-4 space-y-2.5 border border-stone-200/60">
             <p id="lessonJp" class="text-sm sm:text-base font-extrabold text-slateink leading-relaxed"></p>
             <div id="lessonEnWrap" class="space-y-1.5">
@@ -457,7 +423,6 @@
             <button type="button" id="revealEnBtn" onclick="toggleRevealEn()" class="hidden text-xs font-extrabold text-eucalyptus underline">英文を表示する</button>
           </div>
 
-          <!-- Audio Controls -->
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <button type="button" onclick="playCurrentLesson()" class="px-4 py-2 rounded-full bg-eucalyptus text-white text-xs font-extrabold hover:bg-eucalyptus-light shadow-sm">
@@ -472,18 +437,15 @@
             </div>
           </div>
 
-          <!-- Record & AI 4-Axis Diagnosis -->
           <div class="flex flex-col items-center justify-center gap-2 pt-2">
             <button type="button" id="recordBtn" onclick="toggleRecording()" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-red-600 text-white text-sm font-extrabold shadow-md hover:bg-red-700 transition-all">
               🎙 録音して生音声AIコーチ診断
             </button>
-            <p id="recordStatus" class="text-[11px] font-medium text-stone-500">① 押して話す → ② もう1回押して診断</p>
+            <p id="recordStatus" class="text-[11px] font-medium text-stone-500 text-center">① 押して話す → ② もう1回押して診断</p>
           </div>
 
-          <!-- Coach Result -->
           <div id="coachResult" class="hidden space-y-3 pt-2 border-t border-stone-100"></div>
 
-          <!-- Prev / Next Lesson -->
           <div class="flex items-center justify-between pt-2 border-t border-stone-100">
             <button type="button" onclick="stepLessonInDay(-1)" class="px-3.5 py-1.5 rounded-full bg-sand text-xs font-extrabold text-slateink">← 前のレッスン</button>
             <button type="button" onclick="stepLessonInDay(1)" class="px-3.5 py-1.5 rounded-full bg-eucalyptus-soft text-eucalyptus text-xs font-extrabold">次のレッスン →</button>
@@ -508,13 +470,11 @@
             <div id="phraseMasterBar" class="h-full bg-eucalyptus rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
 
-          <!-- Search -->
           <div class="flex items-center gap-2">
             <input id="phraseSearch" type="search" oninput="phraseDisplayLimit = 60; renderPhrases()" placeholder="検索（英語・日本語・#非制限which など）" class="flex-1 min-w-0 px-3.5 py-2 rounded-2xl bg-sand border border-stone-200/70 text-xs focus:outline-none focus:border-eucalyptus" />
             <button type="button" onclick="clearPhraseSearch()" class="px-3 py-2 rounded-2xl bg-sand text-xs font-bold text-stone-500 whitespace-nowrap shrink-0">クリア</button>
           </div>
 
-          <!-- Filters: Phase / Scope / Scene -->
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             <button type="button" onclick="setPhrasePhase('all')" data-pp-btn="all" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0">全270件</button>
             <button type="button" onclick="setPhrasePhase(1)" data-pp-btn="1" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0">P1: 1–30日</button>
@@ -535,7 +495,6 @@
             <button type="button" onclick="setPhraseScene('wrap')" data-sc-btn="wrap" class="px-3 py-1 rounded-full text-[11px] font-bold shrink-0">③ 締め・次の一歩</button>
             <button type="button" onclick="setPhraseScene('casual')" data-sc-btn="casual" class="px-3 py-1 rounded-full text-[11px] font-bold shrink-0">④ 雑談・オフ</button>
           </div>
-          <!-- Quick Syntax Tag Pills -->
           <div id="syntaxTagBar" class="flex gap-1.5 overflow-x-auto no-scrollbar pt-0.5"></div>
         </div>
 
@@ -548,104 +507,97 @@
       <!-- TAB 4: AI PRACTICE CHAT -->
       <section id="tab-chat" class="hidden space-y-4">
         <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm flex flex-col gap-3 min-h-[460px]">
-          <div class="flex items-center justify-between border-b border-stone-100 pb-2.5 gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-2.5">
             <div class="min-w-0">
-              <h2 class="text-base font-extrabold text-slateink truncate">💬 AI実践会話（<span id="chatPersonaLabel">シドニーの同僚</span>）</h2>
+              <h2 class="text-base font-extrabold text-slateink">💬 AI実践会話（<span id="chatPersonaLabel">シドニーの同僚</span>）</h2>
               <p class="text-[11px] text-stone-500">相手に合わせて音声アクセント＆言い換え提案が切り替わります</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <button type="button" id="chatAutoSpeakBtn" onclick="toggleChatAutoSpeak()" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border transition-colors whitespace-nowrap" title="AIの返答を自動で読み上げ">🔊 自動ON</button>
-              <button type="button" onclick="resetChat()" class="text-[11px] font-bold text-stone-400 hover:text-eucalyptus whitespace-nowrap">リセット</button>
+              <button type="button" id="chatAutoSpeakBtn" onclick="toggleChatAutoSpeak()" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border transition-colors" title="AIの返答を自動で読み上げ">🔊 自動ON</button>
+              <button type="button" onclick="resetChat()" class="text-[11px] font-bold text-stone-400 hover:text-eucalyptus">リセット</button>
             </div>
           </div>
 
-          <!-- Persona / Accent Selector -->
+          <!-- 3-way Accent & Persona Selector -->
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            <button type="button" onclick="setChatPersona('au')" data-chat-persona="au" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 border transition-colors">🇦🇺 豪州（シドニー）</button>
-            <button type="button" onclick="setChatPersona('uk')" data-chat-persona="uk" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 border transition-colors">🇬🇧 イギリス</button>
-            <button type="button" onclick="setChatPersona('neutral')" data-chat-persona="neutral" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 border transition-colors">🌐 標準（癖なし）</button>
+            <button type="button" data-chat-persona="au" onclick="setChatPersona('au')" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 border transition-colors">🇦🇺 豪州（シドニー）</button>
+            <button type="button" data-chat-persona="uk" onclick="setChatPersona('uk')" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 border transition-colors">🇬🇧 イギリス</button>
+            <button type="button" data-chat-persona="neutral" onclick="setChatPersona('neutral')" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 border transition-colors">🌐 標準（癖なし）</button>
           </div>
 
-          <!-- Messages -->
-          <div id="chatMessages" class="flex-1 overflow-y-auto space-y-3 py-2 max-h-[340px] pr-1"></div>
+          <div id="chatMessages" class="flex-1 space-y-2.5 overflow-y-auto max-h-[340px] pr-1"></div>
 
-          <!-- Starter Chips -->
           <div id="chatStarterChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pt-1"></div>
 
-          <!-- Input -->
-          <div class="flex items-center gap-2 pt-2 border-t border-stone-100">
-            <input id="chatInput" type="text" onkeydown="if(event.key==='Enter') sendChatMessage()" placeholder="英語で返信してみよう…" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-full bg-sand border border-stone-200/80 text-xs focus:outline-none focus:border-eucalyptus" />
-            <button type="button" onclick="sendChatMessage()" class="px-4 py-2.5 rounded-full bg-eucalyptus text-white text-xs font-extrabold hover:bg-eucalyptus-light shrink-0 shadow-sm">送信</button>
+          <div class="flex items-center gap-2 pt-1">
+            <input id="chatInput" type="text" onkeydown="if(event.key==='Enter') sendChatMessage()" placeholder="英語で返信してみよう…" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl bg-sand border border-stone-200/70 text-xs focus:outline-none focus:border-eucalyptus" />
+            <button type="button" onclick="sendChatMessage()" class="px-4 py-2.5 rounded-2xl bg-eucalyptus text-white text-xs font-extrabold shrink-0 hover:bg-eucalyptus-light">送信</button>
           </div>
         </div>
       </section>
 
-      <!-- TAB 5: MY KARTE (MANUAL) -->
+      <!-- TAB 5: MY KARTE -->
       <section id="tab-manual" class="hidden space-y-4">
         <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-4">
-          <div>
-            <h2 class="text-base font-extrabold text-slateink">📘 マイカルテ（あなたの発音・癖ノート）</h2>
-            <p class="text-[11px] text-stone-500">AI診断の結果とつまずいた単語が自動で蓄積されます</p>
-          </div>
+          <h2 class="text-base font-extrabold text-slateink">📘 マイカルテ（あなた専用の発音・癖ノート）</h2>
 
-          <!-- 4-Axis Averages -->
           <div id="manualAxisGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
 
-          <!-- Goal Gradient -->
-          <div class="p-3 rounded-2xl bg-sand/60 border border-stone-200/60 space-y-1.5">
+          <div class="space-y-2">
             <div class="flex items-center justify-between text-[11px] font-extrabold">
-              <span id="nextBadgeLabel" class="text-slateink">🎯 次のバッジまであと…</span>
-              <span id="nextBadgePct" class="text-eucalyptus tabular-nums">0%</span>
+              <span id="nextBadgeLabel" class="text-eucalyptus">🎯 次のバッジまで…</span>
+              <span id="nextBadgePct" class="text-stone-500 tabular-nums">0%</span>
             </div>
-            <div class="w-full h-2 rounded-full bg-white overflow-hidden">
+            <div class="w-full h-2 rounded-full bg-sand overflow-hidden">
               <div id="nextBadgeFill" class="h-full bg-eucalyptus rounded-full transition-all duration-300" style="width:0%"></div>
             </div>
           </div>
 
-          <!-- Badges -->
-          <div id="manualBadges" class="grid grid-cols-3 gap-2"></div>
+          <div class="space-y-2">
+            <h3 class="text-xs font-extrabold text-slateink">🏅 オージー称号バッジ</h3>
+            <div id="manualBadges" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+          </div>
 
-          <!-- Habits Log -->
           <div class="space-y-2 pt-2 border-t border-stone-100">
             <h3 class="text-xs font-extrabold text-slateink">🧠 最近のコーチング記録（癖・改善点）</h3>
             <div id="manualHabitsList" class="space-y-2"></div>
           </div>
 
-          <!-- Missed Words -->
           <div class="space-y-2 pt-2 border-t border-stone-100">
-            <h3 class="text-xs font-extrabold text-slateink">🔤 つまずいた単語（タップで再生 / AI会話へ）</h3>
+            <h3 class="text-xs font-extrabold text-slateink">abc つまずいた単語（🔊ゆっくり再生 / 💬AI会話へ）</h3>
             <div id="manualMissedWords" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Reminder -->
-          <div class="pt-2 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2">
-            <label class="inline-flex items-center gap-2 text-xs font-bold text-slateink cursor-pointer">
-              <input id="reminderEnabled" type="checkbox" onchange="saveReminderSetting()" class="w-4 h-4 accent-eucalyptus" />
-              ⏰ 毎日の学習リマインダー
-            </label>
-            <input id="reminderTime" type="time" onchange="saveReminderSetting()" class="px-2.5 py-1 rounded-xl bg-sand border border-stone-200 text-xs font-bold" />
+          <div class="space-y-2 pt-2 border-t border-stone-100">
+            <h3 class="text-xs font-extrabold text-slateink">⏰ 毎日の学習リマインド</h3>
+            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-sand/60 border border-stone-200/60">
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-slateink">
+                <input id="reminderEnabled" type="checkbox" onchange="saveReminderSetting()" class="w-4 h-4 accent-eucalyptus" />
+                毎日通知メモを保存
+              </label>
+              <input id="reminderTime" type="time" onchange="saveReminderSetting()" class="px-2 py-1 rounded-xl bg-white border border-stone-200 text-xs font-bold" />
+            </div>
           </div>
         </div>
       </section>
 
     </main>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-stone-200/80 pb-[env(safe-area-inset-bottom)]">
       <div class="max-w-3xl mx-auto grid grid-cols-5 h-16">
-        <button type="button" onclick="switchTab('home')" data-nav-btn="home" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold transition-colors whitespace-nowrap">
+        <button type="button" onclick="switchTab('home')" data-nav-btn="home" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold whitespace-nowrap transition-colors">
           <span class="text-lg">🏠</span><span>ホーム</span>
         </button>
-        <button type="button" onclick="switchTab('shadowing')" data-nav-btn="shadowing" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold transition-colors whitespace-nowrap">
+        <button type="button" onclick="switchTab('shadowing')" data-nav-btn="shadowing" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold whitespace-nowrap transition-colors">
           <span class="text-lg">🎙</span><span>今日の1トレ</span>
         </button>
-        <button type="button" onclick="switchTab('phrases')" data-nav-btn="phrases" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold transition-colors whitespace-nowrap">
+        <button type="button" onclick="switchTab('phrases')" data-nav-btn="phrases" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold whitespace-nowrap transition-colors">
           <span class="text-lg">📚</span><span>フレーズ</span>
         </button>
-        <button type="button" onclick="switchTab('chat')" data-nav-btn="chat" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold transition-colors whitespace-nowrap">
+        <button type="button" onclick="switchTab('chat')" data-nav-btn="chat" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold whitespace-nowrap transition-colors">
           <span class="text-lg">💬</span><span>AI会話</span>
         </button>
-        <button type="button" onclick="switchTab('manual')" data-nav-btn="manual" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold transition-colors whitespace-nowrap">
+        <button type="button" onclick="switchTab('manual')" data-nav-btn="manual" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold whitespace-nowrap transition-colors">
           <span class="text-lg">📘</span><span>マイカルテ</span>
         </button>
       </div>
@@ -660,7 +612,6 @@
         <button type="button" onclick="closeProfileModal()" class="w-8 h-8 rounded-full bg-sand text-sm font-bold">✕</button>
       </div>
 
-      <!-- Nickname / Personalization -->
       <div class="space-y-1.5">
         <label for="nicknameInput" class="text-xs font-extrabold text-slateink">✨ 呼び名（あだ名）</label>
         <div class="flex gap-2">
@@ -670,7 +621,6 @@
         <p class="text-[10px] text-stone-400">ホームの挨拶や完走時トーストで「〇〇さん」と呼びかけます。</p>
       </div>
 
-      <!-- Theme Switch -->
       <div class="space-y-1.5">
         <div class="text-xs font-extrabold text-slateink">テーマ設定</div>
         <div class="grid grid-cols-4 gap-1.5">
@@ -681,7 +631,6 @@
         </div>
       </div>
 
-      <!-- Sound Effect Toggle -->
       <label class="flex items-center justify-between p-3 rounded-2xl bg-sand/60 border border-stone-200/60 cursor-pointer">
         <span class="text-xs font-bold text-slateink">🔔 ご褒美の効果音</span>
         <div class="flex items-center gap-2">
@@ -690,7 +639,6 @@
         </div>
       </label>
 
-      <!-- Family Switch / Add -->
       <div class="space-y-2 pt-2 border-t border-stone-100">
         <div class="text-xs font-extrabold text-slateink">👨‍👩‍👧 ファミリーメンバー切替・追加</div>
         <div id="familyMembersList" class="flex flex-wrap gap-1.5"></div>
@@ -700,7 +648,6 @@
         </div>
       </div>
 
-      <!-- Admin Gemini API Settings -->
       <details class="pt-2 border-t border-stone-100">
         <summary class="text-xs font-extrabold text-slateink cursor-pointer">🔑 管理者向け：Gemini API設定（生音声4軸診断）</summary>
         <div class="mt-2.5 space-y-2.5">
@@ -724,7 +671,7 @@
     </div>
   </div>
 
-  <!-- 3-STEP GUIDE MODAL (SMOOTH CAROUSEL) -->
+  <!-- 3-STEP GUIDE MODAL -->
   <div id="guideModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
     <div id="guideCard" class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-xl text-center select-none touch-pan-y overflow-hidden">
       <div class="overflow-hidden -mx-5">
@@ -871,7 +818,6 @@
       '💡 豪州豆知識：“Too easy” は「お安い御用」「すぐやるよ！」という頼もしい了解の返事です。'
     ];
     const AUSSIE_PRAISES = ['Ripper!', 'Beauty!', 'Good on ya!', 'Fair dinkum!'];
-
     const SYNTAX_TAGS = ['#前提共有', '#非制限which', '#名詞節・後置修飾', '#譲歩・対比', '#深掘り', '#柔らか反論', '#締め・合意', '#職場スラング', '#ビジネス略語', '#相槌・クッション', '#文末確認'];
 
     const LESSONS = [];
@@ -879,27 +825,12 @@
       const phase = day <= 30 ? 1 : (day <= 60 ? 2 : 3);
       const dayInPhase = (day - 1) % 30;
       const topic = GLOBAL_TOPICS[day - 1];
-      const gFrames = GLOBAL_FRAMES_BY_PHASE[phase];
-      const uFrames = UKAU_FRAMES_BY_PHASE[phase];
-      const aFrames = AU_TEMPLATES_BY_PHASE[phase];
-      const gFrame = gFrames[dayInPhase % gFrames.length];
-      const uFrame = uFrames[dayInPhase % uFrames.length];
-      const aFrame = aFrames[dayInPhase % aFrames.length];
-      LESSONS.push({
-        id: `d${day}-1`, day, lessonIdx: 1, phase, scope: 'global',
-        scene: gFrame.scene, syntaxTag: gFrame.tag,
-        jp: gFrame.jp(topic.jp), en: gFrame.en(topic.t), note: gFrame.note
-      });
-      LESSONS.push({
-        id: `d${day}-2`, day, lessonIdx: 2, phase, scope: 'ukau',
-        scene: uFrame.scene, syntaxTag: uFrame.tag,
-        jp: uFrame.jp(topic.jp), en: uFrame.en(topic.t), note: uFrame.note
-      });
-      LESSONS.push({
-        id: `d${day}-3`, day, lessonIdx: 3, phase, scope: 'au',
-        scene: aFrame.scene, syntaxTag: aFrame.tag,
-        jp: aFrame.jp(topic.jp), en: aFrame.en(topic.t), note: aFrame.note
-      });
+      const gFrame = GLOBAL_FRAMES_BY_PHASE[phase][dayInPhase % GLOBAL_FRAMES_BY_PHASE[phase].length];
+      const uFrame = UKAU_FRAMES_BY_PHASE[phase][dayInPhase % UKAU_FRAMES_BY_PHASE[phase].length];
+      const aFrame = AU_TEMPLATES_BY_PHASE[phase][dayInPhase % AU_TEMPLATES_BY_PHASE[phase].length];
+      LESSONS.push({ id: `d${day}-1`, day, lessonIdx: 1, phase, scope: 'global', scene: gFrame.scene, syntaxTag: gFrame.tag, jp: gFrame.jp(topic.jp), en: gFrame.en(topic.t), note: gFrame.note });
+      LESSONS.push({ id: `d${day}-2`, day, lessonIdx: 2, phase, scope: 'ukau', scene: uFrame.scene, syntaxTag: uFrame.tag, jp: uFrame.jp(topic.jp), en: uFrame.en(topic.t), note: uFrame.note });
+      LESSONS.push({ id: `d${day}-3`, day, lessonIdx: 3, phase, scope: 'au', scene: aFrame.scene, syntaxTag: aFrame.tag, jp: aFrame.jp(topic.jp), en: aFrame.en(topic.t), note: aFrame.note });
     }
 
     // --- STATE ---
@@ -911,9 +842,7 @@
       userNickname: '',
       userAvatar: '🐨',
       userPhotoURL: '',
-      familyMembers: [
-        { id: 'u1', name: 'ゲスト', avatar: '🐨', photoURL: '', xp: 45, streak: 1 }
-      ],
+      familyMembers: [{ id: 'u1', name: 'ゲスト', avatar: '🐨', photoURL: '', xp: 45, streak: 1 }],
       activeMemberId: 'u1',
       geminiKey: '',
       shareKey: false,
@@ -945,6 +874,7 @@
     let isRecording = false;
     let mediaRecorder = null;
     let audioChunks = [];
+    let recognition = null;
     let liveTranscript = '';
     let isPlayingAllToday = false;
     let isPlayingFavs = false;
@@ -953,6 +883,61 @@
     let guideTouchDeltaX = 0;
     let isGuideDragging = false;
     let restoredFromLegacyKey = '';
+    let cachedGeminiModel = '';
+
+    // --- GEMINI DYNAMIC MODEL RESOLVER (MULTIMODAL PRIORITY) ---
+    async function resolveGeminiModel(key, forceRefresh = false) {
+      if (!forceRefresh && cachedGeminiModel) return cachedGeminiModel;
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+        if (res.ok) {
+          const data = await res.json();
+          const models = (data.models || []).filter(m =>
+            m.name &&
+            /gemini/i.test(m.name) &&
+            !/embedding|tts|image|lite|vision|aqa|bisect|robotics|computer-use|learnlm/i.test(m.name) &&
+            Array.isArray(m.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes('generateContent')
+          );
+          if (models.length) {
+            const scoreModel = (name) => {
+              let s = 0;
+              const ver = name.match(/gemini-(\d+(?:\.\d+)?)/i);
+              if (ver) s += parseFloat(ver[1]) * 100;
+              // 音声を含むマルチモーダル推論・応答速度と精度のバランスで Flash / Pro を優先
+              // 特に最新世代の gemini-2.5 系以降（native audio/multimodal 強化）を優遇
+              if (/pro/i.test(name)) s += 20;
+              else if (/flash/i.test(name)) s += 15;
+              if (/audio|multimodal/i.test(name)) s += 12;
+              if (/preview|exp/i.test(name)) s -= 10;
+              return s;
+            };
+            models.sort((a, b) => scoreModel(b.name) - scoreModel(a.name));
+            cachedGeminiModel = models[0].name.replace(/^models\//, '');
+            return cachedGeminiModel;
+          }
+        }
+      } catch (e) {}
+      return 'gemini-2.5-pro';
+    }
+
+    async function fetchGeminiGenerate(key, body) {
+      let model = await resolveGeminiModel(key);
+      let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (res.status === 404) {
+        model = await resolveGeminiModel(key, true);
+        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+      }
+      return { res, model };
+    }
 
     const CHAT_PERSONAS = {
       au: {
@@ -996,9 +981,7 @@
       }
     };
 
-    let chatHistory = [
-      { role: 'ai', text: CHAT_PERSONAS.au.greeting, tip: CHAT_PERSONAS.au.greetingTip }
-    ];
+    let chatHistory = [{ role: 'ai', text: CHAT_PERSONAS.au.greeting, tip: CHAT_PERSONAS.au.greetingTip }];
 
     function loadState() {
       try {
@@ -1016,22 +999,11 @@
           try {
             const parsed = JSON.parse(localStorage.getItem(k) || '');
             if (!parsed || typeof parsed !== 'object') continue;
-            const xpVal = Number(parsed.xp || 0);
-            const scoresCount = parsed.bestScores ? Object.keys(parsed.bestScores).length : 0;
-            const daysCount = Array.isArray(parsed.activityDays) ? parsed.activityDays.length : 0;
-            const rank = xpVal + scoresCount * 20 + daysCount * 10;
-            if (rank > bestScore) {
-              bestScore = rank;
-              bestCandidate = parsed;
-              bestKey = k;
-            }
+            const rank = Number(parsed.xp || 0) + (parsed.bestScores ? Object.keys(parsed.bestScores).length : 0) * 20 + (Array.isArray(parsed.activityDays) ? parsed.activityDays.length : 0) * 10;
+            if (rank > bestScore) { bestScore = rank; bestCandidate = parsed; bestKey = k; }
           } catch (e) {}
         }
-        if (bestCandidate) {
-          state = { ...state, ...bestCandidate };
-          restoredFromLegacyKey = bestKey;
-          saveState();
-        }
+        if (bestCandidate) { state = { ...state, ...bestCandidate }; restoredFromLegacyKey = bestKey; saveState(); }
       } catch (e) {}
     }
     function saveState() {
@@ -1040,8 +1012,7 @@
 
     function getDisplayName() {
       const nick = (state.userNickname || '').trim();
-      if (nick) return nick;
-      return (state.userName || 'ゲスト').trim() || 'ゲスト';
+      return nick || (state.userName || 'ゲスト').trim() || 'ゲスト';
     }
     function formatCallName(name) {
       const n = (name || '').trim();
@@ -1049,7 +1020,6 @@
       if (/(さん|くん|ちゃん|様|先生|パパ|ママ|父|母)$/.test(n)) return n;
       return `${n}さん`;
     }
-
     function renderAvatarInner(avatar, photoURL, sizeClass = 'w-6 h-6') {
       if (photoURL && /^https?:\/\//i.test(photoURL)) {
         return `<img src="${escapeHtml(photoURL)}" alt="" class="${sizeClass} rounded-full object-cover" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentNode.textContent='${escapeHtml(avatar || '🐨')}';" />`;
@@ -1061,7 +1031,6 @@
       const avEl = document.getElementById('headerAvatar');
       if (avEl) avEl.innerHTML = renderAvatarInner(state.userAvatar, state.userPhotoURL, 'w-5 h-5');
     }
-
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
@@ -1071,19 +1040,12 @@
     }
 
     // --- THEME ---
-    function setTheme(theme) {
-      state.theme = theme;
-      saveState();
-      applyTheme();
-    }
+    function setTheme(theme) { state.theme = theme; saveState(); applyTheme(); }
     function applyTheme() {
       const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.body.classList.remove('theme-dark', 'theme-bedtime');
-      if (state.theme === 'dark' || (state.theme === 'auto' && prefersDark)) {
-        document.body.classList.add('theme-dark');
-      } else if (state.theme === 'bedtime') {
-        document.body.classList.add('theme-bedtime');
-      }
+      if (state.theme === 'dark' || (state.theme === 'auto' && prefersDark)) document.body.classList.add('theme-dark');
+      else if (state.theme === 'bedtime') document.body.classList.add('theme-bedtime');
       document.querySelectorAll('[data-theme-btn]').forEach(btn => {
         const active = btn.getAttribute('data-theme-btn') === state.theme;
         btn.classList.toggle('bg-eucalyptus', active);
@@ -1095,18 +1057,12 @@
     let sharedAudioCtx = null;
     function unlockAudioContext() {
       try {
-        if (!sharedAudioCtx) {
-          sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
+        if (!sharedAudioCtx) sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
       } catch (e) {}
     }
     function triggerHaptic(pattern = 10) {
-      try {
-        if (navigator && typeof navigator.vibrate === 'function') {
-          navigator.vibrate(pattern);
-        }
-      } catch (e) {}
+      try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(pattern); } catch (e) {}
     }
     function playChime(type = 'mini') {
       if (!state.soundOn) return;
@@ -1160,9 +1116,7 @@
       if (onEnd) u.onend = onEnd;
       window.speechSynthesis.speak(u);
     }
-    function speakEncoded(encoded, rate = 0.75) {
-      speakText(decodeURIComponent(encoded || ''), rate);
-    }
+    function speakEncoded(encoded, rate = 0.75) { speakText(decodeURIComponent(encoded || ''), rate); }
     function speakLessonById(id, addXp = false) {
       const l = LESSONS.find(x => x.id === id);
       if (!l) return;
@@ -1178,7 +1132,7 @@
       }
     }
 
-    // --- TOAST & FIREWORKS (SYDNEY HARBOUR NYE STYLE) ---
+    // --- TOAST & FIREWORKS ---
     let toastTimer = null;
     function showMicroToast(icon, text, ms = 1900) {
       safeSetText('toastIcon', icon);
@@ -1199,8 +1153,7 @@
         const el = document.createElement('span');
         el.className = 'firework-particle';
         el.textContent = emojis[i % emojis.length];
-        el.style.left = `${cx}px`;
-        el.style.top = `${cy}px`;
+        el.style.left = `${cx}px`; el.style.top = `${cy}px`;
         const angle = (Math.PI * 2 * i) / count;
         const dist = (big ? 130 : 72) + Math.random() * 55;
         el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
@@ -1213,8 +1166,7 @@
           const cf = document.createElement('span');
           cf.className = 'confetti-particle';
           cf.style.backgroundColor = sydneyColors[i % sydneyColors.length];
-          cf.style.left = `${cx}px`;
-          cf.style.top = `${cy}px`;
+          cf.style.left = `${cx}px`; cf.style.top = `${cy}px`;
           const angle = Math.random() * Math.PI * 2;
           const dist = 70 + Math.random() * 140;
           cf.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
@@ -1226,27 +1178,16 @@
       }
     }
     function triggerMiniReward(msg, xp) {
-      triggerHaptic(15);
-      playChime('mini');
-      launchFireworks(false);
-      popXpElement();
+      triggerHaptic(15); playChime('mini'); launchFireworks(false); popXpElement();
       showMicroToast('🐨', `${msg} +${xp} XP`, 2000);
     }
     function triggerBigReward(msg, xp) {
-      triggerHaptic([20, 40, 35]);
-      playChime('big');
-      launchFireworks(true);
-      popXpElement();
+      triggerHaptic([20, 40, 35]); playChime('big'); launchFireworks(true); popXpElement();
       const ring = document.getElementById('dailyRingWrap');
-      if (ring) {
-        ring.classList.remove('animate-ring-pop');
-        void ring.offsetWidth;
-        ring.classList.add('animate-ring-pop');
-      }
+      if (ring) { ring.classList.remove('animate-ring-pop'); void ring.offsetWidth; ring.classList.add('animate-ring-pop'); }
       const praise = AUSSIE_PRAISES[Math.floor(Math.random() * AUSSIE_PRAISES.length)];
       const callName = formatCallName(getDisplayName());
-      const prefix = callName ? `${callName}、` : '';
-      showMicroToast('🎆', `${praise} ${prefix}${msg} +${xp} XP`, 2800);
+      showMicroToast('🎆', `${praise} ${callName ? callName + '、' : ''}${msg} +${xp} XP`, 2800);
     }
 
     // --- NAVIGATION & AUTH ---
@@ -1268,11 +1209,7 @@
         showMicroToast('📦', '以前の学習データを自動引き継ぎしました', 2600);
         restoredFromLegacyKey = '';
       }
-      if (!state.guideSeen) {
-        state.guideSeen = true;
-        saveState();
-        openGuideModal();
-      }
+      if (!state.guideSeen) { state.guideSeen = true; saveState(); openGuideModal(); }
     }
     function backToLanding() {
       document.getElementById('appScreen').classList.add('hidden');
@@ -1285,11 +1222,7 @@
         if (el) {
           const isCurrent = t === tab;
           el.classList.toggle('hidden', !isCurrent);
-          if (isCurrent) {
-            el.classList.remove('tab-enter');
-            void el.offsetWidth;
-            el.classList.add('tab-enter');
-          }
+          if (isCurrent) { el.classList.remove('tab-enter'); void el.offsetWidth; el.classList.add('tab-enter'); }
         }
       });
       document.querySelectorAll('[data-nav-btn]').forEach(btn => {
@@ -1304,37 +1237,29 @@
       if (tab === 'manual') renderManual();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    function showStreakToast() {
-      showMicroToast('🔥', `現在 ${state.streak || 1}日連続学習中！合計 ${state.xp || 0} XP`);
-    }
+    function showStreakToast() { showMicroToast('🔥', `現在 ${state.streak || 1}日連続学習中！合計 ${state.xp || 0} XP`); }
 
-    // --- HOME RENDER ---
+    // --- HOME ---
     function renderHome() {
       const h = new Date().getHours();
       const callName = formatCallName(getDisplayName());
       const nameTag = callName ? `, ${callName}` : '';
-      const greet = h < 11
-        ? `G’day${nameTag}! ☕ 朝のフラットホワイト感覚で1レッスンどう？`
-        : (h < 18 ? `Good arvo${nameTag}! 午後のひと息に5分だけ` : `Evening${nameTag}! おやすみ前に耳だけ1フレーズ`);
-      safeSetText('greetingBanner', greet);
+      safeSetText('greetingBanner', h < 11 ? `G’day${nameTag}! ☕ 朝のフラットホワイト感覚で1レッスンどう？` : (h < 18 ? `Good arvo${nameTag}! 午後のひと息に5分だけ` : `Evening${nameTag}! おやすみ前に耳だけ1フレーズ`));
       safeSetText('homeDayNum', state.currentDay);
       safeSetText('homeXp', state.xp || 0);
       safeSetText('headerStreak', `${state.streak || 1}日`);
 
       const todayLessons = LESSONS.filter(l => l.day === state.currentDay);
       const doneCount = todayLessons.filter(l => (state.bestScores[l.id] || 0) >= 60).length;
-      const pct = doneCount / 3;
       const arc = document.getElementById('dailyRingArc');
       if (arc) {
-        arc.style.strokeDashoffset = String(113.1 * (1 - pct));
+        arc.style.strokeDashoffset = String(113.1 * (1 - doneCount / 3));
         arc.setAttribute('stroke', doneCount === 3 ? '#D4AF37' : '#1E5E4F');
       }
       const ringWrap = document.getElementById('dailyRingWrap');
       if (ringWrap) ringWrap.classList.toggle('ring-complete-glow', doneCount === 3);
       safeSetText('dailyRingText', doneCount === 3 ? '✓ 3/3' : `${doneCount}/3`);
-
-      const rem = 3 - doneCount;
-      safeSetText('homeGoalHint', rem > 0 ? `あと${rem}レッスンで今日の3/3完走！` : '🎆 Ripper! 今日の3/3完走済み！');
+      safeSetText('homeGoalHint', 3 - doneCount > 0 ? `あと${3 - doneCount}レッスンで今日の3/3完走！` : '🎆 Ripper! 今日の3/3完走済み！');
       const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
       safeSetText('homeAussieTrivia', AUSSIE_TRIVIA[Math.abs(dayOfYear) % AUSSIE_TRIVIA.length]);
 
@@ -1353,29 +1278,22 @@
               <p class="text-[11px] text-stone-500 truncate">${escapeHtml(l.jp)}</p>
             </div>
             <span class="text-xs font-extrabold shrink-0 ${done ? 'text-eucalyptus' : 'text-stone-400'}">${done ? `✓ ${sc}%` : '開始 →'}</span>
-          </button>
-        `;
+          </button>`;
       }).join('');
 
-      // Weekly Calendar
       const days = [];
       for (let i = 6; i >= 0; i--) {
-        const d = new Date();
-        d.setDate(d.getDate() - i);
+        const d = new Date(); d.setDate(d.getDate() - i);
         const iso = d.toISOString().slice(0, 10);
-        const wd = ['日', '月', '火', '水', '木', '金', '土'][d.getDay()];
-        const active = (state.activityDays || []).includes(iso);
-        days.push({ wd, num: d.getDate(), active });
+        days.push({ wd: ['日', '月', '火', '水', '木', '金', '土'][d.getDay()], num: d.getDate(), active: (state.activityDays || []).includes(iso) });
       }
       safeSetText('weeklyActiveCount', `${days.filter(d => d.active).length} / 7 日`);
       document.getElementById('weeklyCalendar').innerHTML = days.map(d => `
         <div class="py-2 rounded-2xl border ${d.active ? 'bg-eucalyptus-soft border-eucalyptus/30 text-eucalyptus' : 'bg-sand/40 border-stone-200/60 text-stone-400'}">
           <div class="text-[10px] font-bold">${d.wd}</div>
           <div class="text-xs font-extrabold mt-0.5">${d.active ? '✓' : d.num}</div>
-        </div>
-      `).join('');
+        </div>`).join('');
 
-      // Google Sync Pill next to Family Ranking title
       const syncPill = document.getElementById('rankingSyncPill');
       const syncText = document.getElementById('rankingSyncText');
       if (syncPill && syncText) {
@@ -1388,14 +1306,9 @@
         }
       }
 
-      // Family Ranking
       const members = [...(state.familyMembers || [])];
       const active = members.find(m => m.id === state.activeMemberId);
-      if (active) {
-        active.xp = state.xp || 0;
-        active.name = getDisplayName();
-        if (state.userPhotoURL) active.photoURL = state.userPhotoURL;
-      }
+      if (active) { active.xp = state.xp || 0; active.name = getDisplayName(); if (state.userPhotoURL) active.photoURL = state.userPhotoURL; }
       members.sort((a, b) => (b.xp || 0) - (a.xp || 0));
       const miniGBadge = `<span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-white border border-stone-200 shadow-xs absolute -bottom-0.5 -right-1" title="Google連携済み"><svg class="w-2.5 h-2.5" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg></span>`;
       document.getElementById('familyRankingList').innerHTML = members.map((m, i) => `
@@ -1406,10 +1319,8 @@
             <span>${escapeHtml(m.name)}</span>
           </div>
           <span class="text-xs font-extrabold text-ochre tabular-nums">${m.xp || 0} XP</span>
-        </div>
-      `).join('');
+        </div>`).join('');
 
-      // Roadmap
       const phaseNames = [
         { p: 1, title: 'Phase 1（Day 1–30）：瞬発力の基礎', desc: '前提共有・意見・締めの型を反射で出す' },
         { p: 2, title: 'Phase 2（Day 31–60）：説得と調整', desc: '非制限which・譲歩・柔らかい反論を自在に' },
@@ -1418,7 +1329,6 @@
       document.getElementById('roadmapPhases').innerHTML = phaseNames.map(ph => {
         const list = LESSONS.filter(l => l.phase === ph.p);
         const mastered = list.filter(l => (state.bestScores[l.id] || 0) >= 80).length;
-        const pPct = Math.round((mastered / list.length) * 100);
         return `
           <div class="p-3 rounded-2xl bg-sand/60 border border-stone-200/60 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
@@ -1427,41 +1337,25 @@
             </div>
             <p class="text-[11px] text-stone-500">${ph.desc}</p>
             <div class="w-full h-1.5 rounded-full bg-white overflow-hidden">
-              <div class="h-full bg-eucalyptus rounded-full" style="width:${pPct}%"></div>
+              <div class="h-full bg-eucalyptus rounded-full" style="width:${Math.round((mastered / list.length) * 100)}%"></div>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
-
     function openLesson(id) {
       currentLessonId = id;
       const l = LESSONS.find(x => x.id === id);
       if (l) state.currentDay = l.day;
       switchTab('shadowing');
     }
-
     function togglePlayAllToday() {
-      if (isPlayingAllToday) {
-        isPlayingAllToday = false;
-        window.speechSynthesis.cancel();
-        safeSetText('playAllTodayBtn', '▶ 今日の3レッスンを連続再生');
-        return;
-      }
-      isPlayingAllToday = true;
-      safeSetText('playAllTodayBtn', '⏹ 再生を停止');
+      if (isPlayingAllToday) { isPlayingAllToday = false; window.speechSynthesis.cancel(); safeSetText('playAllTodayBtn', '▶ 今日の3レッスンを連続再生'); return; }
+      isPlayingAllToday = true; safeSetText('playAllTodayBtn', '⏹ 再生を停止');
       const list = LESSONS.filter(l => l.day === state.currentDay);
       let idx = 0;
       const next = () => {
-        if (!isPlayingAllToday || idx >= list.length) {
-          isPlayingAllToday = false;
-          safeSetText('playAllTodayBtn', '▶ 今日の3レッスンを連続再生');
-          return;
-        }
-        speakText(list[idx].en, state.audioRate, () => {
-          idx++;
-          setTimeout(next, 650);
-        });
+        if (!isPlayingAllToday || idx >= list.length) { isPlayingAllToday = false; safeSetText('playAllTodayBtn', '▶ 今日の3レッスンを連続再生'); return; }
+        speakText(list[idx].en, state.audioRate, () => { idx++; setTimeout(next, 650); });
       };
       next();
     }
@@ -1478,15 +1372,11 @@
       safeSetText('lessonJp', l.jp);
       safeSetText('lessonEn', l.en);
       safeSetText('lessonNote', l.note);
-
-      const isFav = (state.favorites || []).includes(l.id);
       const favBtn = document.getElementById('currentFavBtn');
-      if (favBtn) favBtn.textContent = isFav ? '★' : '☆';
+      if (favBtn) favBtn.textContent = (state.favorites || []).includes(l.id) ? '★' : '☆';
 
-      const dayLessons = LESSONS.filter(x => x.day === l.day);
-      document.getElementById('lessonInDayPills').innerHTML = dayLessons.map(item => `
-        <button type="button" onclick="openLesson('${item.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${item.id === l.id ? 'bg-eucalyptus text-white' : 'bg-sand text-stone-500'}">L${item.lessonIdx}</button>
-      `).join('');
+      document.getElementById('lessonInDayPills').innerHTML = LESSONS.filter(x => x.day === l.day).map(item => `
+        <button type="button" onclick="openLesson('${item.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${item.id === l.id ? 'bg-eucalyptus text-white' : 'bg-sand text-stone-500'}">L${item.lessonIdx}</button>`).join('');
 
       const isComp = state.practiceMode === 'comp';
       document.getElementById('modeShadowBtn').className = `px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-colors ${!isComp ? 'bg-white text-eucalyptus shadow-sm' : 'text-stone-500'}`;
@@ -1502,37 +1392,27 @@
       });
     }
     function setPracticeMode(m) { state.practiceMode = m; saveState(); renderLesson(); }
-    function toggleRevealEn() {
-      document.getElementById('lessonEnWrap').classList.remove('hidden');
-      document.getElementById('revealEnBtn').classList.add('hidden');
-    }
+    function toggleRevealEn() { document.getElementById('lessonEnWrap').classList.remove('hidden'); document.getElementById('revealEnBtn').classList.add('hidden'); }
     function setAudioRate(r) { state.audioRate = r; saveState(); renderLesson(); }
     function playCurrentLesson() { speakLessonById(currentLessonId, false); }
     function toggleCurrentFav() { toggleFavById(currentLessonId); renderLesson(); }
     function stepPracticeDay(delta) {
       const next = Math.max(1, Math.min(90, state.currentDay + delta));
-      state.currentDay = next;
-      currentLessonId = `d${next}-1`;
+      state.currentDay = next; currentLessonId = `d${next}-1`;
       document.getElementById('coachResult').classList.add('hidden');
       renderLesson();
     }
     function stepLessonInDay(delta) {
       const idx = LESSONS.findIndex(x => x.id === currentLessonId);
       const nextIdx = Math.max(0, Math.min(LESSONS.length - 1, idx + delta));
-      currentLessonId = LESSONS[nextIdx].id;
-      state.currentDay = LESSONS[nextIdx].day;
+      currentLessonId = LESSONS[nextIdx].id; state.currentDay = LESSONS[nextIdx].day;
       document.getElementById('coachResult').classList.add('hidden');
       renderLesson();
     }
     function startWeakReview() {
       const weak = LESSONS.find(l => (state.bestScores[l.id] || 0) > 0 && (state.bestScores[l.id] || 0) < 70);
-      if (weak) {
-        openLesson(weak.id);
-        showMicroToast('🔁', '苦手フレーズを出題します！');
-      } else {
-        openLesson(`d${state.currentDay}-1`);
-        showMicroToast('✨', 'まだ苦手フレーズはありません');
-      }
+      if (weak) { openLesson(weak.id); showMicroToast('🔁', '苦手フレーズを出題します！'); }
+      else { openLesson(`d${state.currentDay}-1`); showMicroToast('✨', 'まだ苦手フレーズはありません'); }
     }
     function jumpToPhraseTag(tag) {
       switchTab('phrases');
@@ -1542,7 +1422,56 @@
       renderPhrases();
     }
 
-    // --- RECORDING + REAL AUDIO 4-AXIS AI COACHING ---
+    // --- GEMINI DYNAMIC MODEL RESOLVER (MULTIMODAL PRIORITY) ---
+    async function resolveGeminiModel(key, forceRefresh = false) {
+      if (!forceRefresh && cachedGeminiModel) return cachedGeminiModel;
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+        if (res.ok) {
+          const data = await res.json();
+          const models = (data.models || []).filter(m =>
+            m.name &&
+            /gemini/i.test(m.name) &&
+            !/embedding|tts|image|lite|vision|aqa|bisect|robotics|computer-use|learnlm/i.test(m.name) &&
+            Array.isArray(m.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes('generateContent')
+          );
+          if (models.length) {
+            const scoreModel = (name) => {
+              let s = 0;
+              const ver = name.match(/gemini-(\d+(?:\.\d+)?)/i);
+              if (ver) s += parseFloat(ver[1]) * 100;
+              // 音声を含むマルチモーダル推論・応答速度と精度のバランスで Flash / Pro を優先
+              // 特に最新世代の gemini-2.5 系以降（native audio/multimodal 強化）を優遇
+              if (/pro/i.test(name)) s += 20;
+              else if (/flash/i.test(name)) s += 15;
+              if (/audio|multimodal/i.test(name)) s += 12;
+              if (/preview|exp/i.test(name)) s -= 10;
+              return s;
+            };
+            models.sort((a, b) => scoreModel(b.name) - scoreModel(a.name));
+            cachedGeminiModel = models[0].name.replace(/^models\//, '');
+            return cachedGeminiModel;
+          }
+        }
+      } catch (e) {}
+      return 'gemini-2.5-pro';
+    }
+    async function fetchGeminiGenerate(key, body) {
+      let model = await resolveGeminiModel(key);
+      let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+      });
+      if (res.status === 404) {
+        model = await resolveGeminiModel(key, true);
+        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+        });
+      }
+      return { res, model };
+    }
+
+    // --- RECORDING (HYBRID: SpeechRecognition + MediaRecorder) ---
     async function toggleRecording() {
       unlockAudioContext();
       const btn = document.getElementById('recordBtn');
@@ -1553,58 +1482,47 @@
         recognition = null;
         mediaRecorder = null;
 
-        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-        let recStarted = false;
-        let micStarted = false;
-
-        // 1. リアルタイム文字起こし (SpeechRecognition) を安全に起動
-        if (SpeechRec) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let srStarted = false;
+        if (SR) {
           try {
-            recognition = new SpeechRec();
+            recognition = new SR();
             recognition.lang = 'en-AU';
             recognition.interimResults = true;
             recognition.continuous = true;
-            recognition.onresult = (event) => {
-              let full = '';
-              for (let i = 0; i < event.results.length; i++) {
-                full += event.results[i][0].transcript + ' ';
-              }
-              liveTranscript = full.trim();
-              if (liveTranscript && isRecording) {
-                status.textContent = `🔴 聞き取り中: "${liveTranscript.slice(-48)}"`;
-              }
+            recognition.onresult = (e) => {
+              let t = '';
+              for (let i = 0; i < e.results.length; i++) t += (e.results[i][0]?.transcript || '') + ' ';
+              liveTranscript = t.trim();
+              if (liveTranscript) status.textContent = `🔴 聞き取り中：${liveTranscript}`;
             };
             recognition.onerror = () => {};
             recognition.start();
-            recStarted = true;
-          } catch (e) {
-            recognition = null;
-          }
+            srStarted = true;
+          } catch (e) { recognition = null; }
         }
 
-        // 2. Gemini APIキーがある場合は生音声録音 (MediaRecorder) も安全に併用
-        //    （キー未設定時は SpeechRecognition 単独で動作させ、Android/Pixelでのマイク競合を回避）
-        if ((state.geminiKey || !recStarted) && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        let mrStarted = false;
+        if (state.geminiKey && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
           try {
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
             const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', ''];
-            let chosenMime = '';
-            if (typeof MediaRecorder !== 'undefined' && typeof MediaRecorder.isTypeSupported === 'function') {
-              chosenMime = candidates.find(t => !t || MediaRecorder.isTypeSupported(t)) || '';
-            }
+            const chosenMime = (typeof MediaRecorder !== 'undefined' && typeof MediaRecorder.isTypeSupported === 'function')
+              ? (candidates.find(t => !t || MediaRecorder.isTypeSupported(t)) || '')
+              : '';
             mediaRecorder = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime }) : new MediaRecorder(stream);
             mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
             mediaRecorder.start();
-            micStarted = true;
+            mrStarted = true;
           } catch (err) {
-            if (!recStarted) {
+            mediaRecorder = null;
+            if (!srStarted) {
               const errName = err?.name || 'Error';
               const reasonMap = {
                 NotAllowedError: 'マイク許可がブロックされています（ブラウザ設定 → 権限 → マイクを許可）',
                 NotFoundError: 'マイクが見つかりません',
                 NotReadableError: '他のアプリがマイクを使用中です',
-                SecurityError: 'HTTPS環境で開く必要があります',
-                NotSupportedError: 'このブラウザは録音に未対応です'
+                SecurityError: 'HTTPS環境で開く必要があります'
               };
               const msg = reasonMap[errName] || `マイク起動エラー (${errName})`;
               showMicroToast('⚠️', msg, 3600);
@@ -1614,31 +1532,23 @@
           }
         }
 
-        if (!recStarted && !micStarted) {
-          const msg = '音声認識・録音がこのブラウザでは起動できませんでした（HTTPS環境をお試しください）';
-          showMicroToast('⚠️', msg, 3600);
-          status.textContent = `⚠️ ${msg}`;
+        if (!srStarted && !mrStarted) {
+          showMicroToast('⚠️', 'このブラウザは音声認識・録音に対応していません', 3200);
+          status.textContent = '⚠️ Chrome / Safari の最新版でお試しください';
           return;
         }
 
         isRecording = true;
         btn.classList.add('animate-wave');
         btn.textContent = '⏹ 停止して診断する';
-        status.textContent = recStarted
-          ? '🔴 録音中… お手本に続けて発話してください（文字起こし待機中）'
-          : '🔴 録音中… お手本に続けて発話してください';
+        status.textContent = '🔴 録音中… お手本に続けて発話してください';
       } else {
         isRecording = false;
         btn.classList.remove('animate-wave');
         btn.textContent = '🎙 録音して生音声AIコーチ診断';
-        status.textContent = '🧠 AIコーチが生音声の文字起こし＆4軸を分析中…';
+        status.textContent = '🧠 AIコーチが文字起こし＆4軸を分析中…';
 
-        if (recognition) {
-          try { recognition.stop(); } catch (e) {}
-          // 最終結果が onresult に届くまで少しだけ待機
-          await new Promise(r => setTimeout(r, 250));
-        }
-
+        if (recognition) { try { recognition.stop(); } catch (e) {} }
         let audioBase64 = '';
         let mimeType = 'audio/webm';
         if (mediaRecorder) {
@@ -1669,14 +1579,15 @@
       const targetWords = (l.en || '').split(/\s+/).filter(Boolean);
 
       let geminiResult = null;
-      let geminiErrorNote = state.geminiKey ? '' : 'Gemini APIキー未設定（文字起こしベースのローカル推定）';
+      let geminiErrorNote = state.geminiKey ? '' : 'Gemini APIキー未設定のためローカル推定';
+      let axisUsedModel = '';
       if (state.geminiKey && (audioBase64 || clean(transcript).length > 0)) {
         try {
           const prevLog = (state.coachLogs || []).slice(0, 2).map(x => `Day${x.day}(${x.score}点): ${x.habit}`).join(' / ') || '初回診断';
           const prompt = `あなたはシドニー在住で、日本人ビジネスパーソンの指導経験が豊富なプロ英語発音・コミュニケーションコーチです。
-まず添付された音声（または参考文字起こし）を正確に英語で文字起こし（"transcript"）したうえで、ただの文字起こし採点ではなく以下の観点で具体的かつ正直に（一言だけ・無音なら厳しめに低得点で）評価してください。
+まず添付された音声を正確に英語で文字起こし（"transcript"）したうえで、ただの文字起こし採点ではなく以下の観点で具体的かつ正直に（一言だけ・無音なら厳しめに低得点で）評価してください。
 - お手本フレーズ: "${l.en}"（対象地域: ${l.scope === 'au' ? 'オーストラリア限定' : (l.scope === 'ukau' ? '英豪寄り' : '世界共通')} / Day ${l.day}）
-- 端末のリアルタイム文字起こし参考: "${transcript || '（なし）'}"
+- 補助文字起こし: "${transcript}"
 - 過去の学習傾向: ${prevLog}
 
 必ず次のJSONのみ（マークダウン不要）で返してください:
@@ -1693,11 +1604,7 @@
 }`;
           const parts = [{ text: prompt }];
           if (audioBase64) parts.push({ inlineData: { mimeType, data: audioBase64 } });
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts }] })
-          });
+          const { res, model } = await fetchGeminiGenerate(state.geminiKey, { contents: [{ parts }] });
           if (!res.ok) {
             geminiErrorNote = `Gemini APIエラー (HTTP ${res.status}) のため文字起こしベースで判定`;
           } else {
@@ -1706,6 +1613,7 @@
             const jsonStr = rawText.replace(/```json|```/g, '').trim();
             geminiResult = JSON.parse(jsonStr);
             geminiErrorNote = '';
+            axisUsedModel = model;
           }
         } catch (e) {
           geminiErrorNote = 'Gemini API解析失敗のため文字起こしベースで判定';
@@ -1725,27 +1633,13 @@
         const key = w.toLowerCase().replace(/[^a-z0-9']/g, '');
         const ok = hasTranscript && spokenSet.has(key);
         if (ok) matched++;
-        else {
-          missed.push(w);
-          if (hasTranscript) state.missedWordCounts[w] = (state.missedWordCounts[w] || 0) + 1;
-        }
-        const enc = encodeURIComponent(w);
-        return `<button type="button" onclick="speakEncoded('${enc}', 0.75)" class="px-2 py-0.5 rounded-lg text-xs font-bold border ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-red-50 border-red-200 text-red-600'}">${escapeHtml(w)}</button>`;
+        else { missed.push(w); if (hasTranscript) state.missedWordCounts[w] = (state.missedWordCounts[w] || 0) + 1; }
+        return `<button type="button" onclick="speakEncoded('${encodeURIComponent(w)}', 0.75)" class="px-2 py-0.5 rounded-lg text-xs font-bold border ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-red-50 border-red-200 text-red-600'}">${escapeHtml(w)}</button>`;
       }).join(' ');
 
       const ratio = targetWords.length ? (matched / targetWords.length) : 0;
       const strictBase = hasTranscript ? Math.round(ratio * 100) : 0;
       const missedPreview = missed.slice(0, 3).map(w => `「${w}」`).join('・');
-      const localGood = !hasTranscript
-        ? (audioBase64 && !state.geminiKey ? '音声は録音できました！' : '音声認識で発話が十分に拾えませんでした。')
-        : (ratio >= 0.8 ? `全${targetWords.length}語中${matched}語をしっかり発話できています！` : `${matched}語はクリアに聞き取れています。まずは語句を揃えてみましょう。`);
-      const localHabit = !hasTranscript
-        ? (audioBase64 && !state.geminiKey ? 'プロフィール設定から Gemini API キーを設定すると、生音声の文字起こしと4軸診断が有効になります。' : '声量やマイクとの距離、または録音時間を少し長めにして再度お試しください。')
-        : (missed.length ? `今回は ${missedPreview} あたりが抜けたか、弱く流れて聞き取れませんでした。` : '単語のカバー率は良好です。次は豪州英語らしいリズムとリンキングを意識しましょう。');
-      const localNext = missed.length
-        ? `赤い単語（${missedPreview}）を0.75xで1回聞いて、文全体をもう1回だけ通して言ってみましょう。`
-        : 'お手本の抑揚を真似して、スピードを1.0x近くでスムーズに通してみましょう。';
-
       let axis = {
         intonation: hasTranscript ? Math.max(10, Math.min(98, strictBase + 2)) : 0,
         accent: hasTranscript ? Math.max(10, Math.min(98, strictBase - 3)) : 0,
@@ -1753,18 +1647,12 @@
         linking: hasTranscript ? Math.max(10, Math.min(98, strictBase - 5)) : 0,
         source: geminiResult ? 'gemini' : 'local',
         sourceNote: geminiErrorNote,
-        good: localGood,
-        habit: localHabit,
-        nuance: l.scope === 'au'
-          ? '🇦🇺 豪州の職場ならではの表現です。英米では少しカジュアルに聞こえるため、相手との距離感で使い分けると◎。'
-          : (l.scope === 'ukau'
-            ? '🇬🇧🇦🇺 イギリス・オーストラリア両方で自然に通じる上品な表現です。'
-            : '🌐 世界共通のビジネス英語ですが、オージー相手には語尾を少し柔らかく落とすと馴染みます。'),
-        next: localNext
+        good: !hasTranscript ? '音声認識で発話が十分に拾えませんでした。' : (ratio >= 0.8 ? `全${targetWords.length}語中${matched}語をしっかり発話できています！` : `${matched}語はクリアに聞き取れています。まずは語句を揃えてみましょう。`),
+        habit: !hasTranscript ? '声量やマイクとの距離、または録音時間を少し長めにして再度お試しください。' : (missed.length ? `今回は ${missedPreview} あたりが抜けたか、弱く流れて聞き取れませんでした。` : '単語のカバー率は良好です。次は豪州英語らしいリズムとリンキングを意識しましょう。'),
+        nuance: l.scope === 'au' ? '🇦🇺 豪州の職場ならではの表現です。英米では少しカジュアルに聞こえるため、相手との距離感で使い分けると◎。' : (l.scope === 'ukau' ? '🇬🇧🇦🇺 イギリス・オーストラリア両方で自然に通じる上品な表現です。' : '🌐 世界共通のビジネス英語ですが、オージー相手には語尾を少し柔らかく落とすと馴染みます。'),
+        next: missed.length ? `赤い単語（${missedPreview}）を0.75xで1回聞いて、文全体をもう1回だけ通して言ってみましょう。` : 'お手本の抑揚を真似して、スピードを1.0x近くでスムーズに通してみましょう。'
       };
-      if (geminiResult) {
-        axis = { ...axis, ...geminiResult, source: 'gemini', sourceNote: '' };
-      }
+      if (geminiResult) axis = { ...axis, ...geminiResult, source: 'gemini', sourceNote: '' };
 
       const totalScore = Math.round((axis.intonation + axis.accent + axis.rhythm + axis.linking) / 4);
       const prevBest = state.bestScores[l.id] || 0;
@@ -1773,7 +1661,6 @@
       state.xp = (state.xp || 0) + gainedXp;
       const todayIso = new Date().toISOString().slice(0, 10);
       if (!state.activityDays.includes(todayIso)) state.activityDays.push(todayIso);
-
       state.axisHistory.push({ ...axis, date: todayIso });
       state.coachLogs.unshift({ lessonId: l.id, day: l.day, score: totalScore, good: axis.good, habit: axis.habit, next: axis.next, date: todayIso });
       if (state.coachLogs.length > 10) state.coachLogs.length = 10;
@@ -1783,9 +1670,7 @@
       for (let i = 0; i < targetWords.length - 1; i++) {
         const a = targetWords[i].replace(/[^a-zA-Z]/g, '');
         const b = targetWords[i + 1].replace(/[^a-zA-Z]/g, '');
-        if (/[bcdfghjklmnpqrstvwxyz]$/i.test(a) && /^[aeiou]/i.test(b)) {
-          links.push(`${a} ${b}`);
-        }
+        if (/[bcdfghjklmnpqrstvwxyz]$/i.test(a) && /^[aeiou]/i.test(b)) links.push(`${a} ${b}`);
       }
 
       const todayDone = LESSONS.filter(x => x.day === state.currentDay && (state.bestScores[x.id] || 0) >= 60).length;
@@ -1797,28 +1682,20 @@
             <span class="text-xs font-extrabold text-slateink">📝 あなたの文字起こし${axis.source === 'gemini' ? '（AI高精度）' : '（補助）'}</span>
             <span class="text-xs font-extrabold text-eucalyptus">総合 ${totalScore}点</span>
           </div>
-          <p class="text-xs text-stone-500">${escapeHtml(finalTranscript || (audioBase64 && !state.geminiKey ? '（音声は録音済み・Gemini APIキー設定で文字起こし）' : '（音声が聞き取れませんでした）'))}</p>
+          <p class="text-xs text-stone-500">${escapeHtml(finalTranscript || '（音声が聞き取れませんでした）')}</p>
           <div class="flex flex-wrap gap-1 pt-1">${wordHtml}</div>
         </div>
-
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
           <div class="p-2.5 rounded-2xl bg-eucalyptus-soft/60 border border-eucalyptus/20"><div class="text-[10px] font-bold text-stone-500">抑揚</div><div class="text-sm font-extrabold text-eucalyptus">${axis.intonation}</div></div>
           <div class="p-2.5 rounded-2xl bg-eucalyptus-soft/60 border border-eucalyptus/20"><div class="text-[10px] font-bold text-stone-500">アクセント</div><div class="text-sm font-extrabold text-eucalyptus">${axis.accent}</div></div>
           <div class="p-2.5 rounded-2xl bg-eucalyptus-soft/60 border border-eucalyptus/20"><div class="text-[10px] font-bold text-stone-500">リズム</div><div class="text-sm font-extrabold text-eucalyptus">${axis.rhythm}</div></div>
           <div class="p-2.5 rounded-2xl bg-eucalyptus-soft/60 border border-eucalyptus/20"><div class="text-[10px] font-bold text-stone-500">リンキング</div><div class="text-sm font-extrabold text-eucalyptus">${axis.linking}</div></div>
         </div>
-
-        ${links.length ? `
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] font-extrabold text-slateink">🔗 リンキング：</span>
-            ${links.slice(0, 4).map(p => `<button type="button" onclick="speakEncoded('${encodeURIComponent(p)}', 0.72)" class="px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-harbour text-[11px] font-bold">${escapeHtml(p)} 🔊</button>`).join('')}
-          </div>
-        ` : ''}
-
+        ${links.length ? `<div class="flex flex-wrap items-center gap-1.5"><span class="text-[11px] font-extrabold text-slateink">🔗 リンキング：</span>${links.slice(0, 4).map(p => `<button type="button" onclick="speakEncoded('${encodeURIComponent(p)}', 0.72)" class="px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-harbour text-[11px] font-bold">${escapeHtml(p)} 🔊</button>`).join('')}</div>` : ''}
         <div class="p-3.5 rounded-2xl bg-white border border-eucalyptus/25 space-y-2 shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-1">
             <span class="text-xs font-extrabold text-eucalyptus">🤖 プロAIコーチ（豪州担当）のフィードバック</span>
-            <span class="text-[10px] font-bold ${axis.source === 'gemini' ? 'text-eucalyptus' : 'text-amber-600'}">${axis.source === 'gemini' ? '✅ 生音声Gemini分析' : `⚠️ ${escapeHtml(axis.sourceNote || 'ローカル推定')}`}</span>
+            <span class="text-[10px] font-bold ${axis.source === 'gemini' ? 'text-eucalyptus' : 'text-amber-600'}">${axis.source === 'gemini' ? `✅ 生音声Gemini分析 (${escapeHtml(axisUsedModel || cachedGeminiModel || 'auto')})` : `⚠️ ${escapeHtml(axis.sourceNote || 'ローカル推定')}`}</span>
           </div>
           <ul class="text-xs text-slateink space-y-1.5 leading-relaxed">
             <li>✅ <b>良かった点：</b>${escapeHtml(axis.good)}</li>
@@ -1829,8 +1706,7 @@
           <div class="flex items-center justify-end gap-2 pt-2 border-t border-stone-100">
             <button type="button" onclick="stepLessonInDay(1)" class="px-4 py-1.5 rounded-full bg-eucalyptus text-white text-[11px] font-extrabold hover:bg-eucalyptus-light shadow-sm">このまま次のレッスンへ →</button>
           </div>
-        </div>
-      `;
+        </div>`;
 
       if (todayDone === 3) triggerBigReward('今日の3/3 完走おめでとう！', gainedXp);
       else if (totalScore > prevBest && prevBest > 0) triggerBigReward('自己ベスト更新！', gainedXp);
@@ -1843,32 +1719,19 @@
     function setPhraseScene(sc) { phraseScene = sc; phraseDisplayLimit = 60; renderPhrases(); }
     function clearPhraseSearch() { document.getElementById('phraseSearch').value = ''; phraseDisplayLimit = 60; renderPhrases(); }
     function toggleFavById(id) {
-      triggerHaptic(10);
-      playChime('micro');
+      triggerHaptic(10); playChime('micro');
       const idx = state.favorites.indexOf(id);
-      if (idx >= 0) state.favorites.splice(idx, 1);
-      else state.favorites.push(id);
-      saveState();
-      renderPhrases();
+      if (idx >= 0) state.favorites.splice(idx, 1); else state.favorites.push(id);
+      saveState(); renderPhrases();
     }
     function togglePlayFavPhrases() {
-      if (isPlayingFavs) {
-        isPlayingFavs = false;
-        window.speechSynthesis.cancel();
-        safeSetText('playFavBtn', '▶ お気に入りを連続再生');
-        return;
-      }
+      if (isPlayingFavs) { isPlayingFavs = false; window.speechSynthesis.cancel(); safeSetText('playFavBtn', '▶ お気に入りを連続再生'); return; }
       const favs = LESSONS.filter(l => state.favorites.includes(l.id));
       if (!favs.length) { showMicroToast('☆', 'お気に入りフレーズがまだありません'); return; }
-      isPlayingFavs = true;
-      safeSetText('playFavBtn', '⏹ 停止');
+      isPlayingFavs = true; safeSetText('playFavBtn', '⏹ 停止');
       let i = 0;
       const next = () => {
-        if (!isPlayingFavs || i >= favs.length) {
-          isPlayingFavs = false;
-          safeSetText('playFavBtn', '▶ お気に入りを連続再生');
-          return;
-        }
+        if (!isPlayingFavs || i >= favs.length) { isPlayingFavs = false; safeSetText('playFavBtn', '▶ お気に入りを連続再生'); return; }
         speakText(favs[i].en, state.audioRate, () => { i++; setTimeout(next, 600); });
       };
       next();
@@ -1909,7 +1772,6 @@
       const shown = filtered.slice(0, phraseDisplayLimit);
       let lastPhase = null;
       const scopeIcon = { global: '🌐', ukau: '🇬🇧🇦🇺', au: '🇦🇺' };
-
       document.getElementById('phrasesList').innerHTML = shown.length ? shown.map(l => {
         let header = '';
         if (l.phase !== lastPhase && (phrasePhase === 'all' || q)) {
@@ -1917,12 +1779,9 @@
           header = `<div class="text-[11px] font-extrabold text-eucalyptus pt-2 pb-1 px-1">Phase ${l.phase}（Day ${(l.phase - 1) * 30 + 1}–${l.phase * 30}）</div>`;
         }
         const sc = state.bestScores[l.id] || 0;
-        const badge = sc >= 80
-          ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ ${sc}%</span>`
-          : (sc > 0 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">練習中 ${sc}%</span>` : '');
+        const badge = sc >= 80 ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ ${sc}%</span>` : (sc > 0 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">練習中 ${sc}%</span>` : '');
         const fav = state.favorites.includes(l.id);
-        return `
-          ${header}
+        return `${header}
           <div class="bg-white rounded-2xl p-3.5 border border-stone-200/70 shadow-xs space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center flex-wrap gap-1.5">
@@ -1938,34 +1797,28 @@
             </div>
             <p class="text-xs font-extrabold text-slateink">${escapeHtml(l.en)}</p>
             <p class="text-[11px] text-stone-500">${escapeHtml(l.jp)}</p>
-          </div>
-        `;
+          </div>`;
       }).join('') : `<div class="text-center py-8 text-xs text-stone-400">一致するフレーズがありません。フィルターを調整してください。</div>`;
-
       document.getElementById('phrasesMoreWrap').classList.toggle('hidden', filtered.length <= phraseDisplayLimit);
     }
 
     // --- AI CHAT ---
-    function getActiveChatPersona() {
-      return CHAT_PERSONAS[state.chatPersona] || CHAT_PERSONAS.au;
-    }
+    function getActiveChatPersona() { return CHAT_PERSONAS[state.chatPersona] || CHAT_PERSONAS.au; }
     function updateChatAutoSpeakUI() {
       const btn = document.getElementById('chatAutoSpeakBtn');
       if (!btn) return;
       const on = state.chatAutoSpeak !== false;
       btn.textContent = on ? '🔊 自動ON' : '🔇 自動OFF';
-      btn.className = `px-2.5 py-1 rounded-full text-[10px] font-extrabold border transition-colors whitespace-nowrap ${on ? 'bg-eucalyptus-soft text-eucalyptus border-eucalyptus/30' : 'bg-sand text-stone-400 border-stone-200'}`;
+      btn.className = `px-2.5 py-1 rounded-full text-[10px] font-extrabold border transition-colors ${on ? 'bg-eucalyptus-soft text-eucalyptus border-eucalyptus/30' : 'bg-sand text-stone-400 border-stone-200'}`;
     }
     function toggleChatAutoSpeak() {
       state.chatAutoSpeak = !(state.chatAutoSpeak !== false);
-      saveState();
-      updateChatAutoSpeakUI();
+      saveState(); updateChatAutoSpeakUI();
       showMicroToast(state.chatAutoSpeak ? '🔊' : '🔇', state.chatAutoSpeak ? 'AIの返答を自動で読み上げます' : '自動読み上げをオフにしました', 1600);
     }
     function setChatPersona(key) {
       if (!CHAT_PERSONAS[key]) return;
-      state.chatPersona = key;
-      saveState();
+      state.chatPersona = key; saveState();
       const p = CHAT_PERSONAS[key];
       chatHistory = [{ role: 'ai', text: p.greeting, tip: p.greetingTip }];
       renderChat();
@@ -1975,8 +1828,7 @@
     function renderChatStarterChips() {
       const today = LESSONS.filter(l => l.day === state.currentDay);
       document.getElementById('chatStarterChips').innerHTML = today.map(l => `
-        <button type="button" onclick="insertStarterById('${l.id}')" class="px-3 py-1 rounded-full bg-eucalyptus-soft text-eucalyptus text-[10px] font-extrabold shrink-0 border border-eucalyptus/20">＋ Day ${l.day} L${l.lessonIdx}</button>
-      `).join('');
+        <button type="button" onclick="insertStarterById('${l.id}')" class="px-3 py-1 rounded-full bg-eucalyptus-soft text-eucalyptus text-[10px] font-extrabold shrink-0 border border-eucalyptus/20">＋ Day ${l.day} L${l.lessonIdx}</button>`).join('');
     }
     function insertStarterById(id) {
       const l = LESSONS.find(x => x.id === id);
@@ -1987,8 +1839,7 @@
     function speakChatMessage(idx) {
       const m = chatHistory[idx];
       if (!m) return;
-      const p = getActiveChatPersona();
-      speakText(m.text, state.audioRate, undefined, p.lang);
+      speakText(m.text, state.audioRate, undefined, getActiveChatPersona().lang);
     }
     function renderChat() {
       const p = getActiveChatPersona();
@@ -2006,16 +1857,14 @@
             ${m.role === 'ai' ? `<button type="button" onclick="speakChatMessage(${idx})" class="mt-1.5 inline-flex items-center gap-1 text-[10px] font-extrabold text-eucalyptus">🔊 読み上げ</button>` : ''}
           </div>
           ${m.tip ? `<details class="max-w-[86%] text-[10px] text-stone-500 px-2"><summary class="cursor-pointer font-bold text-harbour">💡 言い換え提案を見る</summary><p class="mt-0.5">${escapeHtml(m.tip)}</p></details>` : ''}
-        </div>
-      `).join('');
+        </div>`).join('');
       wrap.scrollTop = wrap.scrollHeight;
     }
     async function sendChatMessage() {
       const input = document.getElementById('chatInput');
       const text = (input.value || '').trim();
       if (!text) return;
-      triggerHaptic(10);
-      playChime('micro');
+      triggerHaptic(10); playChime('micro');
       input.value = '';
       chatHistory.push({ role: 'user', text });
       renderChat();
@@ -2025,19 +1874,13 @@
       if (state.geminiKey) {
         try {
           const prompt = `You are a ${p.promptRole}. Reply naturally in 1-2 short sentences to: "${text}". Also provide one Japanese tip with a more natural phrasing for this accent/style. Return JSON only: {"text":"...","tip":"..."}`;
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-          });
+          const { res } = await fetchGeminiGenerate(state.geminiKey, { contents: [{ parts: [{ text: prompt }] }] });
           const data = await res.json();
           const raw = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').replace(/```json|```/g, '').trim();
           reply = JSON.parse(raw);
         } catch (e) {}
       }
-      if (!reply) {
-        reply = p.fallbacks[chatHistory.length % p.fallbacks.length];
-      }
+      if (!reply) reply = p.fallbacks[chatHistory.length % p.fallbacks.length];
       chatHistory.push({ role: 'ai', text: reply.text, tip: reply.tip });
       renderChat();
       if (state.chatAutoSpeak !== false) speakChatMessage(chatHistory.length - 1);
@@ -2053,18 +1896,12 @@
     function renderManual() {
       const hist = state.axisHistory || [];
       const avg = (key) => hist.length ? Math.round(hist.reduce((a, b) => a + (b[key] || 0), 0) / hist.length) : 0;
-      const metrics = [
-        { label: '抑揚', val: avg('intonation') },
-        { label: 'アクセント', val: avg('accent') },
-        { label: 'リズム', val: avg('rhythm') },
-        { label: 'リンキング', val: avg('linking') }
-      ];
+      const metrics = [{ label: '抑揚', val: avg('intonation') }, { label: 'アクセント', val: avg('accent') }, { label: 'リズム', val: avg('rhythm') }, { label: 'リンキング', val: avg('linking') }];
       document.getElementById('manualAxisGrid').innerHTML = metrics.map(m => `
         <div class="p-3 rounded-2xl bg-eucalyptus-soft/60 border border-eucalyptus/20 text-center">
           <div class="text-[11px] font-bold text-stone-500">${m.label}</div>
-          <div class="text-xl font-extrabold text-eucalyptus tabular-nums mt-0.5">${m.val ? `${m.val}` : '--'}</div>
-        </div>
-      `).join('');
+          <div class="text-xl font-extrabold text-eucalyptus tabular-nums mt-0.5">${m.val ? m.val : '--'}</div>
+        </div>`).join('');
 
       const done = Object.keys(state.bestScores || {}).length;
       const mastered = LESSONS.filter(l => (state.bestScores[l.id] || 0) >= 80).length;
@@ -2080,8 +1917,7 @@
         <div class="p-2.5 rounded-2xl border text-center ${b.ok ? 'bg-eucalyptus-soft border-eucalyptus/30 text-eucalyptus' : 'bg-sand/40 border-stone-200/70 text-stone-400 opacity-70'}">
           <div class="text-xl">${b.icon}</div>
           <div class="text-[10px] font-extrabold mt-0.5">${b.name}</div>
-        </div>
-      `).join('');
+        </div>`).join('');
 
       const nextGoal = [
         { target: 1, cur: done, label: '「Flat White Beginner」まであと', unit: '回' },
@@ -2090,9 +1926,8 @@
         { target: 300, cur: state.xp || 0, label: '「True Blue Mate」まであと', unit: 'XP' }
       ].find(g => g.cur < g.target);
       if (nextGoal) {
-        const rem = Math.max(0, nextGoal.target - nextGoal.cur);
         const pct = Math.min(100, Math.round((nextGoal.cur / nextGoal.target) * 100));
-        safeSetText('nextBadgeLabel', `🎯 ${nextGoal.label} ${rem}${nextGoal.unit}`);
+        safeSetText('nextBadgeLabel', `🎯 ${nextGoal.label} ${Math.max(0, nextGoal.target - nextGoal.cur)}${nextGoal.unit}`);
         safeSetText('nextBadgePct', `${pct}%`);
         document.getElementById('nextBadgeFill').style.width = `${pct}%`;
       } else {
@@ -2110,8 +1945,7 @@
               <button type="button" onclick="openLesson('${log.lessonId}')" class="font-bold text-harbour hover:underline">再挑戦 →</button>
             </div>
             <p class="text-[11px] text-slateink">🧠 ${escapeHtml(log.habit)}</p>
-          </div>
-        `).join('')
+          </div>`).join('')
         : `<p class="text-xs text-stone-400">まだ診断ログがありません。「今日の1トレ」で録音するとここに蓄積されます。</p>`;
 
       const missedTop = Object.entries(state.missedWordCounts || {}).sort((a, b) => b[1] - a[1]).slice(0, 12);
@@ -2120,14 +1954,12 @@
             <div class="inline-flex items-center rounded-full bg-red-50 border border-red-200 overflow-hidden">
               <button type="button" onclick="speakEncoded('${encodeURIComponent(w)}', 0.75)" class="px-2.5 py-1 text-red-600 text-[11px] font-bold hover:bg-red-100">${escapeHtml(w)} (${c}回) 🔊</button>
               <button type="button" onclick="practiceWordInChat('${encodeURIComponent(w)}')" class="px-2 py-1 border-l border-red-200 text-eucalyptus text-[10px] font-extrabold hover:bg-eucalyptus-soft" title="AI会話で使ってみる">💬</button>
-            </div>
-          `).join('')
+            </div>`).join('')
         : `<span class="text-xs text-stone-400">まだ記録がありません。</span>`;
 
       document.getElementById('reminderEnabled').checked = Boolean(state.reminderEnabled);
       document.getElementById('reminderTime').value = state.reminderTime || '08:00';
     }
-
     function practiceWordInChat(encodedWord) {
       const w = decodeURIComponent(encodedWord || '');
       if (!w) return;
@@ -2157,51 +1989,37 @@
       const nickEl = document.getElementById('nicknameInput');
       if (!nickEl) return;
       state.userNickname = (nickEl.value || '').trim();
-      saveState();
-      updateHeaderIdentity();
+      saveState(); updateHeaderIdentity();
       if (currentTab === 'home') renderHome();
       const callName = formatCallName(getDisplayName());
       showMicroToast('✨', callName ? `「${callName}」で呼びかけます！` : 'Google表示名に戻しました', 2000);
     }
-    function closeProfileModal() {
-      document.getElementById('profileModal').classList.add('hidden');
-    }
-    function toggleSoundEffect() {
-      state.soundOn = document.getElementById('soundToggle').checked;
-      saveState();
-    }
+    function closeProfileModal() { document.getElementById('profileModal').classList.add('hidden'); }
+    function toggleSoundEffect() { state.soundOn = document.getElementById('soundToggle').checked; saveState(); }
     function renderFamilyMembers() {
       document.getElementById('familyMembersList').innerHTML = (state.familyMembers || []).map(m => `
-        <button type="button" onclick="selectFamilyMember('${m.id}')" class="px-3 py-1.5 rounded-full text-xs font-extrabold border ${m.id === state.activeMemberId ? 'bg-eucalyptus text-white border-eucalyptus' : 'bg-sand text-slateink border-stone-200'}">${m.avatar} ${escapeHtml(m.name)}</button>
-      `).join('');
+        <button type="button" onclick="selectFamilyMember('${m.id}')" class="px-3 py-1.5 rounded-full text-xs font-extrabold border ${m.id === state.activeMemberId ? 'bg-eucalyptus text-white border-eucalyptus' : 'bg-sand text-slateink border-stone-200'}">${m.avatar} ${escapeHtml(m.name)}</button>`).join('');
     }
     function selectFamilyMember(id) {
       const m = state.familyMembers.find(x => x.id === id);
       if (!m) return;
-      state.activeMemberId = id;
-      state.userName = m.name;
-      state.userAvatar = m.avatar;
-      saveState();
-      safeSetText('headerUserName', m.name);
-      safeSetText('headerAvatar', m.avatar);
-      renderFamilyMembers();
-      if (currentTab === 'home') renderHome();
+      state.activeMemberId = id; state.userName = m.name; state.userAvatar = m.avatar;
+      saveState(); safeSetText('headerUserName', m.name); safeSetText('headerAvatar', m.avatar);
+      renderFamilyMembers(); if (currentTab === 'home') renderHome();
     }
     function addFamilyMember() {
       const input = document.getElementById('newMemberName');
       const name = (input.value || '').trim();
       if (!name) return;
       const avatars = ['🦘', '🐨', '🦜', '🐬', '🌺'];
-      const id = `u${Date.now()}`;
-      state.familyMembers.push({ id, name, avatar: avatars[state.familyMembers.length % avatars.length], xp: 0, streak: 1 });
-      input.value = '';
-      saveState();
-      renderFamilyMembers();
+      state.familyMembers.push({ id: `u${Date.now()}`, name, avatar: avatars[state.familyMembers.length % avatars.length], xp: 0, streak: 1 });
+      input.value = ''; saveState(); renderFamilyMembers();
       showMicroToast('👨‍👩‍👧', `${name} さんを追加しました`);
     }
     function saveGeminiKey() {
       state.geminiKey = (document.getElementById('geminiKeyInput').value || '').trim();
       state.shareKey = Boolean(document.getElementById('shareKeyCheckbox').checked);
+      cachedGeminiModel = '';
       saveState();
       safeSetText('geminiTestStatus', '✅ 保存しました');
     }
@@ -2209,20 +2027,17 @@
       const key = (document.getElementById('geminiKeyInput').value || '').trim();
       const status = document.getElementById('geminiTestStatus');
       if (!key) { status.textContent = '⚠️ APIキーを入力してください'; return; }
-      status.textContent = '接続テスト中…';
+      status.textContent = '最適モデルを検索して接続テスト中…';
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply with OK' }] }] })
-        });
-        status.textContent = res.ok ? '✅ 接続成功！生音声4軸診断が利用可能です' : `❌ エラー (${res.status})`;
+        cachedGeminiModel = '';
+        const { res, model } = await fetchGeminiGenerate(key, { contents: [{ parts: [{ text: 'Reply with OK' }] }] });
+        status.textContent = res.ok ? `✅ 接続成功！（使用モデル: ${model}）` : `❌ エラー (${res.status})`;
       } catch (e) {
         status.textContent = '❌ 通信エラーが発生しました';
       }
     }
 
-    // --- GUIDE (SMOOTH SLIDING CAROUSEL WITH FINGER-FOLLOWING DRAG) ---
+    // --- GUIDE MODAL ---
     const GUIDE_STEPS = [
       { emoji: '🎧', title: '1. まずは耳で聞く', desc: 'オーストラリア英語（en-AU）のお手本を聞いて、リズムと音の繋がりを感じましょう。' },
       { emoji: '🎙', title: '2. 声に出して4軸診断', desc: '録音すると、AIコーチが抑揚・アクセント・リズム・リンキングを採点して癖を記録します。' },
@@ -2231,33 +2046,15 @@
     function buildGuideSlides() {
       const track = document.getElementById('guideTrack');
       if (!track || track.children.length === GUIDE_STEPS.length) return;
-      track.innerHTML = GUIDE_STEPS.map(s => `
-        <div class="w-full shrink-0 px-5 space-y-3">
-          <div class="text-4xl">${s.emoji}</div>
-          <h3 class="text-base font-extrabold text-slateink">${s.title}</h3>
-          <p class="text-xs text-stone-500 leading-relaxed">${s.desc}</p>
-        </div>
-      `).join('');
+      track.innerHTML = GUIDE_STEPS.map(s => `<div class="w-full shrink-0 px-5 space-y-3"><div class="text-4xl">${s.emoji}</div><h3 class="text-base font-extrabold text-slateink">${s.title}</h3><p class="text-xs text-stone-500 leading-relaxed">${s.desc}</p></div>`).join('');
     }
     function updateGuideTransform(dragPx = 0) {
       const track = document.getElementById('guideTrack');
-      if (!track) return;
-      track.style.transform = `translateX(calc(-${guideStep * 100}% + ${dragPx}px))`;
+      if (track) track.style.transform = `translateX(calc(-${guideStep * 100}% + ${dragPx}px))`;
     }
-    function openGuideModal() {
-      guideStep = 0;
-      buildGuideSlides();
-      renderGuideStep();
-      document.getElementById('guideModal').classList.remove('hidden');
-    }
-    function closeGuideModal() {
-      document.getElementById('guideModal').classList.add('hidden');
-    }
-    function goToGuideStep(idx) {
-      if (idx < 0 || idx >= GUIDE_STEPS.length) return;
-      guideStep = idx;
-      renderGuideStep();
-    }
+    function openGuideModal() { guideStep = 0; buildGuideSlides(); renderGuideStep(); document.getElementById('guideModal').classList.remove('hidden'); }
+    function closeGuideModal() { document.getElementById('guideModal').classList.add('hidden'); }
+    function goToGuideStep(idx) { if (idx >= 0 && idx < GUIDE_STEPS.length) { guideStep = idx; renderGuideStep(); } }
     function renderGuideStep() {
       buildGuideSlides();
       const track = document.getElementById('guideTrack');
@@ -2266,74 +2063,41 @@
       safeSetText('guideNextBtn', guideStep === GUIDE_STEPS.length - 1 ? 'はじめる' : '次へ');
       document.getElementById('guideDots').innerHTML = GUIDE_STEPS.map((_, i) => `<button type="button" onclick="goToGuideStep(${i})" aria-label="ステップ ${i + 1}" class="h-2 rounded-full transition-all duration-300 ${i === guideStep ? 'w-6 bg-eucalyptus' : 'w-2 bg-stone-200 hover:bg-stone-300'}"></button>`).join('');
     }
-    function nextGuideStep() {
-      if (guideStep < GUIDE_STEPS.length - 1) { guideStep++; renderGuideStep(); }
-      else closeGuideModal();
-    }
+    function nextGuideStep() { if (guideStep < GUIDE_STEPS.length - 1) { guideStep++; renderGuideStep(); } else closeGuideModal(); }
     const guideCardEl = document.getElementById('guideCard');
     if (guideCardEl) {
       guideCardEl.addEventListener('touchstart', (e) => {
         if (!e.touches || !e.touches.length) return;
-        isGuideDragging = true;
-        guideTouchStartX = e.touches[0].clientX;
-        guideTouchDeltaX = 0;
-        const track = document.getElementById('guideTrack');
-        if (track) track.classList.add('is-dragging');
+        isGuideDragging = true; guideTouchStartX = e.touches[0].clientX; guideTouchDeltaX = 0;
+        const track = document.getElementById('guideTrack'); if (track) track.classList.add('is-dragging');
       }, { passive: true });
       guideCardEl.addEventListener('touchmove', (e) => {
         if (!isGuideDragging || !e.touches || !e.touches.length) return;
         let dx = e.touches[0].clientX - guideTouchStartX;
-        if ((guideStep === 0 && dx > 0) || (guideStep === GUIDE_STEPS.length - 1 && dx < 0)) {
-          dx = dx * 0.28;
-        }
-        guideTouchDeltaX = dx;
-        updateGuideTransform(dx);
+        if ((guideStep === 0 && dx > 0) || (guideStep === GUIDE_STEPS.length - 1 && dx < 0)) dx *= 0.28;
+        guideTouchDeltaX = dx; updateGuideTransform(dx);
       }, { passive: true });
       guideCardEl.addEventListener('touchend', () => {
         if (!isGuideDragging) return;
         isGuideDragging = false;
-        const track = document.getElementById('guideTrack');
-        if (track) track.classList.remove('is-dragging');
-        const threshold = 48;
-        if (guideTouchDeltaX < -threshold && guideStep < GUIDE_STEPS.length - 1) {
-          guideStep++;
-        } else if (guideTouchDeltaX > threshold && guideStep > 0) {
-          guideStep--;
-        }
-        guideTouchDeltaX = 0;
-        renderGuideStep();
+        const track = document.getElementById('guideTrack'); if (track) track.classList.remove('is-dragging');
+        if (guideTouchDeltaX < -48 && guideStep < GUIDE_STEPS.length - 1) guideStep++;
+        else if (guideTouchDeltaX > 48 && guideStep > 0) guideStep--;
+        guideTouchDeltaX = 0; renderGuideStep();
       }, { passive: true });
     }
 
     // INIT
     loadState();
     applyTheme();
-    if (state.googleLinked) {
-      enterApp();
-    }
+    if (state.googleLinked) enterApp();
   </script>
 
   <!-- Firebase Auth & Firestore Sync Module -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      signInAnonymously,
-      signInWithCustomToken,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInWithRedirect,
-      getRedirectResult,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      setDoc,
-      getDoc,
-      collection,
-      onSnapshot
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyCG13jXtVMIUpsPyNhuOHsOHy0l9XwGcto",
@@ -2347,85 +2111,43 @@
     };
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'ozspeak-studio';
-    let fbApp = null;
-    let fbAuth = null;
-    let fbDb = null;
-    let fbUser = null;
-    let unsubscribeFamily = null;
+    let fbApp = null, fbAuth = null, fbDb = null, fbUser = null, unsubscribeFamily = null;
 
     async function syncUserToCloud() {
       if (!fbDb || !fbUser) return;
       try {
-        const userRef = doc(fbDb, 'artifacts', appId, 'users', fbUser.uid, 'ozspeak', 'state');
-        await setDoc(userRef, {
-          userName: state.userName,
-          userNickname: state.userNickname || '',
-          userAvatar: state.userAvatar,
-          userPhotoURL: state.userPhotoURL || '',
-          xp: state.xp || 0,
-          streak: state.streak || 1,
-          currentDay: state.currentDay || 1,
-          bestScores: state.bestScores || {},
-          favorites: state.favorites || [],
-          activityDays: state.activityDays || [],
-          updatedAt: Date.now()
+        await setDoc(doc(fbDb, 'artifacts', appId, 'users', fbUser.uid, 'ozspeak', 'state'), {
+          userName: state.userName, userNickname: state.userNickname || '', userAvatar: state.userAvatar, userPhotoURL: state.userPhotoURL || '',
+          xp: state.xp || 0, streak: state.streak || 1, currentDay: state.currentDay || 1,
+          bestScores: state.bestScores || {}, favorites: state.favorites || [], activityDays: state.activityDays || [], updatedAt: Date.now()
         }, { merge: true });
-
-        const famRef = doc(fbDb, 'artifacts', appId, 'public', 'data', 'ozspeak_family', fbUser.uid);
-        await setDoc(famRef, {
-          id: fbUser.uid,
-          name: getDisplayName(),
-          avatar: state.userAvatar,
-          photoURL: state.userPhotoURL || '',
-          xp: state.xp || 0,
-          streak: state.streak || 1,
-          googleLinked: Boolean(state.googleLinked),
-          updatedAt: Date.now()
+        await setDoc(doc(fbDb, 'artifacts', appId, 'public', 'data', 'ozspeak_family', fbUser.uid), {
+          id: fbUser.uid, name: getDisplayName(), avatar: state.userAvatar, photoURL: state.userPhotoURL || '',
+          xp: state.xp || 0, streak: state.streak || 1, googleLinked: Boolean(state.googleLinked), updatedAt: Date.now()
         }, { merge: true });
-      } catch (e) {
-        console.warn('Cloud sync skipped:', e?.message || e);
-      }
+      } catch (e) {}
     }
-
     function listenFamilyRanking() {
       if (!fbDb || !fbUser) return;
       if (unsubscribeFamily) unsubscribeFamily();
-      const famCol = collection(fbDb, 'artifacts', appId, 'public', 'data', 'ozspeak_family');
-      unsubscribeFamily = onSnapshot(famCol, (snap) => {
+      unsubscribeFamily = onSnapshot(collection(fbDb, 'artifacts', appId, 'public', 'data', 'ozspeak_family'), (snap) => {
         const rows = [];
         snap.forEach((d) => {
           const data = d.data();
-          if (data && data.name) rows.push({
-            id: d.id,
-            name: data.name,
-            avatar: data.avatar || '🐨',
-            photoURL: data.photoURL || '',
-            googleLinked: Boolean(data.googleLinked),
-            xp: Number(data.xp || 0),
-            streak: Number(data.streak || 1)
-          });
+          if (data && data.name) rows.push({ id: d.id, name: data.name, avatar: data.avatar || '🐨', photoURL: data.photoURL || '', googleLinked: Boolean(data.googleLinked), xp: Number(data.xp || 0), streak: Number(data.streak || 1) });
         });
-        if (rows.length > 0) {
-          state.familyMembers = rows;
-          if (typeof currentTab !== 'undefined' && currentTab === 'home') renderHome();
-        }
-      }, (err) => {
-        console.warn('Family listener error:', err?.message || err);
-      });
+        if (rows.length > 0) { state.familyMembers = rows; if (typeof currentTab !== 'undefined' && currentTab === 'home') renderHome(); }
+      }, () => {});
     }
-
     async function loadUserFromCloud() {
       if (!fbDb || !fbUser) return;
       try {
-        const userRef = doc(fbDb, 'artifacts', appId, 'users', fbUser.uid, 'ozspeak', 'state');
-        const snap = await getDoc(userRef);
+        const snap = await getDoc(doc(fbDb, 'artifacts', appId, 'users', fbUser.uid, 'ozspeak', 'state'));
         if (snap.exists()) {
           const cloud = snap.data();
           if (cloud.userNickname && !state.userNickname) state.userNickname = cloud.userNickname;
           if ((cloud.xp || 0) >= (state.xp || 0)) {
-            state.xp = cloud.xp || state.xp;
-            state.streak = cloud.streak || state.streak;
-            state.currentDay = cloud.currentDay || state.currentDay;
+            state.xp = cloud.xp || state.xp; state.streak = cloud.streak || state.streak; state.currentDay = cloud.currentDay || state.currentDay;
             state.bestScores = { ...(state.bestScores || {}), ...(cloud.bestScores || {}) };
             state.favorites = Array.from(new Set([...(state.favorites || []), ...(cloud.favorites || [])]));
             state.activityDays = Array.from(new Set([...(state.activityDays || []), ...(cloud.activityDays || [])]));
@@ -2434,130 +2156,64 @@
         }
       } catch (e) {}
     }
-
     async function initFirebase() {
       try {
-        const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
-          ? JSON.parse(__firebase_config)
-          : DEFAULT_FIREBASE_CONFIG;
-        fbApp = initializeApp(firebaseConfig);
-        fbAuth = getAuth(fbApp);
-        fbDb = getFirestore(fbApp);
-
+        const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config) ? JSON.parse(__firebase_config) : DEFAULT_FIREBASE_CONFIG;
+        fbApp = initializeApp(firebaseConfig); fbAuth = getAuth(fbApp); fbDb = getFirestore(fbApp);
         try {
           const redir = await getRedirectResult(fbAuth);
           if (redir && redir.user) {
-            fbUser = redir.user;
-            state.googleLinked = true;
-            state.userName = redir.user.displayName || state.userName || 'ゲスト';
-            state.userPhotoURL = redir.user.photoURL || '';
-            state.activeMemberId = redir.user.uid;
-            updateHeaderIdentity();
-            await loadUserFromCloud();
-            await syncUserToCloud();
-            listenFamilyRanking();
-            saveState();
-            enterApp();
+            fbUser = redir.user; state.googleLinked = true; state.userName = redir.user.displayName || state.userName || 'ゲスト';
+            state.userPhotoURL = redir.user.photoURL || ''; state.activeMemberId = redir.user.uid;
+            updateHeaderIdentity(); await loadUserFromCloud(); await syncUserToCloud(); listenFamilyRanking(); saveState(); enterApp();
             showMicroToast('✅', `${state.userName} でGoogleログインしました`, 2500);
           }
         } catch (e) {}
-
         if (!fbAuth.currentUser) {
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            await signInWithCustomToken(fbAuth, __initial_auth_token);
-          } else {
-            await signInAnonymously(fbAuth);
-          }
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) await signInWithCustomToken(fbAuth, __initial_auth_token);
+          else await signInAnonymously(fbAuth);
         }
-
         onAuthStateChanged(fbAuth, async (user) => {
-          fbUser = user;
-          if (!user) return;
+          fbUser = user; if (!user) return;
           const isGoogleUser = (user.providerData || []).some(p => p.providerId === 'google.com');
-          if (isGoogleUser) {
-            state.googleLinked = true;
-          }
+          if (isGoogleUser) state.googleLinked = true;
           state.activeMemberId = user.uid;
           if (user.displayName) state.userName = user.displayName;
           if (user.photoURL) state.userPhotoURL = user.photoURL;
-          updateHeaderIdentity();
-          await loadUserFromCloud();
-          await syncUserToCloud();
-          listenFamilyRanking();
+          updateHeaderIdentity(); await loadUserFromCloud(); await syncUserToCloud(); listenFamilyRanking();
           const landingEl = document.getElementById('landingScreen');
-          if (isGoogleUser && landingEl && !landingEl.classList.contains('hidden')) {
-            enterApp();
-          } else if (typeof currentTab !== 'undefined' && currentTab === 'home') {
-            renderHome();
-          }
+          if (isGoogleUser && landingEl && !landingEl.classList.contains('hidden')) enterApp();
+          else if (typeof currentTab !== 'undefined' && currentTab === 'home') renderHome();
         });
-
         const origSave = window.saveState;
-        if (typeof origSave === 'function') {
-          window.saveState = function() {
-            origSave();
-            if (fbUser) syncUserToCloud();
-          };
-        }
-      } catch (e) {
-        console.warn('Firebase init fallback:', e?.message || e);
-      }
+        if (typeof origSave === 'function') window.saveState = function() { origSave(); if (fbUser) syncUserToCloud(); };
+      } catch (e) {}
     }
-
     window.__ozFirebase = {
       signInGoogle: async () => {
-        if (!fbAuth) {
-          showMicroToast('⚠️', 'Firebase設定が見つからないためGoogle認証を開始できません', 3200);
-          return;
-        }
-        const inIframe = (() => {
-          try { return window.self !== window.top; } catch (e) { return true; }
-        })();
-        if (inIframe) {
-          showMicroToast('ℹ️', 'プレビュー環境ではGoogleログイン画面が開けないため、GitHub Pagesでお試しください', 3600);
-          return;
-        }
+        if (!fbAuth) { showMicroToast('⚠️', 'Firebase設定が見つからないためGoogle認証を開始できません', 3200); return; }
+        const inIframe = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+        if (inIframe) { showMicroToast('ℹ️', 'プレビュー環境ではGoogleログイン画面が開けないため、GitHub Pagesでお試しください', 3600); return; }
         try {
-          const provider = new GoogleAuthProvider();
-          provider.setCustomParameters({ prompt: 'select_account' });
+          const provider = new GoogleAuthProvider(); provider.setCustomParameters({ prompt: 'select_account' });
           const res = await signInWithPopup(fbAuth, provider);
-          fbUser = res.user;
-          state.googleLinked = true;
-          state.userName = res.user.displayName || state.userName || 'ゲスト';
-          state.userPhotoURL = res.user.photoURL || '';
-          state.activeMemberId = res.user.uid;
-          updateHeaderIdentity();
-          await loadUserFromCloud();
-          await syncUserToCloud();
-          listenFamilyRanking();
-          saveState();
-          enterApp();
+          fbUser = res.user; state.googleLinked = true; state.userName = res.user.displayName || state.userName || 'ゲスト';
+          state.userPhotoURL = res.user.photoURL || ''; state.activeMemberId = res.user.uid;
+          updateHeaderIdentity(); await loadUserFromCloud(); await syncUserToCloud(); listenFamilyRanking(); saveState(); enterApp();
           if (typeof currentTab !== 'undefined' && currentTab === 'home') renderHome();
           showMicroToast('✅', `${state.userName} でGoogleログインしました`, 2500);
         } catch (err) {
           const code = err?.code || 'unknown';
-          console.warn('Google signInWithPopup error:', code, err?.message || err);
           if (code === 'auth/popup-blocked') {
             showMicroToast('🔄', 'ポップアップが制限されたため、通常ログイン画面へ切り替えます…', 2500);
-            try {
-              const redirectProvider = new GoogleAuthProvider();
-              redirectProvider.setCustomParameters({ prompt: 'select_account' });
-              await signInWithRedirect(fbAuth, redirectProvider);
-            } catch (redirErr) {
-              console.warn('Google signInWithRedirect error:', redirErr?.code, redirErr?.message || redirErr);
-              showMicroToast('⚠️', `ログイン画面を開けませんでした (${redirErr?.code || 'unknown'})`, 3500);
-            }
-          } else if (code === 'auth/popup-closed-by-user') {
-            showMicroToast('ℹ️', 'Googleログインの画面が閉じられました', 2600);
-          } else if (code === 'auth/unauthorized-domain') {
-            showMicroToast('⚠️', 'このドメインはFirebaseの承認済みドメインに未登録です', 3800);
-          } else {
-            showMicroToast('⚠️', `Google認証エラー (${code})`, 3500);
-          }
+            try { const rp = new GoogleAuthProvider(); rp.setCustomParameters({ prompt: 'select_account' }); await signInWithRedirect(fbAuth, rp); }
+            catch (re) { showMicroToast('⚠️', `ログイン画面を開けませんでした (${re?.code || 'unknown'})`, 3500); }
+          } else if (code === 'auth/popup-closed-by-user') { showMicroToast('ℹ️', 'Googleログインの画面が閉じられました', 2600); }
+          else if (code === 'auth/unauthorized-domain') { showMicroToast('⚠️', 'このドメインはFirebaseの承認済みドメインに未登録です', 3800); }
+          else { showMicroToast('⚠️', `Google認証エラー (${code})`, 3500); }
         }
       }
     };
-
     initFirebase();
   </script>
 </body>
