@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OzSpeak Studio v3.47 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.48 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -188,7 +188,7 @@
         <div class="leading-tight min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.47</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.48</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70 truncate">Australian Native Fluency Engine</span>
         </div>
@@ -250,7 +250,7 @@
     </main>
 
     <footer class="text-center text-[11px] text-stone-400">
-      OzSpeak Studio v3.47 — Built for Global Business &amp; Australian Fluency
+      OzSpeak Studio v3.48 — Built for Global Business &amp; Australian Fluency
     </footer>
   </div>
 
@@ -264,7 +264,7 @@
           <div class="leading-tight min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-sm font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.47</span>
+              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.48</span>
             </div>
           </div>
         </button>
@@ -658,7 +658,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'ozspeak_studio_v347_state';
+    const STORAGE_KEY = 'ozspeak_studio_v348_state';
 
     // --- 270 UNIQUE PHRASE GENERATOR (90 DAYS x 3 SCOPES) ---
     const GLOBAL_TOPICS = [
@@ -949,10 +949,7 @@
         await window.__ozFirebase.signInGoogle();
         return;
       }
-      state.googleLinked = true;
-      saveState();
-      enterApp();
-      showMicroToast('✅', 'Googleアカウントで同期しました', 2000);
+      showMicroToast('⚠️', 'Firebase認証の初期化中です。数秒後にもう一度お試しください', 2800);
     }
     function enterApp() {
       document.getElementById('landingScreen').classList.add('hidden');
@@ -1898,6 +1895,10 @@
         onAuthStateChanged(fbAuth, async (user) => {
           fbUser = user;
           if (!user) return;
+          const isGoogleUser = (user.providerData || []).some(p => p.providerId === 'google.com');
+          if (isGoogleUser) {
+            state.googleLinked = true;
+          }
           state.activeMemberId = user.uid;
           if (user.displayName) state.userName = user.displayName;
           if (user.photoURL) state.userPhotoURL = user.photoURL;
@@ -1923,42 +1924,39 @@
 
     window.__ozFirebase = {
       signInGoogle: async () => {
+        if (!fbAuth) {
+          showMicroToast('⚠️', 'Firebase設定が見つからないためGoogle認証を開始できません', 3200);
+          return;
+        }
         try {
-          if (fbAuth) {
-            const provider = new GoogleAuthProvider();
-            const res = await signInWithPopup(fbAuth, provider);
-            fbUser = res.user;
-            state.googleLinked = true;
-            state.userName = res.user.displayName || state.userName || 'ゲスト';
-            state.userPhotoURL = res.user.photoURL || '';
-            state.activeMemberId = res.user.uid;
-            updateHeaderIdentity();
-            await syncUserToCloud();
-            listenFamilyRanking();
-            saveState();
-            enterApp();
-            if (typeof currentTab !== 'undefined' && currentTab === 'home') renderHome();
-            showMicroToast('✅', `${state.userName} でGoogleログインしました`, 2400);
-            return;
-          }
-        } catch (err) {
-          console.warn('Google popup fallback:', err?.message || err);
+          const provider = new GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: 'select_account' });
+          const res = await signInWithPopup(fbAuth, provider);
+          fbUser = res.user;
           state.googleLinked = true;
+          state.userName = res.user.displayName || state.userName || 'ゲスト';
+          state.userPhotoURL = res.user.photoURL || '';
+          state.activeMemberId = res.user.uid;
+          updateHeaderIdentity();
+          await loadUserFromCloud();
+          await syncUserToCloud();
+          listenFamilyRanking();
           saveState();
           enterApp();
           if (typeof currentTab !== 'undefined' && currentTab === 'home') renderHome();
-          showMicroToast('ℹ️', 'この環境ではポップアップ認証が制限されたため同期モードで開始しました', 3200);
-          return;
+          showMicroToast('✅', `${state.userName} でGoogleログインしました`, 2500);
+        } catch (err) {
+          const code = err?.code || 'unknown';
+          console.error('Google signInWithPopup error:', code, err?.message || err);
+          if (code === 'auth/popup-closed-by-user') {
+            showMicroToast('ℹ️', 'Googleログインの画面が閉じられました', 2600);
+          } else if (code === 'auth/popup-blocked') {
+            showMicroToast('⚠️', 'ポップアップがブロックされました。ブラウザ設定で許可してください', 3500);
+          } else if (code === 'auth/unauthorized-domain') {
+            showMicroToast('⚠️', 'このドメインはFirebaseの承認済みドメインに未登録です', 3800);
+          } else {
+            showMicroToast('⚠️', `Google認証エラー (${code})`, 3500);
+          }
         }
-        state.googleLinked = true;
-        saveState();
-        enterApp();
-        if (typeof currentTab !== 'undefined' && currentTab === 'home') renderHome();
-        showMicroToast('✅', 'Google同期モードで開始しました', 2200);
       }
     };
-
-    initFirebase();
-  </script>
-</body>
-</html>
