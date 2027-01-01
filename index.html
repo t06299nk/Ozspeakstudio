@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OzSpeak Studio v3.56 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.57 — Australian Native Fluency Engine</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#1E5E4F">
   <script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }</script>
@@ -244,7 +244,7 @@
         <div class="leading-tight min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.56</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.57</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70 truncate">Australian Native Fluency Engine</span>
         </div>
@@ -311,7 +311,7 @@
     </main>
 
     <footer class="text-center text-[11px] text-stone-400">
-      OzSpeak Studio v3.56 — Built for Global Business &amp; Australian Fluency
+      OzSpeak Studio v3.57 — Built for Global Business &amp; Australian Fluency
     </footer>
   </div>
 
@@ -324,7 +324,7 @@
           <div class="leading-tight min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-sm font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.56</span>
+              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.57</span>
             </div>
           </div>
         </button>
@@ -534,6 +534,7 @@
               <p class="text-[11px] text-stone-500">相手に合わせて音声アクセント＆言い換え提案が切り替わります</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
+              <span id="chatRallyBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-[10px] font-extrabold text-amber-700" title="3往復でラリー達成！">ラリー <span id="chatRallyDots">○○○</span></span>
               <button type="button" id="chatAutoSpeakBtn" onclick="toggleChatAutoSpeak()" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border transition-colors" title="AIの返答を自動で読み上げ">🔊 自動ON</button>
               <button type="button" onclick="resetChat()" class="text-[11px] font-bold text-stone-400 hover:text-eucalyptus">リセット</button>
             </div>
@@ -985,6 +986,7 @@
     let isChatRecording = false;
     let chatRecognition = null;
     let chatLiveTranscript = '';
+    let chatRallyCount = 0;
 
     // --- GEMINI DYNAMIC MODEL RESOLVER (AUTO FALLBACK + DETAILED ERROR) ---
     async function getGeminiCandidateModels(key) {
@@ -1997,6 +1999,9 @@
     function renderChat() {
       const p = getActiveChatPersona();
       safeSetText('chatPersonaLabel', p.label);
+      const rallyInCycle = chatRallyCount % 3;
+      const rallyDotsEl = document.getElementById('chatRallyDots');
+      if (rallyDotsEl) rallyDotsEl.textContent = '●'.repeat(rallyInCycle) + '○'.repeat(3 - rallyInCycle);
       updateChatAutoSpeakUI();
       document.querySelectorAll('[data-chat-persona]').forEach(btn => {
         const active = btn.getAttribute('data-chat-persona') === (state.chatPersona || 'au');
@@ -2005,11 +2010,12 @@
       const wrap = document.getElementById('chatMessages');
       wrap.innerHTML = chatHistory.map((m, idx) => `
         <div class="flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'} gap-1">
+          ${m.role === 'ai' && m.reaction ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-[10px] font-extrabold text-amber-700 ml-1">${escapeHtml(m.reaction)}</span>` : ''}
           <div class="max-w-[86%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${m.role === 'user' ? 'bg-eucalyptus text-white' : 'bg-sand text-slateink border border-stone-200/70'}">
             <p>${escapeHtml(m.text)}</p>
             ${m.role === 'ai' ? `<button type="button" onclick="speakChatMessage(${idx})" class="mt-1.5 inline-flex items-center gap-1 text-[10px] font-extrabold text-eucalyptus">🔊 読み上げ</button>` : ''}
           </div>
-          ${m.tip ? `<details class="max-w-[86%] text-[10px] text-stone-500 px-2"><summary class="cursor-pointer font-bold text-harbour">💡 言い換え提案を見る</summary><p class="mt-0.5">${escapeHtml(m.tip)}</p></details>` : ''}
+          ${m.tip ? `<details class="max-w-[86%] text-[10px] text-stone-500 px-2" ${idx === chatHistory.length - 1 ? 'open' : ''}><summary class="cursor-pointer font-bold text-harbour">💡 1行フィードバック・言い換え</summary><p class="mt-0.5">${escapeHtml(m.tip)}</p></details>` : ''}
         </div>`).join('');
       wrap.scrollTop = wrap.scrollHeight;
     }
@@ -2023,23 +2029,56 @@
       renderChat();
 
       const p = getActiveChatPersona();
+      const lower = text.toLowerCase();
+      const aussieKeywords = ['arvo', 'squiz', 'flat out', 'no worries', 'fair call', 'ripper', 'cuppa', 'brekkie', 'too easy', 'mate', 'reckon', 'keen', 'give it a crack', 'knock off'];
+      const usedKeyword = aussieKeywords.some(k => lower.includes(k));
+      const todayPhrases = LESSONS.filter(l => l.day === state.currentDay).map(l => l.en.toLowerCase());
+      const usedToday = todayPhrases.some(ph => {
+        const words = ph.split(/\s+/).filter(w => w.length >= 4);
+        return words.length > 0 && words.filter(w => lower.includes(w.replace(/[^a-z']/g, ''))).length >= 3;
+      });
+
       let reply = null;
       if (state.geminiKey) {
         try {
-          const prompt = `You are a ${p.promptRole}. Reply naturally in 1-2 short sentences to: "${text}". Also provide one Japanese tip with a more natural phrasing for this accent/style. Return JSON only: {"text":"...","tip":"..."}`;
+          const prompt = `You are a ${p.promptRole}. Reply naturally in 1-2 short sentences to: "${text}". Also give a short Japanese micro-feedback praising what worked and suggesting 1 more natural phrasing for this accent/style, plus a short reaction badge (e.g. "Fair call! 👍", "No worries! ☕", "Good point! 🎯"). Return JSON only: {"reaction":"...","text":"...","tip":"..."}`;
           const { res } = await fetchGeminiGenerate(state.geminiKey, { contents: [{ parts: [{ text: prompt }] }] });
           const data = await res.json();
           const raw = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').replace(/```json|```/g, '').trim();
           reply = JSON.parse(raw);
         } catch (e) {}
       }
-      if (!reply) reply = p.fallbacks[chatHistory.length % p.fallbacks.length];
-      chatHistory.push({ role: 'ai', text: reply.text, tip: reply.tip });
+      if (!reply) {
+        const fb = p.fallbacks[chatHistory.length % p.fallbacks.length];
+        const reactions = ['Fair call! 👍', 'Good point! 🎯', 'No worries! ☕', 'Too easy! ✨'];
+        reply = { reaction: reactions[chatHistory.length % reactions.length], text: fb.text, tip: fb.tip };
+      }
+      chatHistory.push({ role: 'ai', reaction: reply.reaction || 'Good point! 🎯', text: reply.text, tip: reply.tip });
+
+      chatRallyCount += 1;
+      let earned = 5;
+      if (usedKeyword || usedToday) earned += 10;
+      state.xp = (state.xp || 0) + earned;
+      saveState();
+      safeSetText('homeXp', state.xp);
+      popXpElement();
+
       renderChat();
+      if (chatRallyCount % 3 === 0) {
+        state.xp = (state.xp || 0) + 15;
+        saveState();
+        safeSetText('homeXp', state.xp);
+        triggerBigReward('3往復ラリー達成！', 15 + earned);
+      } else if (usedKeyword || usedToday) {
+        triggerMiniReward('🎯 表現活用ボーナス！', earned);
+      } else {
+        showMicroToast('💬', `ナイス返信！ +${earned} XP`, 1600);
+      }
       if (state.chatAutoSpeak !== false) speakChatMessage(chatHistory.length - 1);
     }
     function resetChat() {
       const p = getActiveChatPersona();
+      chatRallyCount = 0;
       chatHistory = [{ role: 'ai', text: p.resetText, tip: p.greetingTip }];
       renderChat();
       if (state.chatAutoSpeak !== false) speakChatMessage(0);
