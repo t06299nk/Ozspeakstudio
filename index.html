@@ -1568,52 +1568,94 @@
 
       const clean = (s) => (s || '').toLowerCase().replace(/[^a-z0-9'\s]/g, '').split(/\s+/).filter(Boolean);
       const targetWords = (l.en || '').split(/\s+/).filter(Boolean);
-      const spokenSet = new Set(clean(transcript || l.en));
-      const useReal = transcript.trim().length > 0;
+      const spokenWords = clean(transcript);
+      const spokenSet = new Set(spokenWords);
+      const hasTranscript = spokenWords.length > 0;
       let matched = 0;
       const missed = [];
 
       const wordHtml = targetWords.map(w => {
         const key = w.toLowerCase().replace(/[^a-z0-9']/g, '');
-        const ok = !useReal || spokenSet.has(key);
+        const ok = hasTranscript && spokenSet.has(key);
         if (ok) matched++;
         else {
           missed.push(w);
-          state.missedWordCounts[w] = (state.missedWordCounts[w] || 0) + 1;
+          if (hasTranscript) state.missedWordCounts[w] = (state.missedWordCounts[w] || 0) + 1;
         }
         const enc = encodeURIComponent(w);
         return `<button type="button" onclick="speakEncoded('${enc}', 0.75)" class="px-2 py-0.5 rounded-lg text-xs font-bold border ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-red-50 border-red-200 text-red-600'}">${escapeHtml(w)}</button>`;
       }).join(' ');
 
-      const baseScore = Math.max(58, Math.min(98, Math.round((matched / Math.max(1, targetWords.length)) * 100)));
+      const ratio = targetWords.length ? (matched / targetWords.length) : 0;
+      const strictBase = hasTranscript ? Math.round(ratio * 100) : 0;
+      const missedPreview = missed.slice(0, 3).map(w => `「${w}」`).join('・');
+      const localGood = !hasTranscript
+        ? '音声認識で発話が十分に拾えませんでした。'
+        : (ratio >= 0.8 ? `全${targetWords.length}語中${matched}語をしっかり発話できています！` : `${matched}語はクリアに聞き取れています。まずは語句を揃えてみましょう。`);
+      const localHabit = !hasTranscript
+        ? '声量やマイクとの距離、または録音時間を少し長めにして再度お試しください。'
+        : (missed.length ? `今回は ${missedPreview} あたりが抜けたか、弱く流れて聞き取れませんでした。` : '単語のカバー率は良好です。次は豪州英語らしいリズムとリンキングを意識しましょう。');
+      const localNext = missed.length
+        ? `赤い単語（${missedPreview}）を0.75xで1回聞いて、文全体をもう1回だけ通して言ってみましょう。`
+        : 'お手本の抑揚を真似して、スピードを1.0x近くでスムーズに通してみましょう。';
+
       let axis = {
-        intonation: Math.min(98, baseScore + 3),
-        accent: Math.max(55, baseScore - 2),
-        rhythm: Math.min(96, baseScore + 1),
-        linking: Math.max(55, baseScore - 4),
+        intonation: hasTranscript ? Math.max(10, Math.min(98, strictBase + 2)) : 0,
+        accent: hasTranscript ? Math.max(10, Math.min(98, strictBase - 3)) : 0,
+        rhythm: hasTranscript ? Math.max(10, Math.min(98, strictBase)) : 0,
+        linking: hasTranscript ? Math.max(10, Math.min(98, strictBase - 5)) : 0,
         source: 'local',
-        good: '全体のスピードと語尾のまとまりが安定しています。',
-        habit: '内容語（強く読む単語）と機能語（弱く流す単語）のメリハリが今後の伸びしろです。',
-        next: '赤くなった単語またはリンク箇所を0.75xで1回だけ真似して言い直してみましょう。'
+        sourceNote: state.geminiKey ? '' : 'Gemini APIキー未設定のためローカル推定',
+        good: localGood,
+        habit: localHabit,
+        nuance: l.scope === 'au'
+          ? '🇦🇺 豪州の職場ならではの表現です。英米では少しカジュアルに聞こえるため、相手との距離感で使い分けると◎。'
+          : (l.scope === 'ukau'
+            ? '🇬🇧🇦🇺 イギリス・オーストラリア両方で自然に通じる上品な表現です。'
+            : '🌐 世界共通のビジネス英語ですが、オージー相手には語尾を少し柔らかく落とすと馴染みます。'),
+        next: localNext
       };
 
-      // Gemini Multimodal 4-Axis Evaluation if API key is configured
-      if (state.geminiKey && audioBase64) {
+      // Gemini Multimodal 4-Axis Evaluation (Pro Australian English Coach Persona)
+      if (state.geminiKey && (audioBase64 || hasTranscript)) {
         try {
-          const prompt = `Evaluate this English learner's spoken audio attempting the sentence: "${l.en}" in Australian English (en-AU). Respond ONLY in JSON: {"intonation":0-100,"accent":0-100,"rhythm":0-100,"linking":0-100,"good":"1 Japanese sentence","habit":"1 Japanese sentence on recurring tendency","next":"1 actionable Japanese next step"}`;
+          const prevLog = (state.coachLogs || []).slice(0, 2).map(x => `Day${x.day}(${x.score}点): ${x.habit}`).join(' / ') || '初回診断';
+          const prompt = `あなたはシドニー在住で、日本人ビジネスパーソンの指導経験が豊富なプロ英語発音・コミュニケーションコーチです。
+ただの文字起こし採点ではなく、以下の観点で具体的かつ正直に（一言だけ・無音なら厳しめに低得点で）評価してください。
+- お手本フレーズ: "${l.en}"（対象地域: ${l.scope === 'au' ? 'オーストラリア限定' : (l.scope === 'ukau' ? '英豪寄り' : '世界共通')} / Day ${l.day}）
+- 認識された文字起こし(補助): "${transcript || '(未認識)'}"
+- 過去の学習傾向: ${prevLog}
+
+必ず次の観点を含めて、すべて日本語のJSONのみ（マークダウン不要）で返してください:
+{
+  "intonation": 0-100,
+  "accent": 0-100,
+  "rhythm": 0-100,
+  "linking": 0-100,
+  "good": "今回の発話で具体的に良かった点（1文）",
+  "habit": "日本人学習者特有の癖や、今回の具体的な改善点・言い直しポイント（1〜2文）",
+  "nuance": "オーストラリア英語としての自然さ／英米との違い／日本人が陥りやすいニュアンス差（1〜2文）",
+  "next": "次の1回で試すべき具体的なアクション（1文）"
+}`;
+          const parts = [{ text: prompt }];
+          if (audioBase64) parts.push({ inlineData: { mimeType, data: audioBase64 } });
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType, data: audioBase64 } }] }]
-            })
+            body: JSON.stringify({ contents: [{ parts }] })
           });
-          const data = await res.json();
-          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          const jsonStr = rawText.replace(/```json|```/g, '').trim();
-          const parsed = JSON.parse(jsonStr);
-          axis = { ...axis, ...parsed, source: 'gemini' };
-        } catch (e) {}
+          if (!res.ok) {
+            axis.sourceNote = `Gemini APIエラー (HTTP ${res.status}) のためローカル推定`;
+          } else {
+            const data = await res.json();
+            const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const jsonStr = rawText.replace(/```json|```/g, '').trim();
+            const parsed = JSON.parse(jsonStr);
+            axis = { ...axis, ...parsed, source: 'gemini', sourceNote: '' };
+          }
+        } catch (e) {
+          axis.sourceNote = 'Gemini API解析失敗のためローカル推定';
+        }
       }
 
       const totalScore = Math.round((axis.intonation + axis.accent + axis.rhythm + axis.linking) / 4);
@@ -1667,13 +1709,14 @@
         ` : ''}
 
         <div class="p-3.5 rounded-2xl bg-white border border-eucalyptus/25 space-y-2 shadow-xs">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-eucalyptus">🤖 AIコーチからの自動フィードバック</span>
-            <span class="text-[10px] font-bold text-stone-400">${axis.source === 'gemini' ? '生音声Gemini分析' : 'ローカル推定'}</span>
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <span class="text-xs font-extrabold text-eucalyptus">🤖 プロAIコーチ（豪州担当）のフィードバック</span>
+            <span class="text-[10px] font-bold ${axis.source === 'gemini' ? 'text-eucalyptus' : 'text-amber-600'}">${axis.source === 'gemini' ? '✅ 生音声Gemini分析' : `⚠️ ${escapeHtml(axis.sourceNote || 'ローカル推定')}`}</span>
           </div>
-          <ul class="text-xs text-slateink space-y-1 leading-relaxed">
+          <ul class="text-xs text-slateink space-y-1.5 leading-relaxed">
             <li>✅ <b>良かった点：</b>${escapeHtml(axis.good)}</li>
-            <li>🧠 <b>あなたの傾向：</b>${escapeHtml(axis.habit)}</li>
+            <li>🧠 <b>癖・改善点：</b>${escapeHtml(axis.habit)}</li>
+            <li>🇦🇺 <b>豪州 / 英米ニュアンス：</b>${escapeHtml(axis.nuance || '')}</li>
             <li>🎯 <b>次の一歩：</b>${escapeHtml(axis.next)}</li>
           </ul>
           <div class="flex items-center justify-end gap-2 pt-2 border-t border-stone-100">
