@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OzSpeak Studio v3.62 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.66 — Australian Native Fluency Engine</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#1E5E4F">
   <script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }</script>
@@ -272,7 +272,7 @@
         <div class="leading-tight min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.62</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.66</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70 truncate">Australian Native Fluency Engine</span>
         </div>
@@ -339,7 +339,7 @@
     </main>
 
     <footer class="text-center text-[11px] text-stone-400">
-      OzSpeak Studio v3.62 — Built for Global Business &amp; Australian Fluency
+      OzSpeak Studio v3.66 — Built for Global Business &amp; Australian Fluency
     </footer>
   </div>
 
@@ -352,7 +352,7 @@
           <div class="leading-tight min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-sm font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.62</span>
+              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.66</span>
             </div>
           </div>
         </button>
@@ -471,6 +471,7 @@
             <div id="lessonEnWrap" class="space-y-1.5">
               <p id="lessonEn" class="text-base sm:text-lg font-extrabold text-eucalyptus leading-snug"></p>
               <p id="lessonNote" class="text-xs text-stone-500 leading-relaxed"></p>
+              <div id="lessonDistinctionRow" class="pt-1.5 flex flex-wrap items-center gap-1.5"></div>
             </div>
             <button type="button" id="revealEnBtn" onclick="toggleRevealEn()" class="hidden text-xs font-extrabold text-eucalyptus underline">英文を表示する</button>
           </div>
@@ -545,6 +546,7 @@
             <button type="button" onclick="setPhraseScope('ukau')" data-ps-btn="ukau" class="px-3 py-1 rounded-full text-[11px] font-bold shrink-0">英豪寄り</button>
             <button type="button" onclick="setPhraseScope('au')" data-ps-btn="au" class="px-3 py-1 rounded-full text-[11px] font-bold shrink-0">🇦🇺 豪州限定</button>
             <button type="button" onclick="setPhraseScope('fav')" data-ps-btn="fav" class="px-3 py-1 rounded-full text-[11px] font-bold shrink-0">★ お気に入り</button>
+            <button type="button" onclick="setPhraseScope('want')" data-ps-btn="want" class="px-3 py-1 rounded-full text-[11px] font-bold shrink-0">🔥 使いたい！</button>
           </div>
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             <button type="button" onclick="setPhraseScene('all')" data-sc-btn="all" class="px-3 py-1 rounded-full text-[11px] font-bold shrink-0">全シーン</button>
@@ -1168,6 +1170,162 @@
     const SYNTAX_TAGS = ['#前提共有', '#非制限which', '#名詞節・後置修飾', '#譲歩・対比', '#深掘り', '#柔らか反論', '#締め・合意', '#職場スラング', '#ビジネス略語', '#相槌・クッション', '#文末確認'];
 
     const LESSONS = [];
+    const PHASE_MODIFIERS = {
+      global: {
+        1: [
+          (t) => `, which keeps ${t} predictable for everyone.`,
+          (t) => `, giving the team clearer focus right away.`,
+          (t) => ` so everyone can move forward without guesswork.`,
+          (t) => `, protecting the standards our customers rely on.`,
+          (t) => `, preventing small gaps from slowing us down.`,
+          (t) => `, which makes the next step easy to back.`
+        ],
+        2: [
+          (t) => `, an area in which early alignment prevents costly rework later.`,
+          (t) => `, the framework through which we turn strategy into clear outcomes.`,
+          (t) => `, which clarifies the standards to which each team is accountable.`,
+          (t) => `, creating a rhythm by which blockers surface well before launch.`,
+          (t) => `, offering a clear lens with which to weigh trade-offs calmly.`
+        ],
+        3: [
+          (t) => ` — proving the discipline with which this team delivers clarity in complex moments.`,
+          (t) => `, a milestone toward which every team contributed, anchoring our commitments in real substance.`,
+          (t) => `, setting a steady benchmark by which enduring teams outlast short-term noise.`,
+          (t) => `, reflecting the rare rigor with which we turn ambiguity around ${t} into strength.`,
+          (t) => `, the principled standard without which rapid growth quickly erodes long-term trust.`
+        ]
+      },
+      ukau: {
+        1: [
+          (t) => `, which gives everyone a clearer sense of direction.`,
+          (t) => ` so our partner teams aren’t left guessing.`,
+          (t) => `, covering the finer points stakeholders watch closely.`,
+          (t) => `, keeping everything comfortably on track this month.`,
+          (t) => `, sparing colleagues from awkward last-minute surprises.`
+        ],
+        2: [
+          (t) => `, a principle to which we return whenever priorities compete for attention.`,
+          (t) => `, reflecting the care on which lasting client trust is quietly built.`,
+          (t) => `, giving the committee measured context in which to weigh trade-offs calmly.`,
+          (t) => `, shaping a tidy cadence by which regional leads align before sign-off.`,
+          (t) => `, underpinning the quiet confidence with which we present plans externally.`
+        ],
+        3: [
+          (t) => ` — achieving a standard of governance to which other regions can genuinely look.`,
+          (t) => `, setting the precedent by which future committees will judge disciplined expansion.`,
+          (t) => `, embodying the calm rigor in which clarity and respect reinforce one another.`,
+          (t) => `, illustrating the conviction with which seasoned leaders protect institutional trust.`,
+          (t) => `, proving that the integrity with which we keep agreements matches our pace.`
+        ]
+      },
+      au: {
+        1: [
+          (t) => `, keeping the whole crew on the front foot.`,
+          (t) => ` — just the simple detail that keeps a busy week smooth.`,
+          (t) => `, which really helps mates juggling heaps right now.`,
+          (t) => `, giving us clean breathing room before Friday arvo.`,
+          (t) => `, a big help for the Sydney and Brisbane crew.`
+        ],
+        2: [
+          (t) => `, which is exactly how good teams stay calm under real pressure.`,
+          (t) => ` — the difference between a plan on paper and work we’re proud of.`,
+          (t) => `, giving the crew breathing room so nobody burns out carrying the load.`,
+          (t) => `, meaning we aren’t chasing our tails when things get hectic next week.`,
+          (t) => `, the straightforward teamwork on which genuine workplace trust is built.`
+        ],
+        3: [
+          (t) => ` — and seriously, mate, you should know how proud I am of the crew on ${t}.`,
+          (t) => `, proving why the culture around ${t} is the thing other teams admire most.`,
+          (t) => `, leaving us with a track record of which everyone here can be stoked.`,
+          (t) => `, showing the grit and good humour with which we tackle ${t} every day.`,
+          (t) => `, reminding us it’s steady mateship on which every big milestone quietly depends.`
+        ]
+      }
+    };
+    const PHASE_JP_MODIFIERS = {
+      global: {
+        1: [
+          (x) => `これにより全員にとって${x}が予測しやすくなります。`,
+          (x) => `チームがすぐ優先順位に集中できるようになります。`,
+          (x) => `推測なしで全員が前へ進めます。`,
+          (x) => `顧客が頼りにする信頼基準を守れます。`,
+          (x) => `小さなズレが遅延に広がるのを防ぎます。`,
+          (x) => `次の一歩を関係者が後押ししやすくなります。`
+        ],
+        2: [
+          (x) => `早めの目線合わせで後の手戻りを防げる重要な領域です。`,
+          (x) => `戦略を明確な成果へと落とし込むための確かな枠組みです。`,
+          (x) => `各チームが負うべき責任基準をはっきりさせます。`,
+          (x) => `ローンチ前に阻害要因を早めに共有できるリズムを作ります。`,
+          (x) => `トレードオフを冷静に比較する明確な視点をもたらします。`
+        ],
+        3: [
+          (x) => `複雑な局面でも明確さを届けるこのチームの規律の証です。`,
+          (x) => `全部門の貢献による節目であり、実体あるコミットメントの土台です。`,
+          (x) => `短期的なノイズを超えて永続するチームを分ける落ち着いた基準です。`,
+          (x) => `${x}の曖昧さを確かな強みへと変える稀有な厳密さを映しています。`,
+          (x) => `これがなければ急成長が信頼を損ないかねない、原則ある基準です。`
+        ]
+      },
+      ukau: {
+        1: [
+          (x) => `全員が進む方向をずっと明確に感じられます。`,
+          (x) => `連携チームが迷わずに動けるようになります。`,
+          (x) => `関係者が注視する細部までしっかり押さえます。`,
+          (x) => `今月すべてを無理なく順調に保てます。`,
+          (x) => `直前の気まずい想定外を避けられます。`
+        ],
+        2: [
+          (x) => `優先順位が競合するたびに立ち返る大切な原則です。`,
+          (x) => `長く続く顧客との信頼が静かに育つ土台を映しています。`,
+          (x) => `委員会が冷静に判断できるちょうど良い文脈をもたらします。`,
+          (x) => `承認前に地域リーダーが認識を揃えるすっきりしたリズムです。`,
+          (x) => `対外説明での静かな自信を支える土台になります。`
+        ],
+        3: [
+          (x) => `他地域が真に手本にできるガバナンス水準を達成するものです。`,
+          (x) => `今後の委員会が規律ある拡大を判断する確かな先例になります。`,
+          (x) => `明確さと相互尊重が互いに高め合う静かな厳密さを体現しています。`,
+          (x) => `熟練のリーダーが組織の信頼を守る確信を示しています。`,
+          (x) => `約束を守る誠実さが成長の速さと釣り合っている証です。`
+        ]
+      },
+      au: {
+        1: [
+          (x) => `これでチーム全体が先手を打てます。`,
+          (x) => `忙しい1週間をスムーズに保つシンプルなコツです。`,
+          (x) => `仕事が山積みの仲間にとっても本当に助かります。`,
+          (x) => `金曜午後の前にすっきり余裕が生まれます。`,
+          (x) => `シドニーとブリスベンの仲間にも大きな助けです。`
+        ],
+        2: [
+          (x) => `良いチームがプレッシャー下でも冷静さを保てるまさにそのコツです。`,
+          (x) => `机上の計画と、誇りを持って出せる仕事との違いはここです。`,
+          (x) => `誰も燃え尽きないようにチームへ余裕を生み出せます。`,
+          (x) => `来週バタバタになった時に追われずに済む賢い一手です。`,
+          (x) => `本物の職場の信頼が育つストレートなチームワークです。`
+        ],
+        3: [
+          (x) => `そして本当に、${x}でのチームのみんなをどれほど誇りに思っているか知ってほしい。`,
+          (x) => `他チームが一番憧れる${x}の文化の理由を改めて証明しています。`,
+          (x) => `関わった全員が心から誇れる確かな実績になります。`,
+          (x) => `毎日${x}に向き合う粘り強さとユーモアの表れです。`,
+          (x) => `大きな節目はどれも変わらない仲間意識に支えられていると思い出せます。`
+        ]
+      }
+    };
+    function expandLessonText(baseEn, baseJp, scope, phase, dayInPhase, topic) {
+      const mods = (PHASE_MODIFIERS[scope] && PHASE_MODIFIERS[scope][phase]) || [];
+      const jpMods = (PHASE_JP_MODIFIERS[scope] && PHASE_JP_MODIFIERS[scope][phase]) || [];
+      const mEn = mods.length ? mods[dayInPhase % mods.length](topic.t) : '';
+      const mJp = jpMods.length ? jpMods[dayInPhase % jpMods.length](topic.jp) : '';
+      const cleanEn = String(baseEn || '').replace(/[.?!]\s*$/, '');
+      const punct = /[.?!]\s*$/.exec(String(baseEn || ''))?.[0] || '.';
+      return {
+        en: `${cleanEn}${mEn.replace(/[.?!]\s*$/, '')}${punct}`,
+        jp: `${baseJp}${mJp}`
+      };
+    }
     for (let day = 1; day <= 90; day++) {
       const phase = day <= 30 ? 1 : (day <= 60 ? 2 : 3);
       const dayInPhase = (day - 1) % 30;
@@ -1175,9 +1333,64 @@
       const gFrame = GLOBAL_FRAMES_BY_PHASE[phase][dayInPhase % GLOBAL_FRAMES_BY_PHASE[phase].length];
       const uFrame = UKAU_FRAMES_BY_PHASE[phase][dayInPhase % UKAU_FRAMES_BY_PHASE[phase].length];
       const aFrame = AU_TEMPLATES_BY_PHASE[phase][dayInPhase % AU_TEMPLATES_BY_PHASE[phase].length];
-      LESSONS.push({ id: `d${day}-1`, day, lessonIdx: 1, phase, scope: 'global', scene: gFrame.scene, syntaxTag: gFrame.tag, jp: gFrame.jp(topic.jp), en: gFrame.en(topic.t), note: gFrame.note });
-      LESSONS.push({ id: `d${day}-2`, day, lessonIdx: 2, phase, scope: 'ukau', scene: uFrame.scene, syntaxTag: uFrame.tag, jp: uFrame.jp(topic.jp), en: uFrame.en(topic.t), note: uFrame.note });
-      LESSONS.push({ id: `d${day}-3`, day, lessonIdx: 3, phase, scope: 'au', scene: aFrame.scene, syntaxTag: aFrame.tag, jp: aFrame.jp(topic.jp), en: aFrame.en(topic.t), note: aFrame.note });
+      const gExp = expandLessonText(gFrame.en(topic.t), gFrame.jp(topic.jp), 'global', phase, dayInPhase, topic);
+      const uExp = expandLessonText(uFrame.en(topic.t), uFrame.jp(topic.jp), 'ukau', phase, dayInPhase, topic);
+      const aExp = expandLessonText(aFrame.en(topic.t), aFrame.jp(topic.jp), 'au', phase, dayInPhase, topic);
+      LESSONS.push({ id: `d${day}-1`, day, lessonIdx: 1, phase, scope: 'global', scene: gFrame.scene, syntaxTag: gFrame.tag, jp: gExp.jp, en: gExp.en, note: gFrame.note });
+      LESSONS.push({ id: `d${day}-2`, day, lessonIdx: 2, phase, scope: 'ukau', scene: uFrame.scene, syntaxTag: uFrame.tag, jp: uExp.jp, en: uExp.en, note: uFrame.note });
+      LESSONS.push({ id: `d${day}-3`, day, lessonIdx: 3, phase, scope: 'au', scene: aFrame.scene, syntaxTag: aFrame.tag, jp: aExp.jp, en: aExp.en, note: aFrame.note });
+    }
+
+    // --- DISTINCTION HELPERS (CHUNK EXTRACTION & REGISTER SHIFT) ---
+    function extractCoreChunk(enStr) {
+      const s = String(enStr || '');
+      const known = [
+        'caught off guard', 'slip through the cracks', 'turnaround time', 'walk me through',
+        'by end of day', 'out of scope', 'close of play', 'further down the track',
+        'give it a crack', 'give us a shout', 'have a quick squiz', 'knock off',
+        'hard yakka', 'breathing room', 'chasing our tails', 'stay the course',
+        'second-order consequences', 'working baseline', 'blind spot', 'board endorsement',
+        'unit economics', 'on paper', 'moving forward', 'keep an eye on',
+        'shed a bit more light', 'pencil in', 'broadly supportive', 'drop me a line',
+        'have a yarn', 'own up to', 'all ears', 'once the dust settles',
+        'good enough', 'sweet as', 'fair call', 'too easy', 'spot on'
+      ];
+      const low = s.toLowerCase();
+      for (const k of known) {
+        if (low.includes(k)) return k;
+      }
+      const m = /\b(in which|through which|with which|for which|without which|to which|on which|by which|from which)\s+[a-z]+\s+[a-z]+/i.exec(s);
+      if (m) return m[0];
+      return s.split(/[,—]/)[0].trim().split(/\s+/).slice(0, 5).join(' ');
+    }
+    function getRegisterContrast(l) {
+      const map = {
+        au: {
+          '#職場スラング': '教科書×「Let’s check it later.」→ 豪州○ duck in / flick you で軽快に距離を縮める',
+          '#ビジネス略語': '教科書×「I am very busy.」→ 豪州○ flat out / brekkie / arvo で現地感が出る',
+          '#相槌・クッション': '教科書×「I agree with you.」→ 豪州○ Fair call / Too easy で明るく承認する',
+          '#文末確認': '教科書×「Is that okay?」→ 豪州○ 文末 yeah? / give us a shout で柔らかく確認',
+          default: '教科書×「I understand, let’s try it.」→ 豪州○ 温度感・距離感を縮める口語チャンク'
+        },
+        ukau: {
+          '#柔らか反論': '教科書×「I don’t agree with that.」→ 英豪○ a bit / slightly で角を立てずに保留する',
+          '#前提共有': '教科書×「Let’s check this first.」→ 英豪○ Just to clarify / shall we で上品に導入',
+          '#深掘り': '教科書×「Please explain more.」→ 英豪○ shed a bit more light on で丁寧に確認',
+          '#譲歩・対比': '教科書×「It is good, but...」→ 英豪○ broadly supportive / though で配慮ある調整',
+          '#締め・合意': '教科書×「Let’s meet next week.」→ 英豪○ pencil in / circulate a recap で品よく締める',
+          default: '教科書×「We want to check this.」→ 英豪○ 角を立てない上品な婉曲・配慮表現'
+        },
+        global: {
+          '#前提共有': '教科書×「This is important, so...」→ 世界会議○ Given that... で議論の前提を冒頭に固定',
+          '#非制限which': '教科書×「It is good. It saves time.」→ 世界会議○ , which ... で1息の論理文に',
+          '#譲歩・対比': '教科書×「I understand, but no.」→ 世界会議○ While / Even though で品格ある対比',
+          '#深掘り': '教科書×「What is the problem?」→ 世界会議○ walk me through / bottleneck で的確に質問',
+          '#柔らか反論': '教科書×「We should stop.」→ 世界会議○ see where you’re coming from で一度受け止める',
+          default: '教科書×「I think this is important.」→ 世界会議○ 結論＋根拠＋制約を1息で運ぶ論理構文'
+        }
+      };
+      const byScope = map[l.scope] || map.global;
+      return byScope[l.syntaxTag] || byScope.default;
     }
 
     // --- STATE ---
@@ -1200,6 +1413,7 @@
       activityDays: [new Date().toISOString().slice(0, 10)],
       bestScores: {},
       favorites: ['d1-1', 'd1-3'],
+      phraseReactions: {},
       audioRate: 0.94,
       practiceMode: 'shadow',
       chatPersona: 'au',
@@ -1339,7 +1553,7 @@
     function loadState() {
       try {
         const currentRaw = localStorage.getItem(STORAGE_KEY);
-        if (currentRaw) { state = { ...state, ...JSON.parse(currentRaw) }; return; }
+        if (currentRaw) { state = { ...state, ...JSON.parse(currentRaw) }; if (!state.phraseReactions) state.phraseReactions = {}; return; }
         let bestCandidate = null, bestScore = -1, bestKey = '';
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
@@ -1351,7 +1565,7 @@
             if (rank > bestScore) { bestScore = rank; bestCandidate = parsed; bestKey = k; }
           } catch (e) {}
         }
-        if (bestCandidate) { state = { ...state, ...bestCandidate }; restoredFromLegacyKey = bestKey; saveState(); }
+        if (bestCandidate) { state = { ...state, ...bestCandidate }; if (!state.phraseReactions) state.phraseReactions = {}; restoredFromLegacyKey = bestKey; saveState(); }
       } catch (e) {}
     }
     function saveState() {
@@ -1381,6 +1595,11 @@
     }
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+    function highlightSyntaxEn(str) {
+      const escaped = escapeHtml(str);
+      const pattern = /\b(in which|through which|with which|for which|without which|to which|on which|upon which|by which|from which|toward which|of which|with whom|whose|which)\b/gi;
+      return escaped.replace(pattern, '<span class="px-1 rounded bg-sky-100/80 text-harbour font-extrabold">$1</span>');
     }
     function safeSetText(id, text) {
       const el = document.getElementById(id);
@@ -1755,8 +1974,16 @@
       safeSetText('lessonPhaseTag', `Phase ${l.phase}`);
       safeSetText('lessonSyntaxTag', l.syntaxTag || '#実務英語');
       safeSetText('lessonJp', l.jp);
-      safeSetText('lessonEn', l.en);
+      const lessonEnEl = document.getElementById('lessonEn');
+      if (lessonEnEl) lessonEnEl.innerHTML = highlightSyntaxEn(l.en);
       safeSetText('lessonNote', l.note);
+      const distRow = document.getElementById('lessonDistinctionRow');
+      if (distRow) {
+        const chunk = extractCoreChunk(l.en);
+        distRow.innerHTML = `
+          <button type="button" onclick="speakEncoded('${encodeURIComponent(chunk)}', 0.78)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-eucalyptus/25 text-[10px] font-extrabold text-eucalyptus hover:bg-eucalyptus-soft transition-colors">🔊 チャンク：${escapeHtml(chunk)}</button>
+          <span class="text-[10px] font-bold text-stone-500">${escapeHtml(getRegisterContrast(l))}</span>`;
+      }
       const favBtn = document.getElementById('currentFavBtn');
       if (favBtn) favBtn.textContent = (state.favorites || []).includes(l.id) ? '★' : '☆';
 
@@ -2039,6 +2266,16 @@
     function setPhraseScene(sc) { phraseScene = sc; phraseDisplayLimit = 60; phraseCardIdx = 0; renderPhrases(); }
     function clearPhraseSearch() { document.getElementById('phraseSearch').value = ''; phraseDisplayLimit = 60; phraseCardIdx = 0; renderPhrases(); }
     function setPhraseViewMode(mode) { phraseViewMode = mode === 'card' ? 'card' : 'list'; renderPhrases(); }
+    function togglePhraseReaction(id, type) {
+      if (!state.phraseReactions) state.phraseReactions = {};
+      triggerHaptic(10); playChime('micro');
+      if (state.phraseReactions[id] === type) delete state.phraseReactions[id];
+      else state.phraseReactions[id] = type;
+      saveState();
+      if (state.phraseReactions[id] === 'want') showMicroToast('🔥', '「使いたい！」にマークしました', 1300);
+      else if (state.phraseReactions[id] === 'knew') showMicroToast('✨', '「知ってた！」にマークしました', 1300);
+      renderPhrases();
+    }
     let phraseSwipeTotal = 0;
     let phraseSwipeStartX = 0;
     let phraseSwipeStartY = 0;
@@ -2052,6 +2289,9 @@
     function buildSinglePhraseCardHtml(l, idx, total, showNavBtns = true) {
       const fav = state.favorites.includes(l.id);
       const sc = state.bestScores[l.id] || 0;
+      const reaction = (state.phraseReactions || {})[l.id] || '';
+      const chunk = extractCoreChunk(l.en);
+      const registerContrast = getRegisterContrast(l);
       const themeMap = {
         global: 'phrase-card-global',
         ukau: 'phrase-card-ukau',
@@ -2072,10 +2312,18 @@
               </div>
               <span class="text-[11px] font-extrabold text-stone-400 tabular-nums">${idx + 1} / ${total}</span>
             </div>
-            <div class="py-3 space-y-2.5 text-center">
-              <p class="phrase-card-en text-lg sm:text-xl font-extrabold text-eucalyptus leading-snug">${escapeHtml(l.en)}</p>
+            <div class="py-2 space-y-2.5 text-center">
+              <p class="phrase-card-en text-lg sm:text-xl font-extrabold text-eucalyptus leading-snug">${highlightSyntaxEn(l.en)}</p>
               <p class="text-sm font-bold text-slateink">${escapeHtml(l.jp)}</p>
               <p class="text-xs text-stone-500 leading-relaxed">${escapeHtml(l.note)}</p>
+              <div class="pt-1 flex flex-col items-center gap-1.5">
+                <button type="button" onclick="speakEncoded('${encodeURIComponent(chunk)}', 0.78)" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/90 border border-eucalyptus/25 text-[10px] font-extrabold text-eucalyptus hover:bg-eucalyptus-soft transition-colors">🔊 チャンク：${escapeHtml(chunk)}</button>
+                <p class="text-[10px] font-bold text-stone-500 leading-snug">${escapeHtml(registerContrast)}</p>
+              </div>
+              <div class="flex items-center justify-center gap-2 pt-1.5">
+                <button type="button" onclick="togglePhraseReaction('${l.id}', 'knew')" class="px-3 py-1 rounded-full text-[10px] font-extrabold border transition-colors ${reaction === 'knew' ? 'bg-eucalyptus text-white border-eucalyptus' : 'bg-white/80 text-stone-500 border-stone-200'}">✨ 知ってた</button>
+                <button type="button" onclick="togglePhraseReaction('${l.id}', 'want')" class="px-3 py-1 rounded-full text-[10px] font-extrabold border transition-colors ${reaction === 'want' ? 'bg-amber-500 text-white border-amber-500' : 'bg-white/80 text-stone-500 border-stone-200'}">🔥 使いたい！</button>
+              </div>
               ${sc > 0 ? `<div class="pt-1"><span class="inline-flex text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${sc >= 80 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">${sc >= 80 ? `✓ マスター ${sc}%` : `練習中 ${sc}%`}</span></div>` : ''}
               ${triviaHtml}
             </div>
@@ -2239,7 +2487,8 @@
       const filtered = LESSONS.filter(l => {
         if (phrasePhase !== 'all' && l.phase !== phrasePhase) return false;
         if (phraseScope === 'fav' && !state.favorites.includes(l.id)) return false;
-        if (phraseScope !== 'all' && phraseScope !== 'fav' && l.scope !== phraseScope) return false;
+        if (phraseScope === 'want' && (state.phraseReactions || {})[l.id] !== 'want') return false;
+        if (phraseScope !== 'all' && phraseScope !== 'fav' && phraseScope !== 'want' && l.scope !== phraseScope) return false;
         if (phraseScene !== 'all' && l.scene !== phraseScene) return false;
         if (q && !(`${l.en} ${l.jp} ${l.syntaxTag} ${l.note}`.toLowerCase().includes(q))) return false;
         return true;
@@ -2291,7 +2540,7 @@
                 <button type="button" onclick="toggleFavById('${l.id}')" class="w-7 h-7 rounded-full bg-sand text-xs">${fav ? '★' : '☆'}</button>
               </div>
             </div>
-            <p class="text-xs font-extrabold text-slateink">${escapeHtml(l.en)}</p>
+            <p class="text-xs font-extrabold text-slateink">${highlightSyntaxEn(l.en)}</p>
             <p class="text-[11px] text-stone-500">${escapeHtml(l.jp)}</p>
           </div>`;
       }).join('') : `<div class="text-center py-8 text-xs text-stone-400">一致するフレーズがありません。フィルターを調整してください。</div>`;
