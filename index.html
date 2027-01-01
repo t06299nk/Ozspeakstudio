@@ -660,7 +660,7 @@
             <button type="button" onclick="saveGeminiKey()" class="flex-1 py-2 rounded-xl bg-eucalyptus text-white text-xs font-extrabold">保存</button>
             <button type="button" onclick="testGeminiConnection()" class="flex-1 py-2 rounded-xl bg-sand border border-stone-200 text-xs font-extrabold">接続テスト</button>
           </div>
-          <p id="geminiTestStatus" class="text-[11px] font-bold text-stone-500"></p>
+          <p id="geminiTestStatus" class="text-[11px] font-bold text-stone-500 break-words"></p>
         </div>
       </details>
 
@@ -885,9 +885,9 @@
     let restoredFromLegacyKey = '';
     let cachedGeminiModel = '';
 
-    // --- GEMINI DYNAMIC MODEL RESOLVER (MULTIMODAL PRIORITY) ---
-    async function resolveGeminiModel(key, forceRefresh = false) {
-      if (!forceRefresh && cachedGeminiModel) return cachedGeminiModel;
+    // --- GEMINI DYNAMIC MODEL RESOLVER (AUTO FALLBACK + DETAILED ERROR) ---
+    async function getGeminiCandidateModels(key) {
+      const defaults = ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash', 'gemini-1.5-flash'];
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
         if (res.ok) {
@@ -895,7 +895,7 @@
           const models = (data.models || []).filter(m =>
             m.name &&
             /gemini/i.test(m.name) &&
-            !/embedding|tts|image|lite|vision|aqa|bisect|robotics|computer-use|learnlm/i.test(m.name) &&
+            !/embedding|tts|image|vision|aqa|bisect|robotics|computer-use|learnlm/i.test(m.name) &&
             Array.isArray(m.supportedGenerationMethods) &&
             m.supportedGenerationMethods.includes('generateContent')
           );
@@ -904,39 +904,50 @@
               let s = 0;
               const ver = name.match(/gemini-(\d+(?:\.\d+)?)/i);
               if (ver) s += parseFloat(ver[1]) * 100;
-              // 音声を含むマルチモーダル推論・応答速度と精度のバランスで Flash / Pro を優先
-              // 特に最新世代の gemini-2.5 系以降（native audio/multimodal 強化）を優遇
-              if (/pro/i.test(name)) s += 20;
-              else if (/flash/i.test(name)) s += 15;
-              if (/audio|multimodal/i.test(name)) s += 12;
+              if (/flash/i.test(name)) s += 20;
+              else if (/pro/i.test(name)) s += 15;
+              if (/lite/i.test(name)) s -= 15;
               if (/preview|exp/i.test(name)) s -= 10;
               return s;
             };
             models.sort((a, b) => scoreModel(b.name) - scoreModel(a.name));
-            cachedGeminiModel = models[0].name.replace(/^models\//, '');
-            return cachedGeminiModel;
+            const discovered = models.map(m => m.name.replace(/^models\//, ''));
+            return Array.from(new Set([...discovered.slice(0, 6), ...defaults]));
           }
         }
       } catch (e) {}
-      return 'gemini-2.5-pro';
+      return defaults;
     }
 
     async function fetchGeminiGenerate(key, body) {
-      let model = await resolveGeminiModel(key);
-      let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
-      if (res.status === 404) {
-        model = await resolveGeminiModel(key, true);
-        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+      const candidates = cachedGeminiModel
+        ? [cachedGeminiModel, 'gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash']
+        : await getGeminiCandidateModels(key);
+      const uniqueCandidates = Array.from(new Set(candidates));
+      let lastRes = null;
+      let lastModel = uniqueCandidates[0];
+      let lastErrMsg = '';
+      for (const model of uniqueCandidates) {
+        lastModel = model;
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(body)
         });
+        lastRes = res;
+        if (res.ok) {
+          cachedGeminiModel = model;
+          return { res, model, errorMessage: '' };
+        }
+        try {
+          const errJson = await res.clone().json();
+          lastErrMsg = errJson?.error?.message || '';
+        } catch (e) {}
+        if (res.status !== 404) {
+          break;
+        }
       }
-      return { res, model };
+      return { res: lastRes, model: lastModel, errorMessage: lastErrMsg };
     }
 
     const CHAT_PERSONAS = {
@@ -1422,55 +1433,6 @@
       renderPhrases();
     }
 
-    // --- GEMINI DYNAMIC MODEL RESOLVER (MULTIMODAL PRIORITY) ---
-    async function resolveGeminiModel(key, forceRefresh = false) {
-      if (!forceRefresh && cachedGeminiModel) return cachedGeminiModel;
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
-        if (res.ok) {
-          const data = await res.json();
-          const models = (data.models || []).filter(m =>
-            m.name &&
-            /gemini/i.test(m.name) &&
-            !/embedding|tts|image|lite|vision|aqa|bisect|robotics|computer-use|learnlm/i.test(m.name) &&
-            Array.isArray(m.supportedGenerationMethods) &&
-            m.supportedGenerationMethods.includes('generateContent')
-          );
-          if (models.length) {
-            const scoreModel = (name) => {
-              let s = 0;
-              const ver = name.match(/gemini-(\d+(?:\.\d+)?)/i);
-              if (ver) s += parseFloat(ver[1]) * 100;
-              // 音声を含むマルチモーダル推論・応答速度と精度のバランスで Flash / Pro を優先
-              // 特に最新世代の gemini-2.5 系以降（native audio/multimodal 強化）を優遇
-              if (/pro/i.test(name)) s += 20;
-              else if (/flash/i.test(name)) s += 15;
-              if (/audio|multimodal/i.test(name)) s += 12;
-              if (/preview|exp/i.test(name)) s -= 10;
-              return s;
-            };
-            models.sort((a, b) => scoreModel(b.name) - scoreModel(a.name));
-            cachedGeminiModel = models[0].name.replace(/^models\//, '');
-            return cachedGeminiModel;
-          }
-        }
-      } catch (e) {}
-      return 'gemini-2.5-pro';
-    }
-    async function fetchGeminiGenerate(key, body) {
-      let model = await resolveGeminiModel(key);
-      let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
-      });
-      if (res.status === 404) {
-        model = await resolveGeminiModel(key, true);
-        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
-        });
-      }
-      return { res, model };
-    }
-
     // --- RECORDING (HYBRID: SpeechRecognition + MediaRecorder) ---
     async function toggleRecording() {
       unlockAudioContext();
@@ -1604,9 +1566,9 @@
 }`;
           const parts = [{ text: prompt }];
           if (audioBase64) parts.push({ inlineData: { mimeType, data: audioBase64 } });
-          const { res, model } = await fetchGeminiGenerate(state.geminiKey, { contents: [{ parts }] });
-          if (!res.ok) {
-            geminiErrorNote = `Gemini APIエラー (HTTP ${res.status}) のため文字起こしベースで判定`;
+          const { res, model, errorMessage } = await fetchGeminiGenerate(state.geminiKey, { contents: [{ parts }] });
+          if (!res || !res.ok) {
+            geminiErrorNote = `Gemini APIエラー (HTTP ${res?.status || 'ERR'}${errorMessage ? `: ${errorMessage}` : ''}) のため文字起こしベースで判定`;
           } else {
             const data = await res.json();
             const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
@@ -2030,10 +1992,14 @@
       status.textContent = '最適モデルを検索して接続テスト中…';
       try {
         cachedGeminiModel = '';
-        const { res, model } = await fetchGeminiGenerate(key, { contents: [{ parts: [{ text: 'Reply with OK' }] }] });
-        status.textContent = res.ok ? `✅ 接続成功！（使用モデル: ${model}）` : `❌ エラー (${res.status})`;
+        const { res, model, errorMessage } = await fetchGeminiGenerate(key, { contents: [{ parts: [{ text: 'Reply with OK' }] }] });
+        if (res && res.ok) {
+          status.textContent = `✅ 接続成功！（使用モデル: ${model}）`;
+        } else {
+          status.textContent = `❌ エラー (${res?.status || 'ERR'}) [モデル: ${model}] ${errorMessage || ''}`;
+        }
       } catch (e) {
-        status.textContent = '❌ 通信エラーが発生しました';
+        status.textContent = `❌ 通信エラーが発生しました (${e?.message || 'unknown'})`;
       }
     }
 
