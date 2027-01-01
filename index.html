@@ -189,6 +189,19 @@
     }
     .animate-ring-pop { animation: ringPop 0.45s cubic-bezier(0.2, 0, 0, 1); }
 
+    @keyframes xpPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.28); color: #D4AF37; }
+      100% { transform: scale(1); }
+    }
+    .animate-xp-pop { display: inline-block; animation: xpPop 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes ringCompleteGlow {
+      0%, 100% { filter: drop-shadow(0 0 0 rgba(212, 175, 55, 0)); }
+      50% { filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.65)); }
+    }
+    .ring-complete-glow { animation: ringCompleteGlow 1.8s ease-in-out infinite; }
+
     @keyframes gentleBreeze {
       0%, 100% { transform: rotate(-6deg); }
       50% { transform: rotate(8deg); }
@@ -196,8 +209,8 @@
     .animate-breeze { display: inline-block; animation: gentleBreeze 1.6s ease-in-out infinite; }
 
     @keyframes floatUpFade {
-      0% { transform: translate(-50%, 0) scale(0.6); opacity: 1; }
-      100% { transform: translate(var(--dx), var(--dy)) scale(1.15); opacity: 0; }
+      0% { transform: translate(-50%, 0) scale(0.6) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.15) rotate(var(--rot, 180deg)); opacity: 0; }
     }
     .firework-particle {
       position: fixed;
@@ -206,8 +219,17 @@
       font-size: 20px;
       animation: floatUpFade 1.15s cubic-bezier(0.2, 0, 0, 1) forwards;
     }
+    .confetti-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      width: 7px;
+      height: 12px;
+      border-radius: 2px;
+      animation: floatUpFade 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
     @media (prefers-reduced-motion: reduce) {
-      .animate-wave::after, .animate-breeze, .animate-ring-pop, .tab-enter { animation: none !important; }
+      .animate-wave::after, .animate-breeze, .animate-ring-pop, .animate-xp-pop, .ring-complete-glow, .tab-enter { animation: none !important; }
       #guideTrack, button, summary, [role="button"] { transition: none !important; }
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -334,7 +356,8 @@
             <div class="space-y-1">
               <p id="greetingBanner" class="text-xs font-bold text-eucalyptus">G’day! ☕ 朝のフラットホワイト感覚で1レッスンどう？</p>
               <h2 class="text-lg sm:text-xl font-extrabold text-slateink">Day <span id="homeDayNum">1</span> のトレーニング</h2>
-              <p class="text-xs text-stone-500">1日3フレーズ（世界共通・英豪寄り・豪州限定）で瞬発力を磨こう</p>
+              <p id="homeGoalHint" class="text-xs text-eucalyptus font-bold">あと3レッスンで今日の3/3完走！</p>
+              <p id="homeAussieTrivia" class="text-[11px] text-stone-500 leading-relaxed pt-0.5"></p>
             </div>
             <!-- Goal Ring -->
             <div id="dailyRingWrap" class="relative w-14 h-14 shrink-0 flex items-center justify-center">
@@ -834,6 +857,17 @@
       ]
     };
 
+    const AUSSIE_TRIVIA = [
+      '💡 豪州豆知識：Flat Whiteは、きめ細かいスチームミルクを注いだオーストラリア発の定番コーヒー。',
+      '💡 豪州豆知識：“No worries” は「どういたしまして」にも「問題ないよ」にも使える万能フレーズ。',
+      '💡 豪州豆知識：午後のことは “arvo”、朝食は “brekkie” と略すのがオージー流！',
+      '💡 豪州豆知識：会議で「ちょっと見せて」は “Can I have a quick squiz?” と言うと一気に現地感。',
+      '💡 豪州豆知識：褒めるときは “Ripper!”（最高！）や “Good on ya!”（よくやったね！）が定番。',
+      '💡 豪州豆知識：コーヒーや紅茶を飲みながらの立ち話は “cuppa”（カップ一杯のお茶）に誘うのが◎。',
+      '💡 豪州豆知識：“Too easy” は「お安い御用」「すぐやるよ！」という頼もしい了解の返事です。'
+    ];
+    const AUSSIE_PRAISES = ['Ripper!', 'Beauty!', 'Good on ya!', 'Fair dinkum!'];
+
     const SYNTAX_TAGS = ['#前提共有', '#非制限which', '#名詞節・後置修飾', '#譲歩・対比', '#深掘り', '#柔らか反論', '#締め・合意', '#職場スラング', '#ビジネス略語', '#相槌・クッション', '#文末確認'];
 
     const LESSONS = [];
@@ -1011,7 +1045,7 @@
       });
     }
 
-    // --- AUDIO & TTS ---
+    // --- AUDIO, HAPTICS & TTS ---
     let sharedAudioCtx = null;
     function unlockAudioContext() {
       try {
@@ -1021,26 +1055,47 @@
         if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
       } catch (e) {}
     }
+    function triggerHaptic(pattern = 10) {
+      try {
+        if (navigator && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(pattern);
+        }
+      } catch (e) {}
+    }
     function playChime(type = 'mini') {
       if (!state.soundOn) return;
       try {
         unlockAudioContext();
         const ctx = sharedAudioCtx || new (window.AudioContext || window.webkitAudioContext)();
         const now = ctx.currentTime;
-        const notes = type === 'big' ? [523.25, 659.25, 783.99, 1046.5] : [523.25, 659.25];
-        notes.forEach((freq, i) => {
+        const configs = {
+          micro: { notes: [587.33], step: 0, dur: 0.14, vol: 0.055 },
+          mini: { notes: [523.25, 659.25, 783.99], step: 0.07, dur: 0.28, vol: 0.075 },
+          big: { notes: [523.25, 659.25, 783.99, 1046.5], step: 0.085, dur: 0.5, vol: 0.09 }
+        };
+        const cfg = configs[type] || configs.mini;
+        cfg.notes.forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now + i * 0.09);
-          gain.gain.setValueAtTime(0.08, now + i * 0.09);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
+          osc.type = 'sine';
+          const t0 = now + i * cfg.step;
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.001, t0);
+          gain.gain.exponentialRampToValueAtTime(cfg.vol, t0 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t0 + cfg.dur);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(now + i * 0.09);
-          osc.stop(now + i * 0.09 + 0.38);
+          osc.start(t0);
+          osc.stop(t0 + cfg.dur + 0.04);
         });
       } catch (e) {}
+    }
+    function popXpElement() {
+      const xpEl = document.getElementById('homeXp');
+      if (!xpEl) return;
+      xpEl.classList.remove('animate-xp-pop');
+      void xpEl.offsetWidth;
+      xpEl.classList.add('animate-xp-pop');
     }
 
     function speakText(text, rate = state.audioRate, onEnd) {
@@ -1065,16 +1120,19 @@
     function speakLessonById(id, addXp = false) {
       const l = LESSONS.find(x => x.id === id);
       if (!l) return;
+      triggerHaptic(10);
       speakText(l.en, state.audioRate);
       if (addXp) {
+        playChime('micro');
         state.xp = (state.xp || 0) + 1;
         saveState();
         safeSetText('homeXp', state.xp);
+        popXpElement();
         showMicroToast('🔊', '+1 XP！いい耳です', 1200);
       }
     }
 
-    // --- TOAST & FIREWORKS ---
+    // --- TOAST & FIREWORKS (SYDNEY HARBOUR NYE STYLE) ---
     let toastTimer = null;
     function showMicroToast(icon, text, ms = 1900) {
       safeSetText('toastIcon', icon);
@@ -1087,9 +1145,10 @@
     }
     function launchFireworks(big = false) {
       const emojis = big ? ['🎆', '✨', '🐨', '🦘', '🇦🇺', '🎉'] : ['🐨', '✨', '🍃'];
-      const count = big ? 20 : 8;
+      const sydneyColors = ['#D4AF37', '#1E6091', '#1E5E4F', '#C87D32', '#34D399'];
+      const count = big ? 16 : 6;
       const cx = window.innerWidth / 2;
-      const cy = window.innerHeight * 0.45;
+      const cy = window.innerHeight * 0.42;
       for (let i = 0; i < count; i++) {
         const el = document.createElement('span');
         el.className = 'firework-particle';
@@ -1097,30 +1156,51 @@
         el.style.left = `${cx}px`;
         el.style.top = `${cy}px`;
         const angle = (Math.PI * 2 * i) / count;
-        const dist = (big ? 130 : 75) + Math.random() * 60;
+        const dist = (big ? 130 : 72) + Math.random() * 55;
         el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-        el.style.setProperty('--dy', `${Math.sin(angle) * dist - 40}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist - 42}px`);
         document.body.appendChild(el);
         setTimeout(() => el.remove(), 1200);
       }
+      if (big) {
+        for (let i = 0; i < 18; i++) {
+          const cf = document.createElement('span');
+          cf.className = 'confetti-particle';
+          cf.style.backgroundColor = sydneyColors[i % sydneyColors.length];
+          cf.style.left = `${cx}px`;
+          cf.style.top = `${cy}px`;
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 70 + Math.random() * 140;
+          cf.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+          cf.style.setProperty('--dy', `${Math.sin(angle) * dist - 55}px`);
+          cf.style.setProperty('--rot', `${Math.round(Math.random() * 480 - 240)}deg`);
+          document.body.appendChild(cf);
+          setTimeout(() => cf.remove(), 1300);
+        }
+      }
     }
     function triggerMiniReward(msg, xp) {
+      triggerHaptic(15);
       playChime('mini');
       launchFireworks(false);
+      popXpElement();
       showMicroToast('🐨', `${msg} +${xp} XP`, 2000);
     }
     function triggerBigReward(msg, xp) {
+      triggerHaptic([20, 40, 35]);
       playChime('big');
       launchFireworks(true);
+      popXpElement();
       const ring = document.getElementById('dailyRingWrap');
       if (ring) {
         ring.classList.remove('animate-ring-pop');
         void ring.offsetWidth;
         ring.classList.add('animate-ring-pop');
       }
+      const praise = AUSSIE_PRAISES[Math.floor(Math.random() * AUSSIE_PRAISES.length)];
       const callName = formatCallName(getDisplayName());
       const prefix = callName ? `${callName}、` : '';
-      showMicroToast('🎆', `${prefix}${msg} +${xp} XP`, 2600);
+      showMicroToast('🎆', `${praise} ${prefix}${msg} +${xp} XP`, 2800);
     }
 
     // --- NAVIGATION & AUTH ---
@@ -1199,8 +1279,18 @@
       const doneCount = todayLessons.filter(l => (state.bestScores[l.id] || 0) >= 60).length;
       const pct = doneCount / 3;
       const arc = document.getElementById('dailyRingArc');
-      if (arc) arc.style.strokeDashoffset = String(113.1 * (1 - pct));
-      safeSetText('dailyRingText', `${doneCount}/3`);
+      if (arc) {
+        arc.style.strokeDashoffset = String(113.1 * (1 - pct));
+        arc.setAttribute('stroke', doneCount === 3 ? '#D4AF37' : '#1E5E4F');
+      }
+      const ringWrap = document.getElementById('dailyRingWrap');
+      if (ringWrap) ringWrap.classList.toggle('ring-complete-glow', doneCount === 3);
+      safeSetText('dailyRingText', doneCount === 3 ? '✓ 3/3' : `${doneCount}/3`);
+
+      const rem = 3 - doneCount;
+      safeSetText('homeGoalHint', rem > 0 ? `あと${rem}レッスンで今日の3/3完走！` : '🎆 Ripper! 今日の3/3完走済み！');
+      const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+      safeSetText('homeAussieTrivia', AUSSIE_TRIVIA[Math.abs(dayOfYear) % AUSSIE_TRIVIA.length]);
 
       const scopeBadge = { global: '🌐 世界共通', ukau: '🇬🇧🇦🇺 英豪寄り', au: '🇦🇺 豪州限定' };
       document.getElementById('homeTodayLessons').innerHTML = todayLessons.map(l => {
@@ -1603,6 +1693,8 @@
     function setPhraseScene(sc) { phraseScene = sc; phraseDisplayLimit = 60; renderPhrases(); }
     function clearPhraseSearch() { document.getElementById('phraseSearch').value = ''; phraseDisplayLimit = 60; renderPhrases(); }
     function toggleFavById(id) {
+      triggerHaptic(10);
+      playChime('micro');
       const idx = state.favorites.indexOf(id);
       if (idx >= 0) state.favorites.splice(idx, 1);
       else state.favorites.push(id);
@@ -1737,6 +1829,8 @@
       const input = document.getElementById('chatInput');
       const text = (input.value || '').trim();
       if (!text) return;
+      triggerHaptic(10);
+      playChime('micro');
       input.value = '';
       chatHistory.push({ role: 'user', text });
       renderChat();
@@ -1791,12 +1885,12 @@
       const done = Object.keys(state.bestScores || {}).length;
       const mastered = LESSONS.filter(l => (state.bestScores[l.id] || 0) >= 80).length;
       const badges = [
-        { icon: '🌱', name: '初めの一歩', ok: done >= 1 },
-        { icon: '🔥', name: '3日連続', ok: (state.streak || 1) >= 3 },
-        { icon: '⭐', name: '10個マスター', ok: mastered >= 10 },
-        { icon: '🚀', name: 'Phase 1 突破', ok: done >= 30 },
+        { icon: '☕', name: 'Flat White Beginner', ok: done >= 1 },
+        { icon: '🦘', name: 'Harbour Runner', ok: (state.streak || 1) >= 3 },
+        { icon: '🏄', name: 'Bondi Regular', ok: mastered >= 10 },
+        { icon: '⛵', name: 'Opera House Pro', ok: done >= 30 },
         { icon: '🇦🇺', name: 'オージーの達人', ok: mastered >= 50 },
-        { icon: '🏆', name: '累計 300 XP', ok: (state.xp || 0) >= 300 }
+        { icon: '🏆', name: 'True Blue Mate', ok: (state.xp || 0) >= 300 }
       ];
       document.getElementById('manualBadges').innerHTML = badges.map(b => `
         <div class="p-2.5 rounded-2xl border text-center ${b.ok ? 'bg-eucalyptus-soft border-eucalyptus/30 text-eucalyptus' : 'bg-sand/40 border-stone-200/70 text-stone-400 opacity-70'}">
@@ -1807,10 +1901,10 @@
 
       // Goal Gradient Progress
       const nextGoal = [
-        { target: 1, cur: done, label: '「初めの一歩」まであと', unit: '回' },
-        { target: 10, cur: mastered, label: '「10個マスター」まであと', unit: '個' },
-        { target: 30, cur: done, label: '「Phase 1 突破」まであと', unit: '回' },
-        { target: 300, cur: state.xp || 0, label: '「累計 300 XP」まであと', unit: 'XP' }
+        { target: 1, cur: done, label: '「Flat White Beginner」まであと', unit: '回' },
+        { target: 10, cur: mastered, label: '「Bondi Regular」まであと', unit: '個' },
+        { target: 30, cur: done, label: '「Opera House Pro」まであと', unit: '回' },
+        { target: 300, cur: state.xp || 0, label: '「True Blue Mate」まであと', unit: 'XP' }
       ].find(g => g.cur < g.target);
       if (nextGoal) {
         const rem = Math.max(0, nextGoal.target - nextGoal.cur);
