@@ -556,6 +556,53 @@
         </div>
       </section>
 
+      <!-- TAB 5: MY KARTE -->
+      <section id="tab-manual" class="hidden space-y-4">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-3">
+          <div>
+            <h2 class="text-base font-extrabold text-slateink">📘 マイカルテ（成長と弱点ノート）</h2>
+            <p class="text-[11px] text-stone-500">生音声AI診断の平均スコアと、よくつまずく単語を自動集計します</p>
+          </div>
+          <div id="manualAxisGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-slateink">🏅 獲得バッジ</h3>
+            <span id="nextBadgePct" class="text-[11px] font-extrabold text-eucalyptus tabular-nums">0%</span>
+          </div>
+          <div class="space-y-1">
+            <p id="nextBadgeLabel" class="text-[11px] font-bold text-stone-500"></p>
+            <div class="w-full h-2 rounded-full bg-sand overflow-hidden">
+              <div id="nextBadgeFill" class="h-full bg-eucalyptus rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <div id="manualBadges" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-slateink">🧠 最近の診断ログ・発話の癖</h3>
+          <div id="manualHabitsList" class="space-y-2"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-slateink">🔁 よく抜ける・苦手な単語 TOP12</h3>
+          <p class="text-[11px] text-stone-500">単語をタップでゆっくり再生、💬でそのままAI会話に送れます</p>
+          <div id="manualMissedWords" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-2.5">
+          <h3 class="text-sm font-extrabold text-slateink">⏰ 学習リマインダー設定</h3>
+          <div class="flex items-center justify-between gap-3">
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-slateink cursor-pointer">
+              <input id="reminderEnabled" type="checkbox" onchange="saveReminderSetting()" class="w-4 h-4 accent-eucalyptus" />
+              毎日決まった時間にリマインド
+            </label>
+            <input id="reminderTime" type="time" onchange="saveReminderSetting()" class="px-3 py-1.5 rounded-xl bg-sand border border-stone-200 text-xs font-bold" />
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-stone-200/80 pb-[env(safe-area-inset-bottom)]">
