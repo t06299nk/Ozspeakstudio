@@ -550,69 +550,12 @@
         <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm flex flex-col gap-3 min-h-[460px]">
           <div class="flex items-center justify-between border-b border-stone-100 pb-2.5">
             <div>
-              <h2 class="text-base font-extrabold text-slateink">💬 AI実践会話（シドニーの同僚）</h2>
-              <p class="text-[11px] text-stone-500">返答の🔊読み上げ＆ネイティブらしい言い換え提案つき</p>
+              <h2 class="text-base font-extrabold text-slateink">💬 AI実践会話（<span id="chatPersonaLabel">シドニーの同僚</span>）</h2>
+              <p class="text-[11px] text-stone-500">相手に合わせて音声アクセント＆言い換え提案が切り替わります</p>
             </div>
-            <button type="button" onclick="resetChat()" class="text-[11px] font-bold text-stone-400 hover:text-eucalyptus">リセット</button>
-          </div>
-
-          <div id="chatStarterChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
-
-          <div id="chatMessages" class="flex-1 space-y-3 overflow-y-auto max-h-[380px] pr-1"></div>
-
-          <form onsubmit="event.preventDefault(); sendChatMessage();" class="flex items-center gap-2 pt-2 border-t border-stone-100">
-            <input id="chatInput" type="text" placeholder="英語で返信してみよう（例: Sounds good, let’s align this arvo）" class="flex-1 px-4 py-2.5 rounded-full bg-sand border border-stone-200/80 text-xs focus:outline-none focus:border-eucalyptus" />
-            <button type="submit" class="px-4 py-2.5 rounded-full bg-eucalyptus text-white text-xs font-extrabold hover:bg-eucalyptus-light shrink-0">送信</button>
-          </form>
-        </div>
-      </section>
-
-      <!-- TAB 5: MY KARTE -->
-      <section id="tab-manual" class="hidden space-y-4">
-        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-4">
-          <div>
-            <h2 class="text-base font-extrabold text-slateink">📘 マイカルテ（自分専用の学習マニュアル）</h2>
-            <p class="text-xs text-stone-500">AIコーチが見つけたあなたの癖・4軸スコア・苦手単語を自動蓄積します。</p>
-          </div>
-
-          <div id="manualAxisGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-
-          <!-- Badges & Milestones -->
-          <div class="space-y-2.5 pt-2 border-t border-stone-100">
-            <h3 class="text-xs font-extrabold text-slateink">🏅 獲得バッジ・称号</h3>
-            <div id="manualNextBadgeBar" class="p-3 rounded-2xl bg-eucalyptus-soft/60 border border-eucalyptus/20 space-y-1.5">
-              <div class="flex items-center justify-between text-[11px] font-bold">
-                <span id="nextBadgeLabel" class="text-eucalyptus">次の称号まで</span>
-                <span id="nextBadgePct" class="text-eucalyptus tabular-nums">0%</span>
-              </div>
-              <div class="w-full h-1.5 rounded-full bg-white/80 overflow-hidden">
-                <div id="nextBadgeFill" class="h-full rounded-full bg-eucalyptus transition-all duration-300" style="width: 0%"></div>
-              </div>
-            </div>
-            <div id="manualBadges" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-          </div>
-
-          <!-- AI Coach Habits Log -->
-          <div class="space-y-2 pt-2 border-t border-stone-100">
-            <h3 class="text-xs font-extrabold text-slateink">🧠 AIコーチの癖・改善ログ（最新10件）</h3>
-            <div id="manualHabitsList" class="space-y-2"></div>
-          </div>
-
-          <!-- Missed Words -->
-          <div class="space-y-2 pt-2 border-t border-stone-100">
-            <h3 class="text-xs font-extrabold text-slateink">🔁 よくつまずく単語（🔊で0.75x再生 / 💬でAI会話）</h3>
-            <div id="manualMissedWords" class="flex flex-wrap gap-1.5"></div>
-          </div>
-
-          <!-- Daily Reminder -->
-          <div class="space-y-2 pt-2 border-t border-stone-100">
-            <h3 class="text-xs font-extrabold text-slateink">⏰ 毎日の学習リマインド設定</h3>
-            <div class="flex flex-wrap items-center justify-between gap-3 bg-sand/60 p-3 rounded-2xl border border-stone-200/60">
-              <label class="inline-flex items-center gap-2 text-xs font-bold text-slateink cursor-pointer">
-                <input id="reminderEnabled" type="checkbox" onchange="saveReminderSetting()" class="w-4 h-4 accent-eucalyptus" />
-                リマインドを有効にする
-              </label>
-              <input id="reminderTime" type="time" onchange="saveReminderSetting()" value="08:00" class="px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-bold" />
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="chatAutoSpeakBtn" onclick="toggleChatAutoSpeak()" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border transition-colors" title="AIの返答を自動で読み上げ">🔊 自動ON</button>
+              <button type="button" onclick="resetChat()" class="text-[11px] font-bold text-stone-400 hover:text-eucalyptus">リセット</button>
             </div>
           </div>
         </div>
@@ -922,6 +865,8 @@
       favorites: ['d1-1', 'd1-3'],
       audioRate: 0.94,
       practiceMode: 'shadow',
+      chatPersona: 'au',
+      chatAutoSpeak: true,
       coachLogs: [],
       axisHistory: [],
       missedWordCounts: {},
@@ -949,8 +894,50 @@
     let isGuideDragging = false;
     let restoredFromLegacyKey = '';
 
+    const CHAT_PERSONAS = {
+      au: {
+        label: 'シドニーの同僚',
+        lang: 'en-AU',
+        promptRole: 'friendly Sydney business colleague using natural Australian English',
+        greeting: 'G’day! How’s your week shaping up? Ready for a quick catch-up on the rollout?',
+        greetingTip: 'まずは短く返してみましょう。例："Pretty busy, thanks! Happy to run through it."',
+        resetText: 'G’day! Ready to kick off our quick sync on the project?',
+        fallbacks: [
+          { text: `Makes total sense! Let’s touch base this arvo so we can lock in the next steps.`, tip: `言い換え例："Totally fair — happy to have a quick squiz before we wrap up."` },
+          { text: `Fair call. Could you walk me through the main trade-off you’re seeing there?`, tip: `言い換え例："Good point — what’s the biggest risk we should keep an eye on?"` },
+          { text: `No worries at all, we’ll sort it out before the demo. Need a hand with anything else?`, tip: `言い換え例："All good, she’ll be right! Shout if you need a second pair of eyes."` }
+        ]
+      },
+      uk: {
+        label: 'イギリスの同僚',
+        lang: 'en-GB',
+        promptRole: 'polite London business colleague using natural British English',
+        greeting: 'Hello! Lovely to catch up. Shall we have a quick look at how things are progressing?',
+        greetingTip: '丁寧めに返してみましょう。例："Hi! Yes, happy to walk you through the update."',
+        resetText: 'Hello! Shall we kick off our quick sync on the project?',
+        fallbacks: [
+          { text: `That makes perfect sense. Shall we pencil in a brief chat this afternoon to finalise things?`, tip: `言い換え例："Quite right — let’s touch base later today to agree on the next steps."` },
+          { text: `I see your point. Would you mind shedding a bit more light on the main risk you’re flagging?`, tip: `言い換え例："Fair point — could you talk me through the key trade-off?"` },
+          { text: `Not to worry at all, we’ll get that sorted ahead of the review. Do let me know if you need anything else.`, tip: `言い換え例："All sorted — happy to help if anything else pops up."` }
+        ]
+      },
+      neutral: {
+        label: '国際標準の同僚',
+        lang: 'en-US',
+        promptRole: 'clear, neutral international business colleague using easy-to-understand standard English with minimal slang',
+        greeting: 'Hi! Thanks for joining. Are you ready for a quick update on the project?',
+        greetingTip: 'シンプルで分かりやすく返してみましょう。例："Hi! Yes, I’m ready to share the latest update."',
+        resetText: 'Hi! Ready to start our quick sync on the project?',
+        fallbacks: [
+          { text: `That makes complete sense. Let’s meet briefly this afternoon to confirm the next steps.`, tip: `言い換え例："Sounds good — let’s align later today on the action items."` },
+          { text: `Good point. Could you explain the main trade-off you are seeing right now?`, tip: `言い換え例："I understand — what is the biggest challenge we should address first?"` },
+          { text: `No problem at all, we can fix that before the demo. Please let me know if you need help.`, tip: `言い換え例："All good — I’m happy to support you with anything else."` }
+        ]
+      }
+    };
+
     let chatHistory = [
-      { role: 'ai', text: 'G’day! How’s your week shaping up? Ready for a quick catch-up on the rollout?', tip: 'まずは短く返してみましょう。例："Pretty busy, thanks! Happy to run through it."' }
+      { role: 'ai', text: CHAT_PERSONAS.au.greeting, tip: CHAT_PERSONAS.au.greetingTip }
     ];
 
     function loadState() {
@@ -1097,8 +1084,7 @@
       void xpEl.offsetWidth;
       xpEl.classList.add('animate-xp-pop');
     }
-
-    function speakText(text, rate = state.audioRate, onEnd) {
+    function speakText(text, rate = state.audioRate, onEnd, lang = 'en-AU') {
       if (!('speechSynthesis' in window)) {
         showMicroToast('🔇', '音声再生に未対応のブラウザです');
         if (onEnd) onEnd();
@@ -1106,11 +1092,12 @@
       }
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-AU';
+      u.lang = lang;
       u.rate = rate;
       const voices = window.speechSynthesis.getVoices();
-      const auVoice = voices.find(v => /en-AU/i.test(v.lang));
-      if (auVoice) u.voice = auVoice;
+      const matchedVoice = voices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
+        || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
+      if (matchedVoice) u.voice = matchedVoice;
       if (onEnd) u.onend = onEnd;
       window.speechSynthesis.speak(u);
     }
@@ -1852,6 +1839,32 @@
     }
 
     // --- AI CHAT ---
+    function getActiveChatPersona() {
+      return CHAT_PERSONAS[state.chatPersona] || CHAT_PERSONAS.au;
+    }
+    function updateChatAutoSpeakUI() {
+      const btn = document.getElementById('chatAutoSpeakBtn');
+      if (!btn) return;
+      const on = state.chatAutoSpeak !== false;
+      btn.textContent = on ? '🔊 自動ON' : '🔇 自動OFF';
+      btn.className = `px-2.5 py-1 rounded-full text-[10px] font-extrabold border transition-colors ${on ? 'bg-eucalyptus-soft text-eucalyptus border-eucalyptus/30' : 'bg-sand text-stone-400 border-stone-200'}`;
+    }
+    function toggleChatAutoSpeak() {
+      state.chatAutoSpeak = !(state.chatAutoSpeak !== false);
+      saveState();
+      updateChatAutoSpeakUI();
+      showMicroToast(state.chatAutoSpeak ? '🔊' : '🔇', state.chatAutoSpeak ? 'AIの返答を自動で読み上げます' : '自動読み上げをオフにしました', 1600);
+    }
+    function setChatPersona(key) {
+      if (!CHAT_PERSONAS[key]) return;
+      state.chatPersona = key;
+      saveState();
+      const p = CHAT_PERSONAS[key];
+      chatHistory = [{ role: 'ai', text: p.greeting, tip: p.greetingTip }];
+      renderChat();
+      if (state.chatAutoSpeak !== false) speakChatMessage(0);
+      showMicroToast('🎙', `相手を「${p.label}」に切り替えました`, 1800);
+    }
     function renderChatStarterChips() {
       const today = LESSONS.filter(l => l.day === state.currentDay);
       document.getElementById('chatStarterChips').innerHTML = today.map(l => `
@@ -1866,9 +1879,18 @@
     }
     function speakChatMessage(idx) {
       const m = chatHistory[idx];
-      if (m) speakText(m.text, state.audioRate);
+      if (!m) return;
+      const p = getActiveChatPersona();
+      speakText(m.text, state.audioRate, undefined, p.lang);
     }
     function renderChat() {
+      const p = getActiveChatPersona();
+      safeSetText('chatPersonaLabel', p.label);
+      updateChatAutoSpeakUI();
+      document.querySelectorAll('[data-chat-persona]').forEach(btn => {
+        const active = btn.getAttribute('data-chat-persona') === (state.chatPersona || 'au');
+        btn.className = `px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 border transition-colors ${active ? 'bg-eucalyptus text-white border-eucalyptus' : 'bg-sand text-stone-500 border-stone-200/80'}`;
+      });
       const wrap = document.getElementById('chatMessages');
       wrap.innerHTML = chatHistory.map((m, idx) => `
         <div class="flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'} gap-1">
@@ -1891,10 +1913,11 @@
       chatHistory.push({ role: 'user', text });
       renderChat();
 
+      const p = getActiveChatPersona();
       let reply = null;
       if (state.geminiKey) {
         try {
-          const prompt = `You are a friendly Sydney business colleague. Reply naturally in 1-2 short Australian English sentences to: "${text}". Also provide one Japanese tip with a more natural Aussie/native phrasing. Return JSON only: {"text":"...","tip":"..."}`;
+          const prompt = `You are a ${p.promptRole}. Reply naturally in 1-2 short sentences to: "${text}". Also provide one Japanese tip with a more natural phrasing for this accent/style. Return JSON only: {"text":"...","tip":"..."}`;
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1906,14 +1929,21 @@
         } catch (e) {}
       }
       if (!reply) {
-        const fallbacks = [
-          { text: `Makes total sense! Let’s touch base this arvo so we can lock in the next steps.`, tip: `言い換え例："Totally fair — happy to have a quick squiz before we wrap up."` },
-          { text: `Fair call. Could you walk me through the main trade-off you’re seeing there?`, tip: `言い換え例："Good point — what’s the biggest risk we should keep an eye on?"` },
-          { text: `No worries at all, we’ll sort it out before the demo. Need a hand with anything else?`, tip: `言い換え例："All good, she’ll be right! Shout if you need a second pair of eyes."` }
-        ];
-        reply = fallbacks[chatHistory.length % fallbacks.length];
+        reply = p.fallbacks[chatHistory.length % p.fallbacks.length];
       }
       chatHistory.push({ role: 'ai', text: reply.text, tip: reply.tip });
+      renderChat();
+      if (state.chatAutoSpeak !== false) speakChatMessage(chatHistory.length - 1);
+    }
+    function resetChat() {
+      const p = getActiveChatPersona();
+      chatHistory = [{ role: 'ai', text: p.resetText, tip: p.greetingTip }];
+      renderChat();
+      if (state.chatAutoSpeak !== false) speakChatMessage(0);
+    }
+    function resetChat() {
+      const p = getActiveChatPersona();
+      chatHistory = [{ role: 'ai', text: p.resetText, tip: p.greetingTip }];
       renderChat();
     }
     function resetChat() {
