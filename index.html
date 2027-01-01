@@ -487,8 +487,8 @@
 
           <!-- Search -->
           <div class="flex items-center gap-2">
-            <input id="phraseSearch" type="search" oninput="phraseDisplayLimit = 60; renderPhrases()" placeholder="検索（英語・日本語・#非制限which など）" class="flex-1 px-3.5 py-2 rounded-2xl bg-sand border border-stone-200/70 text-xs focus:outline-none focus:border-eucalyptus" />
-            <button type="button" onclick="clearPhraseSearch()" class="px-3 py-2 rounded-2xl bg-sand text-xs font-bold text-stone-500">クリア</button>
+            <input id="phraseSearch" type="search" oninput="phraseDisplayLimit = 60; renderPhrases()" placeholder="検索（英語・日本語・#非制限which など）" class="flex-1 min-w-0 px-3.5 py-2 rounded-2xl bg-sand border border-stone-200/70 text-xs focus:outline-none focus:border-eucalyptus" />
+            <button type="button" onclick="clearPhraseSearch()" class="px-3 py-2 rounded-2xl bg-sand text-xs font-bold text-stone-500 whitespace-nowrap shrink-0">クリア</button>
           </div>
 
           <!-- Filters: Phase / Scope / Scene -->
@@ -713,8 +713,12 @@
   <script>
     const STORAGE_KEY = 'ozspeak_studio_v355_state';
 
-    // --- 270 UNIQUE PHRASE GENERATOR (90 DAYS x 3 SCOPES) ---
+    // --- 270 COMPLETELY UNIQUE PHRASES (90 DAYS x 3 SCOPES, PHASE-PROGRESSIVE) ---
+    // Phase 1 (Day 1–30): Daily Operations & Project Foundations
+    // Phase 2 (Day 31–60): Negotiation, Persuasion & Cross-Team Alignment
+    // Phase 3 (Day 61–90): Strategy, Leadership & Aussie Executive Fluency
     const GLOBAL_TOPICS = [
+      // Phase 1: Day 1–30
       { t: 'the release timeline', jp: 'リリース時期' }, { t: 'budget allocation', jp: '予算配分' },
       { t: 'customer onboarding', jp: '顧客オンボーディング' }, { t: 'quarterly targets', jp: '四半期目標' },
       { t: 'security compliance', jp: 'セキュリティ準拠' }, { t: 'scope creep', jp: 'スコープ肥大化' },
@@ -729,44 +733,123 @@
       { t: 'design consistency', jp: 'デザイン一貫性' }, { t: 'cost optimization', jp: 'コスト最適化' },
       { t: 'partner enablement', jp: 'パートナー支援' }, { t: 'incident response', jp: '障害対応' },
       { t: 'roadmap trade-offs', jp: 'ロードマップの取捨選択' }, { t: 'success metrics', jp: '成功指標' },
-      { t: 'change management', jp: '変更管理' }, { t: 'executive summary', jp: '役員向けサマリー' }
+      { t: 'change management', jp: '変更管理' }, { t: 'executive summary', jp: '役員向けサマリー' },
+      // Phase 2: Day 31–60
+      { t: 'contract terms', jp: '契約条件' }, { t: 'service level agreements', jp: 'SLA基準' },
+      { t: 'discount tiers', jp: '割引ティア設計' }, { t: 'renewal negotiations', jp: '更新交渉' },
+      { t: 'delivery dependencies', jp: '納品上の依存関係' }, { t: 'escalation pathways', jp: 'エスカレーション経路' },
+      { t: 'compliance audits', jp: 'コンプライアンス監査' }, { t: 'privacy safeguards', jp: 'プライバシー保護策' },
+      { t: 'capacity planning', jp: 'キャパシティ計画' }, { t: 'engineering bandwidth', jp: '開発チームの余力' },
+      { t: 'feature prioritization', jp: '機能の優先順位付け' }, { t: 'backlog grooming', jp: 'バックログ整理' },
+      { t: 'pilot feedback', jp: 'パイロット導入の反応' }, { t: 'adoption barriers', jp: '導入障壁' },
+      { t: 'account ownership', jp: 'アカウント責任範囲' }, { t: 'sales handoffs', jp: '営業からの引き継ぎ' },
+      { t: 'churn indicators', jp: '解約の予兆指標' }, { t: 'support ticket volume', jp: '問い合わせ件数' },
+      { t: 'billing accuracy', jp: '請求の正確性' }, { t: 'margin protection', jp: '利益率の確保' },
+      { t: 'procurement approval', jp: '購買部門の承認' }, { t: 'legal sign-off', jp: '法務の最終承認' },
+      { t: 'regional localization', jp: '地域向けローカライズ' }, { t: 'time-zone coverage', jp: '時差対応体制' },
+      { t: 'onboarding playbooks', jp: 'オンボーディング手順書' }, { t: 'training workshops', jp: '社内研修ワークショップ' },
+      { t: 'KPI recalibration', jp: 'KPIの再調整' }, { t: 'forecast variance', jp: '予測との乖離' },
+      { t: 'contingency buffers', jp: '予備日程の確保' }, { t: 'post-mortem findings', jp: '振り返り会の知見' },
+      // Phase 3: Day 61–90
+      { t: 'APAC expansion', jp: 'APAC市場への拡大' }, { t: 'market entry timing', jp: '市場参入のタイミング' },
+      { t: 'board reporting', jp: '取締役会向け報告' }, { t: 'investor messaging', jp: '投資家向けメッセージ' },
+      { t: 'annual operating plans', jp: '年間事業計画' }, { t: 'long-term moat', jp: '長期的な競争優位' },
+      { t: 'strategic alliances', jp: '戦略的提携' }, { t: 'channel partnerships', jp: '販売チャネル提携' },
+      { t: 'brand positioning', jp: 'ブランドポジショニング' }, { t: 'category leadership', jp: '市場リーダーシップ' },
+      { t: 'M&A integration', jp: 'M&A後の統合' }, { t: 'org restructuring', jp: '組織再編' },
+      { t: 'succession planning', jp: '後継者育成計画' }, { t: 'executive alignment', jp: '経営陣の目線合わせ' },
+      { t: 'cultural integration', jp: '組織文化の統合' }, { t: 'hybrid work norms', jp: 'ハイブリッド勤務方針' },
+      { t: 'talent retention', jp: '優秀人材の定着' }, { t: 'leadership bench strength', jp: '次世代リーダー層' },
+      { t: 'capital efficiency', jp: '資本効率' }, { t: 'unit economics', jp: 'ユニットエコノミクス' },
+      { t: 'pricing power', jp: '価格決定力' }, { t: 'competitive moats', jp: '競合に対する参入障壁' },
+      { t: 'AI governance', jp: 'AIガバナンス方針' }, { t: 'data sovereignty', jp: 'データ主権対応' },
+      { t: 'regulatory shifts', jp: '規制環境の変化' }, { t: 'ESG commitments', jp: 'ESGへの取り組み' },
+      { t: 'customer advisory boards', jp: '顧客諮問委員会' }, { t: 'enterprise transformation', jp: '全社変革プロジェクト' },
+      { t: 'multi-year roadmaps', jp: '中長期ロードマップ' }, { t: 'company-wide OKRs', jp: '全社OKR目標' }
     ];
 
-    const GLOBAL_FRAMES = [
-      { scene: 'intro', tag: '#前提共有', en: (x) => `Given that ${x} is our top priority, could we align on the key milestones first?`, jp: (x) => `${x}が最優先であることを踏まえて、まず主要マイルストーンの認識を合わせられますか？`, note: 'Given that ...（〜を踏まえて）で議論の前提をスマートに共有します。' },
-      { scene: 'adjust', tag: '#非制限which', en: (x) => `We should refine ${x}, which will save us significant rework next quarter.`, jp: (x) => `${x}を整えておくべきです。そうすれば来四半期の手戻りを大きく減らせます。`, note: ', which ...（非制限用法）で補足情報を自然につなぎます。' },
-      { scene: 'wrap', tag: '#名詞節・後置修飾', en: (x) => `What matters most regarding ${x} is the timeline we commit to today.`, jp: (x) => `${x}で最も重要なのは、今日私たちがコミットするスケジュールです。`, note: 'What matters most is ... で結論を冒頭に強く置きます。' },
-      { scene: 'adjust', tag: '#譲歩・対比', en: (x) => `While ${x} looks promising, we still need a fallback plan before scaling.`, jp: (x) => `${x}は有望に見えますが、拡大する前に代替案も用意する必要があります。`, note: 'While ...（〜ではあるが）で角を立てずに懸念を伝えます。' },
-      { scene: 'intro', tag: '#深掘り', en: (x) => `Could you walk me through how ${x} affects our current commitments?`, jp: (x) => `${x}が現在の約束事にどう影響するか、順を追って説明してもらえますか？`, note: 'walk me through ... は実務で非常に頻出の丁寧な確認表現です。' },
-      { scene: 'wrap', tag: '#柔らか反論', en: (x) => `I see where you’re coming from on ${x}, though I’d recommend phasing it in.`, jp: (x) => `${x}についてのお考えは分かりますが、段階的に導入することをおすすめします。`, note: 'I see where you’re coming from で一度受け止めてから提案します。' }
-    ];
+    const GLOBAL_FRAMES_BY_PHASE = {
+      1: [
+        { scene: 'intro', tag: '#前提共有', en: (x) => `Given that ${x} is our top priority, could we align on the key milestones first?`, jp: (x) => `${x}が最優先であることを踏まえて、まず主要マイルストーンの認識を合わせられますか？`, note: 'Given that ...（〜を踏まえて）で議論の前提をスマートに共有します。' },
+        { scene: 'adjust', tag: '#非制限which', en: (x) => `We should refine ${x}, which will save us significant rework next quarter.`, jp: (x) => `${x}を整えておくべきです。そうすれば来四半期の手戻りを大きく減らせます。`, note: ', which ...（非制限用法）で補足情報を自然につなぎます。' },
+        { scene: 'wrap', tag: '#名詞節・後置修飾', en: (x) => `What matters most regarding ${x} is the timeline we commit to today.`, jp: (x) => `${x}で最も重要なのは、今日私たちがコミットするスケジュールです。`, note: 'What matters most is ... で結論を冒頭に強く置きます。' },
+        { scene: 'adjust', tag: '#譲歩・対比', en: (x) => `While ${x} looks promising, we still need a fallback plan before scaling.`, jp: (x) => `${x}は有望に見えますが、拡大する前に代替案も用意する必要があります。`, note: 'While ...（〜ではあるが）で角を立てずに懸念を伝えます。' },
+        { scene: 'intro', tag: '#深掘り', en: (x) => `Could you walk me through how ${x} affects our current commitments?`, jp: (x) => `${x}が現在の約束事にどう影響するか、順を追って説明してもらえますか？`, note: 'walk me through ... は実務で非常に頻出の丁寧な確認表現です。' },
+        { scene: 'wrap', tag: '#柔らか反論', en: (x) => `I see where you’re coming from on ${x}, though I’d recommend phasing it in.`, jp: (x) => `${x}についてのお考えは分かりますが、段階的に導入することをおすすめします。`, note: 'I see where you’re coming from で一度受け止めてから提案します。' }
+      ],
+      2: [
+        { scene: 'intro', tag: '#前提共有', en: (x) => `Before we negotiate ${x}, let’s confirm what success looks like for both sides.`, jp: (x) => `${x}の交渉に入る前に、双方にとっての成功の定義を確認しましょう。`, note: 'negotiate / both sides で利害調整の前提を明確にします。' },
+        { scene: 'adjust', tag: '#譲歩・対比', en: (x) => `Even though ${x} stretches our timeline, the long-term payoff justifies the effort.`, jp: (x) => `${x}によって日程は厳しくなりますが、長期的な成果を考えれば十分見合います。`, note: 'Even though ... / justifies the effort で説得力ある譲歩を示します。' },
+        { scene: 'wrap', tag: '#締め・合意', en: (x) => `To avoid last-minute surprises on ${x}, could we document the agreed owners today?`, jp: (x) => `${x}で直前のトラブルを防ぐため、合意した担当者を今日中に明文化できますか？`, note: 'To avoid last-minute surprises でリスク意識の高さを示します。' },
+        { scene: 'adjust', tag: '#柔らか反論', en: (x) => `I’m open to adjusting ${x}, provided we keep the core deliverables intact.`, jp: (x) => `中核となる成果物を維持できる限り、${x}の調整には前向きです。`, note: 'provided (that) ...（〜という条件で）で交渉の幅を作ります。' },
+        { scene: 'intro', tag: '#深掘り', en: (x) => `What’s the biggest bottleneck holding back ${x} from moving forward this week?`, jp: (x) => `今週、${x}を進めるうえで最大の障壁になっているのは何ですか？`, note: 'holding back ...（足を引っ張っている）で課題をピンポイントに引き出します。' },
+        { scene: 'wrap', tag: '#名詞節・後置修飾', en: (x) => `The trade-off we’re accepting on ${x} needs to be crystal clear to leadership.`, jp: (x) => `${x}で私たちが受け入れるトレードオフは、経営陣に対して極めて明確にする必要があります。`, note: 'crystal clear（極めて明確）は説得会議でよく使う強調表現です。' }
+      ],
+      3: [
+        { scene: 'intro', tag: '#前提共有', en: (x) => `Stepping back for a moment, how does ${x} reinforce our three-year strategic direction?`, jp: (x) => `少し引いた視点で見ると、${x}は私たちの3か年戦略をどう後押ししますか？`, note: 'Stepping back（一歩引いて）で経営視点に議論を引き上げます。' },
+        { scene: 'adjust', tag: '#非制限which', en: (x) => `We need executive conviction on ${x}, which will determine how aggressively we invest.`, jp: (x) => `${x}に対する経営陣の確信が必要で、それが投資の積極性を左右します。`, note: 'executive conviction（経営陣の確信）はボード会議レベルの上級語彙です。' },
+        { scene: 'wrap', tag: '#締め・合意', en: (x) => `Unless anyone sees a blind spot in ${x}, let’s take this forward as our baseline.`, jp: (x) => `${x}に見落としがなければ、これをベースラインとして前に進めましょう。`, note: 'blind spot（見落とし）・baseline（基準案）で意思決定をリードします。' },
+        { scene: 'adjust', tag: '#譲歩・対比', en: (x) => `While short-term headwinds complicate ${x}, our fundamentals remain compelling.`, jp: (x) => `短期的な逆風で${x}は複雑になっていますが、事業の基礎体力は依然として魅力的です。`, note: 'headwinds（逆風）・fundamentals（基礎体力）で落ち着いた判断を伝えます。' },
+        { scene: 'intro', tag: '#深掘り', en: (x) => `If we doubled down on ${x}, what would we deliberately choose to deprioritize?`, jp: (x) => `${x}に注力するとしたら、あえて優先度を下げるものは何になりますか？`, note: 'double down on（注力する）・deprioritize（優先度を下げる）は役員議論の定番。' },
+        { scene: 'wrap', tag: '#柔らか反論', en: (x) => `I respect the momentum behind ${x}, yet our governance bar cannot be lowered.`, jp: (x) => `${x}を後押しする勢いは尊重しますが、ガバナンス基準は下げられません。`, note: 'momentum / governance bar で品格ある原則的な反論を行います。' }
+      ]
+    };
 
-    const UKAU_FRAMES = [
-      { scene: 'intro', tag: '#前提共有', en: (x) => `Just to make sure we’re on the same page with ${x}, shall we lock this in?`, jp: (x) => `${x}について認識が一致しているか確認のため、これで確定してよいですか？`, note: 'shall we ... は英豪ビジネスでよく使われる柔らかい提案表現です。' },
-      { scene: 'adjust', tag: '#柔らか反論', en: (x) => `We’re a bit hesitant about ${x} right now, so let’s keep it on our radar.`, jp: (x) => `現時点では${x}に少し慎重なので、引き続き注視しておきましょう。`, note: 'a bit 〜 で強い否定を避ける英豪流のクッション表現です。' },
-      { scene: 'wrap', tag: '#締め・合意', en: (x) => `I’ll circulate a quick recap on ${x} so everyone has clarity before Friday.`, jp: (x) => `金曜までに全員が明確に把握できるよう、${x}の簡単なまとめを共有します。`, note: 'circulate a recap（まとめを回覧する）は英豪の定番フレーズです。' }
-    ];
+    const UKAU_FRAMES_BY_PHASE = {
+      1: [
+        { scene: 'intro', tag: '#前提共有', en: (x) => `Just to make sure we’re on the same page with ${x}, shall we lock this in?`, jp: (x) => `${x}について認識が一致しているか確認のため、これで確定してよいですか？`, note: 'shall we ... は英豪ビジネスでよく使われる柔らかい提案表現です。' },
+        { scene: 'adjust', tag: '#柔らか反論', en: (x) => `We’re a bit hesitant about ${x} right now, so let’s keep it on our radar.`, jp: (x) => `現時点では${x}に少し慎重なので、引き続き注視しておきましょう。`, note: 'a bit 〜 で強い否定を避ける英豪流のクッション表現です。' },
+        { scene: 'wrap', tag: '#締め・合意', en: (x) => `I’ll circulate a quick recap on ${x} so everyone has clarity before Friday.`, jp: (x) => `金曜までに全員が明確に把握できるよう、${x}の簡単なまとめを共有します。`, note: 'circulate a recap（まとめを回覧する）は英豪の定番フレーズです。' }
+      ],
+      2: [
+        { scene: 'intro', tag: '#深掘り', en: (x) => `Would you mind shedding a bit more light on ${x} before we sign off?`, jp: (x) => `最終承認する前に、${x}についてもう少し詳しく教えていただけますか？`, note: 'shed light on（光を当てる＝明らかにする）は上品な英豪確認表現です。' },
+        { scene: 'adjust', tag: '#譲歩・対比', en: (x) => `We’re broadly supportive of ${x}, though we’d welcome tighter milestones.`, jp: (x) => `${x}には概ね賛成ですが、マイルストーンはもう少し厳密にしたいところです。`, note: 'broadly supportive（概ね賛成）は合意形成を円滑にする絶妙な言い回し。' },
+        { scene: 'wrap', tag: '#締め・合意', en: (x) => `Let’s pencil in a follow-up on ${x} for mid-week and review the numbers properly.`, jp: (x) => `週半ばに${x}のフォローアップを仮押さえして、数字をしっかり見直しましょう。`, note: 'pencil in（仮予定を入れる）は英豪の会議で非常に頻出です。' }
+      ],
+      3: [
+        { scene: 'intro', tag: '#前提共有', en: (x) => `For the sake of clarity around ${x}, I’d like to test one key assumption.`, jp: (x) => `${x}を明確にするため、重要な前提を1つ検証したいと思います。`, note: 'test an assumption（前提を検証する）は戦略会議の核心フレーズです。' },
+        { scene: 'adjust', tag: '#柔らか反論', en: (x) => `I’m slightly cautious about ${x} given the macro climate — shall we stage the rollout?`, jp: (x) => `マクロ環境を踏まえると${x}には少し慎重です。段階的な展開にしませんか？`, note: 'slightly cautious / stage the rollout で洗練された慎重論を伝えます。' },
+        { scene: 'wrap', tag: '#締め・合意', en: (x) => `Subject to final sign-off on ${x}, we’re well positioned to proceed next Monday.`, jp: (x) => `${x}の最終承認を条件に、来週月曜から進める準備が整っています。`, note: 'Subject to ...（〜を条件として）は英豪のフォーマルな合意文言。' }
+      ]
+    };
 
-    const AU_TEMPLATES = [
-      { scene: 'casual', tag: '#職場スラング', en: (x) => `No worries at all — I’ll have a quick squiz at ${x} this arvo and get back to you.`, jp: (x) => `全然大丈夫ですよ。今日の午後に${x}をチラッと確認して返事しますね。`, note: 'have a squiz（チラッと見る）・arvo（午後）は豪州定番の職場スラング。' },
-      { scene: 'casual', tag: '#ビジネス略語', en: (x) => `We’ve been flat out this week, so let’s catch up over a brekkie chat on ${x}.`, jp: (x) => `今週はバタバタしているので、朝食がてら${x}について軽く話しましょう。`, note: 'flat out（超忙しい）・brekkie（朝食）で距離が一気に縮まります。' },
-      { scene: 'adjust', tag: '#相槌・クッション', en: (x) => `Fair call on ${x} — let’s give it a crack and tweak as we go.`, jp: (x) => `${x}についてはもっともですね。まず試してみて、進めながら調整しましょう。`, note: 'Fair call（もっともだ）・give it a crack（試してみる）は前向きな豪州表現。' },
-      { scene: 'wrap', tag: '#文末確認', en: (x) => `She’ll be right with ${x}, mate — just give us a shout if anything pops up.`, jp: (x) => `${x}はきっと大丈夫ですよ。何かあればいつでも声をかけてくださいね。`, note: 'She’ll be right（なんとかなる）・give us a shout（声をかけて）の安心フレーズ。' }
-    ];
+    const AU_TEMPLATES_BY_PHASE = {
+      1: [
+        { scene: 'casual', tag: '#職場スラング', en: (x) => `No worries at all — I’ll have a quick squiz at ${x} this arvo and get back to you.`, jp: (x) => `全然大丈夫ですよ。今日の午後に${x}をチラッと確認して返事しますね。`, note: 'have a squiz（チラッと見る）・arvo（午後）は豪州定番の職場スラング。' },
+        { scene: 'casual', tag: '#ビジネス略語', en: (x) => `We’ve been flat out this week, so let’s catch up over a brekkie chat on ${x}.`, jp: (x) => `今週はバタバタしているので、朝食がてら${x}について軽く話しましょう。`, note: 'flat out（超忙しい）・brekkie（朝食）で距離が一気に縮まります。' },
+        { scene: 'adjust', tag: '#相槌・クッション', en: (x) => `Fair call on ${x} — let’s give it a crack and tweak as we go.`, jp: (x) => `${x}についてはもっともですね。まず試してみて、進めながら調整しましょう。`, note: 'Fair call（もっともだ）・give it a crack（試してみる）は前向きな豪州表現。' },
+        { scene: 'wrap', tag: '#文末確認', en: (x) => `She’ll be right with ${x}, mate — just give us a shout if anything pops up.`, jp: (x) => `${x}はきっと大丈夫ですよ。何かあればいつでも声をかけてくださいね。`, note: 'She’ll be right（なんとかなる）・give us a shout（声をかけて）の安心フレーズ。' }
+      ],
+      2: [
+        { scene: 'casual', tag: '#職場スラング', en: (x) => `I’m keen to sort out ${x} before we knock off on Friday — sound doable?`, jp: (x) => `金曜の退社前に${x}を片付けておきたいのですが、いけそうですか？`, note: 'keen to（〜したい）・knock off（仕事を終える）は豪州職場の日常表現。' },
+        { scene: 'adjust', tag: '#相槌・クッション', en: (x) => `Good on you for flagging ${x} early — that’ll save us a massive headache.`, jp: (x) => `早めに${x}を指摘してくれて助かります。大きな手間が省けますよ。`, note: 'Good on you（よくやったね／ありがとう）は豪州で愛される称賛フレーズ。' },
+        { scene: 'wrap', tag: '#文末確認', en: (x) => `Let’s nut out the details on ${x} over a quick cuppa, yeah?`, jp: (x) => `コーヒーでも飲みながら${x}の詳細を詰めましょうか？`, note: 'nut out（議論して決める）・cuppa（お茶／コーヒー）と文末yeah?で親近感UP。' },
+        { scene: 'casual', tag: '#ビジネス略語', en: (x) => `That deck on ${x} looks ripper — just give it a quick polish before the client call.`, jp: (x) => `${x}の資料、すごく良いですね。顧客コールの前に軽く磨いておきましょう。`, note: 'ripper（最高！）は豪州らしいポジティブな褒め言葉です。' }
+      ],
+      3: [
+        { scene: 'adjust', tag: '#相槌・クッション', en: (x) => `Too easy — once we lock down ${x}, the whole program should run like clockwork.`, jp: (x) => `お安い御用です。${x}を固めてしまえば、全体がスムーズに回るはずです。`, note: 'Too easy（了解・お安い御用）は豪州で最も頼もしい承諾フレーズ。' },
+        { scene: 'wrap', tag: '#文末確認', en: (x) => `I reckon we’re in a cracking spot on ${x} — any last thoughts before we wrap?`, jp: (x) => `${x}はかなり良い状態にあると思います。締める前に他に意見はありますか？`, note: 'I reckon（〜だと思う）・cracking spot（絶好の状態）で自然に場を締めます。' },
+        { scene: 'casual', tag: '#職場スラング', en: (x) => `Don’t stress about ${x} over the weekend — we’ll tackle it fresh on Monday arvo.`, jp: (x) => `週末は${x}のことは気にしないでくださいね。月曜午後にスッキリ取り組みましょう。`, note: 'Don’t stress / fresh on Monday arvo で部下や同僚を気遣うリーダー表現。' },
+        { scene: 'adjust', tag: '#ビジネス略語', en: (x) => `Honestly, ${x} is a no-brainer for us — let’s back the team and get it over the line.`, jp: (x) => `正直、${x}はやらない手はありません。チームを後押ししてやり切りましょう。`, note: 'no-brainer（迷う余地なし）・get it over the line（やり遂げる）で勢いをつけます。' }
+      ]
+    };
 
     const SYNTAX_TAGS = ['#前提共有', '#非制限which', '#名詞節・後置修飾', '#譲歩・対比', '#深掘り', '#柔らか反論', '#締め・合意', '#職場スラング', '#ビジネス略語', '#相槌・クッション', '#文末確認'];
 
     const LESSONS = [];
     for (let day = 1; day <= 90; day++) {
       const phase = day <= 30 ? 1 : (day <= 60 ? 2 : 3);
-      const topic = GLOBAL_TOPICS[(day - 1) % GLOBAL_TOPICS.length];
-      const gFrame = GLOBAL_FRAMES[(day - 1) % GLOBAL_FRAMES.length];
-      const uFrame = UKAU_FRAMES[(day - 1) % UKAU_FRAMES.length];
-      const aFrame = AU_TEMPLATES[(day - 1) % AU_TEMPLATES.length];
-      const scenes = ['intro', 'adjust', 'wrap', 'casual'];
+      const dayInPhase = (day - 1) % 30;
+      const topic = GLOBAL_TOPICS[day - 1];
+      const gFrames = GLOBAL_FRAMES_BY_PHASE[phase];
+      const uFrames = UKAU_FRAMES_BY_PHASE[phase];
+      const aFrames = AU_TEMPLATES_BY_PHASE[phase];
+      const gFrame = gFrames[dayInPhase % gFrames.length];
+      const uFrame = uFrames[dayInPhase % uFrames.length];
+      const aFrame = aFrames[dayInPhase % aFrames.length];
       LESSONS.push({
         id: `d${day}-1`, day, lessonIdx: 1, phase, scope: 'global',
-        scene: scenes[(day - 1) % 3], syntaxTag: gFrame.tag,
+        scene: gFrame.scene, syntaxTag: gFrame.tag,
         jp: gFrame.jp(topic.jp), en: gFrame.en(topic.t), note: gFrame.note
       });
       LESSONS.push({
