@@ -529,53 +529,28 @@
 
           <div id="chatStarterChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pt-1"></div>
 
-          <div class="flex items-center gap-2 pt-1">
-            <input id="chatInput" type="text" onkeydown="if(event.key==='Enter') sendChatMessage()" placeholder="英語で返信してみよう…" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl bg-sand border border-stone-200/70 text-xs focus:outline-none focus:border-eucalyptus" />
-            <button type="button" onclick="sendChatMessage()" class="px-4 py-2.5 rounded-2xl bg-eucalyptus text-white text-xs font-extrabold shrink-0 hover:bg-eucalyptus-light">送信</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 5: MY KARTE -->
-      <section id="tab-manual" class="hidden space-y-4">
-        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-4">
-          <h2 class="text-base font-extrabold text-slateink">📘 マイカルテ（あなた専用の発音・癖ノート）</h2>
-
-          <div id="manualAxisGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
-
-          <div class="space-y-2">
-            <div class="flex items-center justify-between text-[11px] font-extrabold">
-              <span id="nextBadgeLabel" class="text-eucalyptus">🎯 次のバッジまで…</span>
-              <span id="nextBadgePct" class="text-stone-500 tabular-nums">0%</span>
+          <div class="pt-1 space-y-2">
+            <!-- 音声入力（デフォルト） -->
+            <div id="chatVoiceBox" class="flex flex-col items-center gap-1.5">
+              <button type="button" id="chatVoiceBtn" onclick="toggleChatVoiceInput()" class="w-full py-3 rounded-2xl bg-eucalyptus text-white text-xs sm:text-sm font-extrabold shadow-sm hover:bg-eucalyptus-light flex items-center justify-center gap-2 transition-all">
+                <span>🎙</span><span>押して英語で話す（音声入力）</span>
+              </button>
+              <p id="chatVoiceStatus" class="text-[11px] font-medium text-stone-500 text-center hidden"></p>
+              <button type="button" onclick="setChatInputMode('text')" class="text-[11px] font-bold text-stone-400 hover:text-eucalyptus transition-colors">
+                ⌨️ テキストで入力する
+              </button>
             </div>
-            <div class="w-full h-2 rounded-full bg-sand overflow-hidden">
-              <div id="nextBadgeFill" class="h-full bg-eucalyptus rounded-full transition-all duration-300" style="width:0%"></div>
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            <h3 class="text-xs font-extrabold text-slateink">🏅 オージー称号バッジ</h3>
-            <div id="manualBadges" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
-          </div>
-
-          <div class="space-y-2 pt-2 border-t border-stone-100">
-            <h3 class="text-xs font-extrabold text-slateink">🧠 最近のコーチング記録（癖・改善点）</h3>
-            <div id="manualHabitsList" class="space-y-2"></div>
-          </div>
-
-          <div class="space-y-2 pt-2 border-t border-stone-100">
-            <h3 class="text-xs font-extrabold text-slateink">abc つまずいた単語（🔊ゆっくり再生 / 💬AI会話へ）</h3>
-            <div id="manualMissedWords" class="flex flex-wrap gap-1.5"></div>
-          </div>
-
-          <div class="space-y-2 pt-2 border-t border-stone-100">
-            <h3 class="text-xs font-extrabold text-slateink">⏰ 毎日の学習リマインド</h3>
-            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-sand/60 border border-stone-200/60">
-              <label class="inline-flex items-center gap-2 text-xs font-bold text-slateink">
-                <input id="reminderEnabled" type="checkbox" onchange="saveReminderSetting()" class="w-4 h-4 accent-eucalyptus" />
-                毎日通知メモを保存
-              </label>
-              <input id="reminderTime" type="time" onchange="saveReminderSetting()" class="px-2 py-1 rounded-xl bg-white border border-stone-200 text-xs font-bold" />
+            <!-- テキスト入力（サブ） -->
+            <div id="chatTextBox" class="hidden space-y-1.5">
+              <div class="flex items-center gap-2">
+                <input id="chatInput" type="text" onkeydown="if(event.key==='Enter') sendChatMessage()" placeholder="英語で返信してみよう…" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl bg-sand border border-stone-200/70 text-xs focus:outline-none focus:border-eucalyptus" />
+                <button type="button" onclick="sendChatMessage()" class="px-4 py-2.5 rounded-2xl bg-eucalyptus text-white text-xs font-extrabold shrink-0 hover:bg-eucalyptus-light">送信</button>
+              </div>
+              <div class="text-center">
+                <button type="button" onclick="setChatInputMode('voice')" class="text-[11px] font-bold text-eucalyptus hover:underline">
+                  🎙 音声入力に戻す
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -884,6 +859,10 @@
     let isGuideDragging = false;
     let restoredFromLegacyKey = '';
     let cachedGeminiModel = '';
+    let chatInputMode = 'voice';
+    let isChatRecording = false;
+    let chatRecognition = null;
+    let chatLiveTranscript = '';
 
     // --- GEMINI DYNAMIC MODEL RESOLVER (AUTO FALLBACK + DETAILED ERROR) ---
     async function getGeminiCandidateModels(key) {
@@ -1795,8 +1774,83 @@
     function insertStarterById(id) {
       const l = LESSONS.find(x => x.id === id);
       if (!l) return;
+      setChatInputMode('text');
       const input = document.getElementById('chatInput');
       if (input) { input.value = l.en; input.focus(); }
+    }
+    function setChatInputMode(mode) {
+      chatInputMode = mode === 'text' ? 'text' : 'voice';
+      const vBox = document.getElementById('chatVoiceBox');
+      const tBox = document.getElementById('chatTextBox');
+      if (vBox) vBox.classList.toggle('hidden', chatInputMode !== 'voice');
+      if (tBox) tBox.classList.toggle('hidden', chatInputMode !== 'text');
+    }
+    function toggleChatVoiceInput() {
+      unlockAudioContext();
+      const btn = document.getElementById('chatVoiceBtn');
+      const status = document.getElementById('chatVoiceStatus');
+      if (!isChatRecording) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          showMicroToast('⚠️', 'このブラウザは音声入力に未対応です。テキスト入力をご利用ください', 3000);
+          setChatInputMode('text');
+          return;
+        }
+        chatLiveTranscript = '';
+        try {
+          chatRecognition = new SR();
+          chatRecognition.lang = getActiveChatPersona().lang || 'en-AU';
+          chatRecognition.interimResults = true;
+          chatRecognition.continuous = true;
+          chatRecognition.onresult = (e) => {
+            let t = '';
+            for (let i = 0; i < e.results.length; i++) t += (e.results[i][0]?.transcript || '') + ' ';
+            chatLiveTranscript = t.trim();
+            if (status && chatLiveTranscript) {
+              status.classList.remove('hidden');
+              status.textContent = `🔴 聞き取り中：${chatLiveTranscript}`;
+            }
+          };
+          chatRecognition.onerror = () => {};
+          chatRecognition.start();
+        } catch (e) {
+          showMicroToast('⚠️', '音声入力を開始できませんでした', 2400);
+          return;
+        }
+        isChatRecording = true;
+        if (btn) {
+          btn.classList.remove('bg-eucalyptus', 'hover:bg-eucalyptus-light');
+          btn.classList.add('bg-red-600', 'hover:bg-red-700', 'animate-wave');
+          btn.innerHTML = '<span>⏹</span><span>話し終わったら押して送信</span>';
+        }
+        if (status) {
+          status.classList.remove('hidden');
+          status.textContent = '🔴 聞き取り中… 英語で話しかけてください';
+        }
+      } else {
+        isChatRecording = false;
+        if (chatRecognition) {
+          try { chatRecognition.stop(); } catch (e) {}
+          chatRecognition = null;
+        }
+        if (btn) {
+          btn.classList.remove('bg-red-600', 'hover:bg-red-700', 'animate-wave');
+          btn.classList.add('bg-eucalyptus', 'hover:bg-eucalyptus-light');
+          btn.innerHTML = '<span>🎙</span><span>押して英語で話す（音声入力）</span>';
+        }
+        const spoken = (chatLiveTranscript || '').trim();
+        if (status) {
+          status.classList.add('hidden');
+          status.textContent = '';
+        }
+        if (spoken) {
+          const input = document.getElementById('chatInput');
+          if (input) input.value = spoken;
+          sendChatMessage();
+        } else {
+          showMicroToast('ℹ️', '音声が聞き取れませんでした。もう一度お試しください', 2200);
+        }
+      }
     }
     function speakChatMessage(idx) {
       const m = chatHistory[idx];
@@ -1926,6 +1980,7 @@
       const w = decodeURIComponent(encodedWord || '');
       if (!w) return;
       switchTab('chat');
+      setChatInputMode('text');
       const input = document.getElementById('chatInput');
       if (input) { input.value = w; input.focus(); }
       showMicroToast('💬', `「${w}」をAI会話に入力しました`, 1600);
