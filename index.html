@@ -1550,42 +1550,94 @@
       if (!isRecording) {
         liveTranscript = '';
         audioChunks = [];
-        try {
-          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            throw Object.assign(new Error('getUserMedia unsupported'), { name: 'NotSupportedError' });
-          }
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', ''];
-          let chosenMime = '';
-          if (typeof MediaRecorder !== 'undefined' && typeof MediaRecorder.isTypeSupported === 'function') {
-            chosenMime = candidates.find(t => !t || MediaRecorder.isTypeSupported(t)) || '';
-          }
-          mediaRecorder = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime }) : new MediaRecorder(stream);
-          mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
-          mediaRecorder.start();
+        recognition = null;
+        mediaRecorder = null;
 
-          isRecording = true;
-          btn.classList.add('animate-wave');
-          btn.textContent = '⏹ 停止して診断する';
-          status.textContent = '🔴 録音中… お手本に続けて発話してください';
-        } catch (err) {
-          const errName = err?.name || 'Error';
-          const reasonMap = {
-            NotAllowedError: 'マイク許可がブロックされています（ブラウザ設定 → 権限 → マイクを許可）',
-            NotFoundError: 'マイクが見つかりません',
-            NotReadableError: '他のアプリがマイクを使用中です',
-            SecurityError: 'HTTPS環境で開く必要があります',
-            NotSupportedError: 'このブラウザは録音に未対応です'
-          };
-          const msg = reasonMap[errName] || `マイク起動エラー (${errName})`;
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recStarted = false;
+        let micStarted = false;
+
+        // 1. リアルタイム文字起こし (SpeechRecognition) を安全に起動
+        if (SpeechRec) {
+          try {
+            recognition = new SpeechRec();
+            recognition.lang = 'en-AU';
+            recognition.interimResults = true;
+            recognition.continuous = true;
+            recognition.onresult = (event) => {
+              let full = '';
+              for (let i = 0; i < event.results.length; i++) {
+                full += event.results[i][0].transcript + ' ';
+              }
+              liveTranscript = full.trim();
+              if (liveTranscript && isRecording) {
+                status.textContent = `🔴 聞き取り中: "${liveTranscript.slice(-48)}"`;
+              }
+            };
+            recognition.onerror = () => {};
+            recognition.start();
+            recStarted = true;
+          } catch (e) {
+            recognition = null;
+          }
+        }
+
+        // 2. Gemini APIキーがある場合は生音声録音 (MediaRecorder) も安全に併用
+        //    （キー未設定時は SpeechRecognition 単独で動作させ、Android/Pixelでのマイク競合を回避）
+        if ((state.geminiKey || !recStarted) && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', ''];
+            let chosenMime = '';
+            if (typeof MediaRecorder !== 'undefined' && typeof MediaRecorder.isTypeSupported === 'function') {
+              chosenMime = candidates.find(t => !t || MediaRecorder.isTypeSupported(t)) || '';
+            }
+            mediaRecorder = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime }) : new MediaRecorder(stream);
+            mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
+            mediaRecorder.start();
+            micStarted = true;
+          } catch (err) {
+            if (!recStarted) {
+              const errName = err?.name || 'Error';
+              const reasonMap = {
+                NotAllowedError: 'マイク許可がブロックされています（ブラウザ設定 → 権限 → マイクを許可）',
+                NotFoundError: 'マイクが見つかりません',
+                NotReadableError: '他のアプリがマイクを使用中です',
+                SecurityError: 'HTTPS環境で開く必要があります',
+                NotSupportedError: 'このブラウザは録音に未対応です'
+              };
+              const msg = reasonMap[errName] || `マイク起動エラー (${errName})`;
+              showMicroToast('⚠️', msg, 3600);
+              status.textContent = `⚠️ ${msg}`;
+              return;
+            }
+          }
+        }
+
+        if (!recStarted && !micStarted) {
+          const msg = '音声認識・録音がこのブラウザでは起動できませんでした（HTTPS環境をお試しください）';
           showMicroToast('⚠️', msg, 3600);
           status.textContent = `⚠️ ${msg}`;
+          return;
         }
+
+        isRecording = true;
+        btn.classList.add('animate-wave');
+        btn.textContent = '⏹ 停止して診断する';
+        status.textContent = recStarted
+          ? '🔴 録音中… お手本に続けて発話してください（文字起こし待機中）'
+          : '🔴 録音中… お手本に続けて発話してください';
       } else {
         isRecording = false;
         btn.classList.remove('animate-wave');
         btn.textContent = '🎙 録音して生音声AIコーチ診断';
         status.textContent = '🧠 AIコーチが生音声の文字起こし＆4軸を分析中…';
+
+        if (recognition) {
+          try { recognition.stop(); } catch (e) {}
+          // 最終結果が onresult に届くまで少しだけ待機
+          await new Promise(r => setTimeout(r, 250));
+        }
 
         let audioBase64 = '';
         let mimeType = 'audio/webm';
@@ -1617,13 +1669,14 @@
       const targetWords = (l.en || '').split(/\s+/).filter(Boolean);
 
       let geminiResult = null;
-      let geminiErrorNote = state.geminiKey ? '' : 'Gemini APIキー未設定のためローカル推定';
+      let geminiErrorNote = state.geminiKey ? '' : 'Gemini APIキー未設定（文字起こしベースのローカル推定）';
       if (state.geminiKey && (audioBase64 || clean(transcript).length > 0)) {
         try {
           const prevLog = (state.coachLogs || []).slice(0, 2).map(x => `Day${x.day}(${x.score}点): ${x.habit}`).join(' / ') || '初回診断';
           const prompt = `あなたはシドニー在住で、日本人ビジネスパーソンの指導経験が豊富なプロ英語発音・コミュニケーションコーチです。
-まず添付された音声を正確に英語で文字起こし（"transcript"）したうえで、ただの文字起こし採点ではなく以下の観点で具体的かつ正直に（一言だけ・無音なら厳しめに低得点で）評価してください。
+まず添付された音声（または参考文字起こし）を正確に英語で文字起こし（"transcript"）したうえで、ただの文字起こし採点ではなく以下の観点で具体的かつ正直に（一言だけ・無音なら厳しめに低得点で）評価してください。
 - お手本フレーズ: "${l.en}"（対象地域: ${l.scope === 'au' ? 'オーストラリア限定' : (l.scope === 'ukau' ? '英豪寄り' : '世界共通')} / Day ${l.day}）
+- 端末のリアルタイム文字起こし参考: "${transcript || '（なし）'}"
 - 過去の学習傾向: ${prevLog}
 
 必ず次のJSONのみ（マークダウン不要）で返してください:
@@ -1646,7 +1699,7 @@
             body: JSON.stringify({ contents: [{ parts }] })
           });
           if (!res.ok) {
-            geminiErrorNote = `Gemini APIエラー (HTTP ${res.status}) のためローカル推定`;
+            geminiErrorNote = `Gemini APIエラー (HTTP ${res.status}) のため文字起こしベースで判定`;
           } else {
             const data = await res.json();
             const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
@@ -1655,7 +1708,7 @@
             geminiErrorNote = '';
           }
         } catch (e) {
-          geminiErrorNote = 'Gemini API解析失敗のためローカル推定';
+          geminiErrorNote = 'Gemini API解析失敗のため文字起こしベースで判定';
         }
       }
 
