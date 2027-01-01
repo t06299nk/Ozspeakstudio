@@ -548,15 +548,82 @@
       <!-- TAB 4: AI PRACTICE CHAT -->
       <section id="tab-chat" class="hidden space-y-4">
         <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm flex flex-col gap-3 min-h-[460px]">
-          <div class="flex items-center justify-between border-b border-stone-100 pb-2.5">
-            <div>
-              <h2 class="text-base font-extrabold text-slateink">💬 AI実践会話（<span id="chatPersonaLabel">シドニーの同僚</span>）</h2>
+          <div class="flex items-center justify-between border-b border-stone-100 pb-2.5 gap-2">
+            <div class="min-w-0">
+              <h2 class="text-base font-extrabold text-slateink truncate">💬 AI実践会話（<span id="chatPersonaLabel">シドニーの同僚</span>）</h2>
               <p class="text-[11px] text-stone-500">相手に合わせて音声アクセント＆言い換え提案が切り替わります</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <button type="button" id="chatAutoSpeakBtn" onclick="toggleChatAutoSpeak()" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border transition-colors" title="AIの返答を自動で読み上げ">🔊 自動ON</button>
-              <button type="button" onclick="resetChat()" class="text-[11px] font-bold text-stone-400 hover:text-eucalyptus">リセット</button>
+              <button type="button" id="chatAutoSpeakBtn" onclick="toggleChatAutoSpeak()" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border transition-colors whitespace-nowrap" title="AIの返答を自動で読み上げ">🔊 自動ON</button>
+              <button type="button" onclick="resetChat()" class="text-[11px] font-bold text-stone-400 hover:text-eucalyptus whitespace-nowrap">リセット</button>
             </div>
+          </div>
+
+          <!-- Persona / Accent Selector -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" onclick="setChatPersona('au')" data-chat-persona="au" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 border transition-colors">🇦🇺 豪州（シドニー）</button>
+            <button type="button" onclick="setChatPersona('uk')" data-chat-persona="uk" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 border transition-colors">🇬🇧 イギリス</button>
+            <button type="button" onclick="setChatPersona('neutral')" data-chat-persona="neutral" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 border transition-colors">🌐 標準（癖なし）</button>
+          </div>
+
+          <!-- Messages -->
+          <div id="chatMessages" class="flex-1 overflow-y-auto space-y-3 py-2 max-h-[340px] pr-1"></div>
+
+          <!-- Starter Chips -->
+          <div id="chatStarterChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pt-1"></div>
+
+          <!-- Input -->
+          <div class="flex items-center gap-2 pt-2 border-t border-stone-100">
+            <input id="chatInput" type="text" onkeydown="if(event.key==='Enter') sendChatMessage()" placeholder="英語で返信してみよう…" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-full bg-sand border border-stone-200/80 text-xs focus:outline-none focus:border-eucalyptus" />
+            <button type="button" onclick="sendChatMessage()" class="px-4 py-2.5 rounded-full bg-eucalyptus text-white text-xs font-extrabold hover:bg-eucalyptus-light shrink-0 shadow-sm">送信</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: MY KARTE (MANUAL) -->
+      <section id="tab-manual" class="hidden space-y-4">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-extrabold text-slateink">📘 マイカルテ（あなたの発音・癖ノート）</h2>
+            <p class="text-[11px] text-stone-500">AI診断の結果とつまずいた単語が自動で蓄積されます</p>
+          </div>
+
+          <!-- 4-Axis Averages -->
+          <div id="manualAxisGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+
+          <!-- Goal Gradient -->
+          <div class="p-3 rounded-2xl bg-sand/60 border border-stone-200/60 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-extrabold">
+              <span id="nextBadgeLabel" class="text-slateink">🎯 次のバッジまであと…</span>
+              <span id="nextBadgePct" class="text-eucalyptus tabular-nums">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white overflow-hidden">
+              <div id="nextBadgeFill" class="h-full bg-eucalyptus rounded-full transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Badges -->
+          <div id="manualBadges" class="grid grid-cols-3 gap-2"></div>
+
+          <!-- Habits Log -->
+          <div class="space-y-2 pt-2 border-t border-stone-100">
+            <h3 class="text-xs font-extrabold text-slateink">🧠 最近のコーチング記録（癖・改善点）</h3>
+            <div id="manualHabitsList" class="space-y-2"></div>
+          </div>
+
+          <!-- Missed Words -->
+          <div class="space-y-2 pt-2 border-t border-stone-100">
+            <h3 class="text-xs font-extrabold text-slateink">🔤 つまずいた単語（タップで再生 / AI会話へ）</h3>
+            <div id="manualMissedWords" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Reminder -->
+          <div class="pt-2 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-slateink cursor-pointer">
+              <input id="reminderEnabled" type="checkbox" onchange="saveReminderSetting()" class="w-4 h-4 accent-eucalyptus" />
+              ⏰ 毎日の学習リマインダー
+            </label>
+            <input id="reminderTime" type="time" onchange="saveReminderSetting()" class="px-2.5 py-1 rounded-xl bg-sand border border-stone-200 text-xs font-bold" />
           </div>
         </div>
       </section>
@@ -566,19 +633,19 @@
     <!-- Bottom Navigation -->
     <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-stone-200/80 pb-[env(safe-area-inset-bottom)]">
       <div class="max-w-3xl mx-auto grid grid-cols-5 h-16">
-        <button type="button" onclick="switchTab('home')" data-nav-btn="home" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold transition-colors">
+        <button type="button" onclick="switchTab('home')" data-nav-btn="home" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold transition-colors whitespace-nowrap">
           <span class="text-lg">🏠</span><span>ホーム</span>
         </button>
-        <button type="button" onclick="switchTab('shadowing')" data-nav-btn="shadowing" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold transition-colors">
+        <button type="button" onclick="switchTab('shadowing')" data-nav-btn="shadowing" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold transition-colors whitespace-nowrap">
           <span class="text-lg">🎙</span><span>今日の1トレ</span>
         </button>
-        <button type="button" onclick="switchTab('phrases')" data-nav-btn="phrases" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold transition-colors">
+        <button type="button" onclick="switchTab('phrases')" data-nav-btn="phrases" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold transition-colors whitespace-nowrap">
           <span class="text-lg">📚</span><span>フレーズ</span>
         </button>
-        <button type="button" onclick="switchTab('chat')" data-nav-btn="chat" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold transition-colors">
+        <button type="button" onclick="switchTab('chat')" data-nav-btn="chat" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold transition-colors whitespace-nowrap">
           <span class="text-lg">💬</span><span>AI会話</span>
         </button>
-        <button type="button" onclick="switchTab('manual')" data-nav-btn="manual" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold transition-colors">
+        <button type="button" onclick="switchTab('manual')" data-nav-btn="manual" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold transition-colors whitespace-nowrap">
           <span class="text-lg">📘</span><span>マイカルテ</span>
         </button>
       </div>
@@ -680,11 +747,7 @@
     const STORAGE_KEY = 'ozspeak_studio_v355_state';
 
     // --- 270 COMPLETELY UNIQUE PHRASES (90 DAYS x 3 SCOPES, PHASE-PROGRESSIVE) ---
-    // Phase 1 (Day 1–30): Daily Operations & Project Foundations
-    // Phase 2 (Day 31–60): Negotiation, Persuasion & Cross-Team Alignment
-    // Phase 3 (Day 61–90): Strategy, Leadership & Aussie Executive Fluency
     const GLOBAL_TOPICS = [
-      // Phase 1: Day 1–30
       { t: 'the release timeline', jp: 'リリース時期' }, { t: 'budget allocation', jp: '予算配分' },
       { t: 'customer onboarding', jp: '顧客オンボーディング' }, { t: 'quarterly targets', jp: '四半期目標' },
       { t: 'security compliance', jp: 'セキュリティ準拠' }, { t: 'scope creep', jp: 'スコープ肥大化' },
@@ -700,7 +763,6 @@
       { t: 'partner enablement', jp: 'パートナー支援' }, { t: 'incident response', jp: '障害対応' },
       { t: 'roadmap trade-offs', jp: 'ロードマップの取捨選択' }, { t: 'success metrics', jp: '成功指標' },
       { t: 'change management', jp: '変更管理' }, { t: 'executive summary', jp: '役員向けサマリー' },
-      // Phase 2: Day 31–60
       { t: 'contract terms', jp: '契約条件' }, { t: 'service level agreements', jp: 'SLA基準' },
       { t: 'discount tiers', jp: '割引ティア設計' }, { t: 'renewal negotiations', jp: '更新交渉' },
       { t: 'delivery dependencies', jp: '納品上の依存関係' }, { t: 'escalation pathways', jp: 'エスカレーション経路' },
@@ -716,7 +778,6 @@
       { t: 'onboarding playbooks', jp: 'オンボーディング手順書' }, { t: 'training workshops', jp: '社内研修ワークショップ' },
       { t: 'KPI recalibration', jp: 'KPIの再調整' }, { t: 'forecast variance', jp: '予測との乖離' },
       { t: 'contingency buffers', jp: '予備日程の確保' }, { t: 'post-mortem findings', jp: '振り返り会の知見' },
-      // Phase 3: Day 61–90
       { t: 'APAC expansion', jp: 'APAC市場への拡大' }, { t: 'market entry timing', jp: '市場参入のタイミング' },
       { t: 'board reporting', jp: '取締役会向け報告' }, { t: 'investor messaging', jp: '投資家向けメッセージ' },
       { t: 'annual operating plans', jp: '年間事業計画' }, { t: 'long-term moat', jp: '長期的な競争優位' },
@@ -884,7 +945,6 @@
     let isRecording = false;
     let mediaRecorder = null;
     let audioChunks = [];
-    let recognition = null;
     let liveTranscript = '';
     let isPlayingAllToday = false;
     let isPlayingFavs = false;
@@ -947,7 +1007,6 @@
           state = { ...state, ...JSON.parse(currentRaw) };
           return;
         }
-        // Scan all localStorage keys containing "ozspeak" to rescue older versions
         let bestCandidate = null;
         let bestScore = -1;
         let bestKey = '';
@@ -1424,13 +1483,11 @@
       const favBtn = document.getElementById('currentFavBtn');
       if (favBtn) favBtn.textContent = isFav ? '★' : '☆';
 
-      // Lesson 1/2/3 pills
       const dayLessons = LESSONS.filter(x => x.day === l.day);
       document.getElementById('lessonInDayPills').innerHTML = dayLessons.map(item => `
         <button type="button" onclick="openLesson('${item.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${item.id === l.id ? 'bg-eucalyptus text-white' : 'bg-sand text-stone-500'}">L${item.lessonIdx}</button>
       `).join('');
 
-      // Mode UI
       const isComp = state.practiceMode === 'comp';
       document.getElementById('modeShadowBtn').className = `px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-colors ${!isComp ? 'bg-white text-eucalyptus shadow-sm' : 'text-stone-500'}`;
       document.getElementById('modeCompBtn').className = `px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-colors ${isComp ? 'bg-white text-eucalyptus shadow-sm' : 'text-stone-500'}`;
@@ -1497,7 +1554,6 @@
           if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
             throw Object.assign(new Error('getUserMedia unsupported'), { name: 'NotSupportedError' });
           }
-          // Android (Pixel / Chrome) でマイク競合を防ぐため MediaRecorder 1本のみで録音
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
           const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', ''];
           let chosenMime = '';
@@ -1560,7 +1616,6 @@
       const clean = (s) => (s || '').toLowerCase().replace(/[^a-z0-9'\s]/g, '').split(/\s+/).filter(Boolean);
       const targetWords = (l.en || '').split(/\s+/).filter(Boolean);
 
-      // Gemini Multimodal 4-Axis Evaluation + High-Precision Transcript (1 call)
       let geminiResult = null;
       let geminiErrorNote = state.geminiKey ? '' : 'Gemini APIキー未設定のためローカル推定';
       if (state.geminiKey && (audioBase64 || clean(transcript).length > 0)) {
@@ -1671,7 +1726,6 @@
       if (state.coachLogs.length > 10) state.coachLogs.length = 10;
       saveState();
 
-      // Linking pairs detector
       const links = [];
       for (let i = 0; i < targetWords.length - 1; i++) {
         const a = targetWords[i].replace(/[^a-zA-Z]/g, '');
@@ -1847,7 +1901,7 @@
       if (!btn) return;
       const on = state.chatAutoSpeak !== false;
       btn.textContent = on ? '🔊 自動ON' : '🔇 自動OFF';
-      btn.className = `px-2.5 py-1 rounded-full text-[10px] font-extrabold border transition-colors ${on ? 'bg-eucalyptus-soft text-eucalyptus border-eucalyptus/30' : 'bg-sand text-stone-400 border-stone-200'}`;
+      btn.className = `px-2.5 py-1 rounded-full text-[10px] font-extrabold border transition-colors whitespace-nowrap ${on ? 'bg-eucalyptus-soft text-eucalyptus border-eucalyptus/30' : 'bg-sand text-stone-400 border-stone-200'}`;
     }
     function toggleChatAutoSpeak() {
       state.chatAutoSpeak = !(state.chatAutoSpeak !== false);
@@ -1941,15 +1995,6 @@
       renderChat();
       if (state.chatAutoSpeak !== false) speakChatMessage(0);
     }
-    function resetChat() {
-      const p = getActiveChatPersona();
-      chatHistory = [{ role: 'ai', text: p.resetText, tip: p.greetingTip }];
-      renderChat();
-    }
-    function resetChat() {
-      chatHistory = [{ role: 'ai', text: 'G’day! Ready to kick off our quick sync on the project?', tip: 'まずは短く挨拶して始めましょう。' }];
-      renderChat();
-    }
 
     // --- MY KARTE ---
     function renderManual() {
@@ -1985,7 +2030,6 @@
         </div>
       `).join('');
 
-      // Goal Gradient Progress
       const nextGoal = [
         { target: 1, cur: done, label: '「Flat White Beginner」まであと', unit: '回' },
         { target: 10, cur: mastered, label: '「Bondi Regular」まであと', unit: '個' },
@@ -2186,7 +2230,6 @@
       guideCardEl.addEventListener('touchmove', (e) => {
         if (!isGuideDragging || !e.touches || !e.touches.length) return;
         let dx = e.touches[0].clientX - guideTouchStartX;
-        // Edge resistance on first/last slide (rubber-band feel)
         if ((guideStep === 0 && dx > 0) || (guideStep === GUIDE_STEPS.length - 1 && dx < 0)) {
           dx = dx * 0.28;
         }
@@ -2348,7 +2391,6 @@
         fbAuth = getAuth(fbApp);
         fbDb = getFirestore(fbApp);
 
-        // Handle redirect result if returning from signInWithRedirect
         try {
           const redir = await getRedirectResult(fbAuth);
           if (redir && redir.user) {
@@ -2367,7 +2409,6 @@
           }
         } catch (e) {}
 
-        // Authenticate anonymously only if not already signed in
         if (!fbAuth.currentUser) {
           if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             await signInWithCustomToken(fbAuth, __initial_auth_token);
@@ -2398,7 +2439,6 @@
           }
         });
 
-        // Wrap saveState to also push updates to Firestore
         const origSave = window.saveState;
         if (typeof origSave === 'function') {
           window.saveState = function() {
