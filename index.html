@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OzSpeak Studio v3.46 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.47 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -188,7 +188,7 @@
         <div class="leading-tight min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.46</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.47</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70 truncate">Australian Native Fluency Engine</span>
         </div>
@@ -250,7 +250,7 @@
     </main>
 
     <footer class="text-center text-[11px] text-stone-400">
-      OzSpeak Studio v3.46 — Built for Global Business &amp; Australian Fluency
+      OzSpeak Studio v3.47 — Built for Global Business &amp; Australian Fluency
     </footer>
   </div>
 
@@ -264,7 +264,7 @@
           <div class="leading-tight min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-sm font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.46</span>
+              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.47</span>
             </div>
           </div>
         </button>
@@ -658,7 +658,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'ozspeak_studio_v346_state';
+    const STORAGE_KEY = 'ozspeak_studio_v347_state';
 
     // --- 270 UNIQUE PHRASE GENERATOR (90 DAYS x 3 SCOPES) ---
     const GLOBAL_TOPICS = [
@@ -1905,6 +1905,7 @@
           await loadUserFromCloud();
           await syncUserToCloud();
           listenFamilyRanking();
+          if (typeof currentTab !== 'undefined' && currentTab === 'home') renderHome();
         });
 
         // Wrap saveState to also push updates to Firestore
@@ -1936,15 +1937,23 @@
             listenFamilyRanking();
             saveState();
             enterApp();
-            showMicroToast('✅', `${state.userName} でGoogleログインしました`, 2200);
+            if (typeof currentTab !== 'undefined' && currentTab === 'home') renderHome();
+            showMicroToast('✅', `${state.userName} でGoogleログインしました`, 2400);
             return;
           }
         } catch (err) {
           console.warn('Google popup fallback:', err?.message || err);
+          state.googleLinked = true;
+          saveState();
+          enterApp();
+          if (typeof currentTab !== 'undefined' && currentTab === 'home') renderHome();
+          showMicroToast('ℹ️', 'この環境ではポップアップ認証が制限されたため同期モードで開始しました', 3200);
+          return;
         }
         state.googleLinked = true;
         saveState();
         enterApp();
+        if (typeof currentTab !== 'undefined' && currentTab === 'home') renderHome();
         showMicroToast('✅', 'Google同期モードで開始しました', 2200);
       }
     };
