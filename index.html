@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OzSpeak Studio v3.48 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.52 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -188,7 +188,7 @@
         <div class="leading-tight min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.48</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.52</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70 truncate">Australian Native Fluency Engine</span>
         </div>
@@ -250,7 +250,7 @@
     </main>
 
     <footer class="text-center text-[11px] text-stone-400">
-      OzSpeak Studio v3.48 — Built for Global Business &amp; Australian Fluency
+      OzSpeak Studio v3.52 — Built for Global Business &amp; Australian Fluency
     </footer>
   </div>
 
@@ -264,7 +264,7 @@
           <div class="leading-tight min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-sm font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.48</span>
+              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.52</span>
             </div>
           </div>
         </button>
@@ -658,7 +658,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'ozspeak_studio_v348_state';
+    const STORAGE_KEY = 'ozspeak_studio_v352_state';
 
     // --- 270 UNIQUE PHRASE GENERATOR (90 DAYS x 3 SCOPES) ---
     const GLOBAL_TOPICS = [
@@ -710,7 +710,6 @@
       const gFrame = GLOBAL_FRAMES[(day - 1) % GLOBAL_FRAMES.length];
       const uFrame = UKAU_FRAMES[(day - 1) % UKAU_FRAMES.length];
       const aFrame = AU_TEMPLATES[(day - 1) % AU_TEMPLATES.length];
-      // Ensure balanced scene coverage in every phase
       const scenes = ['intro', 'adjust', 'wrap', 'casual'];
       LESSONS.push({
         id: `d${day}-1`, day, lessonIdx: 1, phase, scope: 'global',
@@ -781,7 +780,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ozspeak_studio_v351_state') || localStorage.getItem('ozspeak_studio_v348_state');
         if (raw) {
           state = { ...state, ...JSON.parse(raw) };
         }
@@ -1779,6 +1778,8 @@
       signInWithCustomToken,
       GoogleAuthProvider,
       signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
@@ -1790,7 +1791,18 @@
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCG13jXtVMIUpsPyNhuOHsOHy0l9XwGcto",
+      authDomain: "ozspeak-studio.firebaseapp.com",
+      databaseURL: "https://ozspeak-studio-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "ozspeak-studio",
+      storageBucket: "ozspeak-studio.firebasestorage.app",
+      messagingSenderId: "509179561329",
+      appId: "1:509179561329:web:ad306f2d0ec51c27e722d0",
+      measurementId: "G-Y5Q40LGTEL"
+    };
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'ozspeak-studio';
     let fbApp = null;
     let fbAuth = null;
     let fbDb = null;
@@ -1878,18 +1890,40 @@
     }
 
     async function initFirebase() {
-      if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
       try {
-        const firebaseConfig = JSON.parse(__firebase_config);
+        const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+          ? JSON.parse(__firebase_config)
+          : DEFAULT_FIREBASE_CONFIG;
         fbApp = initializeApp(firebaseConfig);
         fbAuth = getAuth(fbApp);
         fbDb = getFirestore(fbApp);
 
-        // Rule 3: Authenticate BEFORE any Firestore queries
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(fbAuth, __initial_auth_token);
-        } else {
-          await signInAnonymously(fbAuth);
+        // Handle redirect result if returning from signInWithRedirect
+        try {
+          const redir = await getRedirectResult(fbAuth);
+          if (redir && redir.user) {
+            fbUser = redir.user;
+            state.googleLinked = true;
+            state.userName = redir.user.displayName || state.userName || 'ゲスト';
+            state.userPhotoURL = redir.user.photoURL || '';
+            state.activeMemberId = redir.user.uid;
+            updateHeaderIdentity();
+            await loadUserFromCloud();
+            await syncUserToCloud();
+            listenFamilyRanking();
+            saveState();
+            enterApp();
+            showMicroToast('✅', `${state.userName} でGoogleログインしました`, 2500);
+          }
+        } catch (e) {}
+
+        // Authenticate anonymously only if not already signed in
+        if (!fbAuth.currentUser) {
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(fbAuth, __initial_auth_token);
+          } else {
+            await signInAnonymously(fbAuth);
+          }
         }
 
         onAuthStateChanged(fbAuth, async (user) => {
@@ -1928,6 +1962,13 @@
           showMicroToast('⚠️', 'Firebase設定が見つからないためGoogle認証を開始できません', 3200);
           return;
         }
+        const inIframe = (() => {
+          try { return window.self !== window.top; } catch (e) { return true; }
+        })();
+        if (inIframe) {
+          showMicroToast('ℹ️', 'プレビュー環境ではGoogleログイン画面が開けないため、GitHub Pagesでお試しください', 3600);
+          return;
+        }
         try {
           const provider = new GoogleAuthProvider();
           provider.setCustomParameters({ prompt: 'select_account' });
@@ -1947,11 +1988,19 @@
           showMicroToast('✅', `${state.userName} でGoogleログインしました`, 2500);
         } catch (err) {
           const code = err?.code || 'unknown';
-          console.error('Google signInWithPopup error:', code, err?.message || err);
-          if (code === 'auth/popup-closed-by-user') {
+          console.warn('Google signInWithPopup error:', code, err?.message || err);
+          if (code === 'auth/popup-blocked') {
+            showMicroToast('🔄', 'ポップアップが制限されたため、通常ログイン画面へ切り替えます…', 2500);
+            try {
+              const redirectProvider = new GoogleAuthProvider();
+              redirectProvider.setCustomParameters({ prompt: 'select_account' });
+              await signInWithRedirect(fbAuth, redirectProvider);
+            } catch (redirErr) {
+              console.warn('Google signInWithRedirect error:', redirErr?.code, redirErr?.message || redirErr);
+              showMicroToast('⚠️', `ログイン画面を開けませんでした (${redirErr?.code || 'unknown'})`, 3500);
+            }
+          } else if (code === 'auth/popup-closed-by-user') {
             showMicroToast('ℹ️', 'Googleログインの画面が閉じられました', 2600);
-          } else if (code === 'auth/popup-blocked') {
-            showMicroToast('⚠️', 'ポップアップがブロックされました。ブラウザ設定で許可してください', 3500);
           } else if (code === 'auth/unauthorized-domain') {
             showMicroToast('⚠️', 'このドメインはFirebaseの承認済みドメインに未登録です', 3800);
           } else {
@@ -1960,3 +2009,8 @@
         }
       }
     };
+
+    initFirebase();
+  </script>
+</body>
+</html>
