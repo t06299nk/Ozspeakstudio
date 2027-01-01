@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OzSpeak Studio v3.52 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.53 — Australian Native Fluency Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -188,7 +188,7 @@
         <div class="leading-tight min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.52</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.53</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70 truncate">Australian Native Fluency Engine</span>
         </div>
@@ -250,7 +250,7 @@
     </main>
 
     <footer class="text-center text-[11px] text-stone-400">
-      OzSpeak Studio v3.52 — Built for Global Business &amp; Australian Fluency
+      OzSpeak Studio v3.53 — Built for Global Business &amp; Australian Fluency
     </footer>
   </div>
 
@@ -264,7 +264,7 @@
           <div class="leading-tight min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-sm font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.52</span>
+              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.53</span>
             </div>
           </div>
         </button>
@@ -584,6 +584,16 @@
         <button type="button" onclick="closeProfileModal()" class="w-8 h-8 rounded-full bg-sand text-sm font-bold">✕</button>
       </div>
 
+      <!-- Nickname / Personalization -->
+      <div class="space-y-1.5">
+        <label for="nicknameInput" class="text-xs font-extrabold text-slateink">✨ 呼び名（あだ名）</label>
+        <div class="flex gap-2">
+          <input id="nicknameInput" type="text" placeholder="例：直樹（空欄ならGoogle表示名）" class="flex-1 px-3 py-2 rounded-xl bg-sand border border-stone-200 text-xs focus:outline-none focus:border-eucalyptus" />
+          <button type="button" onclick="saveNickname()" class="px-3.5 py-2 rounded-xl bg-eucalyptus text-white text-xs font-extrabold shrink-0">保存</button>
+        </div>
+        <p class="text-[10px] text-stone-400">ホームの挨拶や完走時トーストで「〇〇さん」と呼びかけます。</p>
+      </div>
+
       <!-- Theme Switch -->
       <div class="space-y-1.5">
         <div class="text-xs font-extrabold text-slateink">テーマ設定</div>
@@ -658,7 +668,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'ozspeak_studio_v352_state';
+    const STORAGE_KEY = 'ozspeak_studio_v353_state';
 
     // --- 270 UNIQUE PHRASE GENERATOR (90 DAYS x 3 SCOPES) ---
     const GLOBAL_TOPICS = [
@@ -734,6 +744,7 @@
       soundOn: true,
       googleLinked: false,
       userName: 'ゲスト',
+      userNickname: '',
       userAvatar: '🐨',
       userPhotoURL: '',
       familyMembers: [
@@ -780,7 +791,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ozspeak_studio_v351_state') || localStorage.getItem('ozspeak_studio_v348_state');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ozspeak_studio_v352_state') || localStorage.getItem('ozspeak_studio_v351_state') || localStorage.getItem('ozspeak_studio_v348_state');
         if (raw) {
           state = { ...state, ...JSON.parse(raw) };
         }
@@ -790,6 +801,18 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
+    function getDisplayName() {
+      const nick = (state.userNickname || '').trim();
+      if (nick) return nick;
+      return (state.userName || 'ゲスト').trim() || 'ゲスト';
+    }
+    function formatCallName(name) {
+      const n = (name || '').trim();
+      if (!n || n === 'ゲスト') return '';
+      if (/(さん|くん|ちゃん|様|先生|パパ|ママ|父|母)$/.test(n)) return n;
+      return `${n}さん`;
+    }
+
     function renderAvatarInner(avatar, photoURL, sizeClass = 'w-6 h-6') {
       if (photoURL && /^https?:\/\//i.test(photoURL)) {
         return `<img src="${escapeHtml(photoURL)}" alt="" class="${sizeClass} rounded-full object-cover" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentNode.textContent='${escapeHtml(avatar || '🐨')}';" />`;
@@ -797,7 +820,7 @@
       return escapeHtml(avatar || '🐨');
     }
     function updateHeaderIdentity() {
-      safeSetText('headerUserName', state.userName || 'ゲスト');
+      safeSetText('headerUserName', getDisplayName());
       const avEl = document.getElementById('headerAvatar');
       if (avEl) avEl.innerHTML = renderAvatarInner(state.userAvatar, state.userPhotoURL, 'w-5 h-5');
     }
@@ -938,7 +961,9 @@
         void ring.offsetWidth;
         ring.classList.add('animate-ring-pop');
       }
-      showMicroToast('🎆', `${msg} +${xp} XP`, 2600);
+      const callName = formatCallName(getDisplayName());
+      const prefix = callName ? `${callName}、` : '';
+      showMicroToast('🎆', `${prefix}${msg} +${xp} XP`, 2600);
     }
 
     // --- NAVIGATION & AUTH ---
@@ -991,9 +1016,11 @@
     // --- HOME RENDER ---
     function renderHome() {
       const h = new Date().getHours();
+      const callName = formatCallName(getDisplayName());
+      const nameTag = callName ? `, ${callName}` : '';
       const greet = h < 11
-        ? 'G’day! ☕ 朝のフラットホワイト感覚で1レッスンどう？'
-        : (h < 18 ? 'Good arvo! 午後のひと息に5分だけ' : 'Evening! おやすみ前に耳だけ1フレーズ');
+        ? `G’day${nameTag}! ☕ 朝のフラットホワイト感覚で1レッスンどう？`
+        : (h < 18 ? `Good arvo${nameTag}! 午後のひと息に5分だけ` : `Evening${nameTag}! おやすみ前に耳だけ1フレーズ`);
       safeSetText('greetingBanner', greet);
       safeSetText('homeDayNum', state.currentDay);
       safeSetText('homeXp', state.xp || 0);
@@ -1061,7 +1088,7 @@
       const active = members.find(m => m.id === state.activeMemberId);
       if (active) {
         active.xp = state.xp || 0;
-        if (state.userName) active.name = state.userName;
+        active.name = getDisplayName();
         if (state.userPhotoURL) active.photoURL = state.userPhotoURL;
       }
       members.sort((a, b) => (b.xp || 0) - (a.xp || 0));
@@ -1672,11 +1699,23 @@
 
     // --- PROFILE & FAMILY ---
     function openProfileModal() {
+      const nickEl = document.getElementById('nicknameInput');
+      if (nickEl) nickEl.value = state.userNickname || '';
       document.getElementById('soundToggle').checked = state.soundOn;
       document.getElementById('geminiKeyInput').value = state.geminiKey || '';
       document.getElementById('shareKeyCheckbox').checked = Boolean(state.shareKey);
       renderFamilyMembers();
       document.getElementById('profileModal').classList.remove('hidden');
+    }
+    function saveNickname() {
+      const nickEl = document.getElementById('nicknameInput');
+      if (!nickEl) return;
+      state.userNickname = (nickEl.value || '').trim();
+      saveState();
+      updateHeaderIdentity();
+      if (currentTab === 'home') renderHome();
+      const callName = formatCallName(getDisplayName());
+      showMicroToast('✨', callName ? `「${callName}」で呼びかけます！` : 'Google表示名に戻しました', 2000);
     }
     function closeProfileModal() {
       document.getElementById('profileModal').classList.add('hidden');
@@ -1815,6 +1854,7 @@
         const userRef = doc(fbDb, 'artifacts', appId, 'users', fbUser.uid, 'ozspeak', 'state');
         await setDoc(userRef, {
           userName: state.userName,
+          userNickname: state.userNickname || '',
           userAvatar: state.userAvatar,
           userPhotoURL: state.userPhotoURL || '',
           xp: state.xp || 0,
@@ -1829,7 +1869,7 @@
         const famRef = doc(fbDb, 'artifacts', appId, 'public', 'data', 'ozspeak_family', fbUser.uid);
         await setDoc(famRef, {
           id: fbUser.uid,
-          name: state.userName,
+          name: getDisplayName(),
           avatar: state.userAvatar,
           photoURL: state.userPhotoURL || '',
           xp: state.xp || 0,
@@ -1876,6 +1916,7 @@
         const snap = await getDoc(userRef);
         if (snap.exists()) {
           const cloud = snap.data();
+          if (cloud.userNickname && !state.userNickname) state.userNickname = cloud.userNickname;
           if ((cloud.xp || 0) >= (state.xp || 0)) {
             state.xp = cloud.xp || state.xp;
             state.streak = cloud.streak || state.streak;
