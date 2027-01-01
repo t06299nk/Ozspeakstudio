@@ -1507,38 +1507,42 @@
         liveTranscript = '';
         audioChunks = [];
         try {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            throw Object.assign(new Error('getUserMedia unsupported'), { name: 'NotSupportedError' });
+          }
+          // Android (Pixel / Chrome) でマイク競合を防ぐため MediaRecorder 1本のみで録音
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          mediaRecorder = new MediaRecorder(stream);
+          const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', ''];
+          let chosenMime = '';
+          if (typeof MediaRecorder !== 'undefined' && typeof MediaRecorder.isTypeSupported === 'function') {
+            chosenMime = candidates.find(t => !t || MediaRecorder.isTypeSupported(t)) || '';
+          }
+          mediaRecorder = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime }) : new MediaRecorder(stream);
           mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
           mediaRecorder.start();
 
-          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-          if (SR) {
-            recognition = new SR();
-            recognition.lang = 'en-AU';
-            recognition.interimResults = true;
-            recognition.continuous = true;
-            recognition.onresult = (ev) => {
-              let t = '';
-              for (let i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript + ' ';
-              liveTranscript = t.trim();
-            };
-            try { recognition.start(); } catch (e) {}
-          }
           isRecording = true;
           btn.classList.add('animate-wave');
           btn.textContent = '⏹ 停止して診断する';
           status.textContent = '🔴 録音中… お手本に続けて発話してください';
         } catch (err) {
-          showMicroToast('⚠️', 'マイク許可が必要です');
-          status.textContent = 'マイクへのアクセスが許可されていません';
+          const errName = err?.name || 'Error';
+          const reasonMap = {
+            NotAllowedError: 'マイク許可がブロックされています（ブラウザ設定 → 権限 → マイクを許可）',
+            NotFoundError: 'マイクが見つかりません',
+            NotReadableError: '他のアプリがマイクを使用中です',
+            SecurityError: 'HTTPS環境で開く必要があります',
+            NotSupportedError: 'このブラウザは録音に未対応です'
+          };
+          const msg = reasonMap[errName] || `マイク起動エラー (${errName})`;
+          showMicroToast('⚠️', msg, 3600);
+          status.textContent = `⚠️ ${msg}`;
         }
       } else {
         isRecording = false;
         btn.classList.remove('animate-wave');
         btn.textContent = '🎙 録音して生音声AIコーチ診断';
-        status.textContent = '🧠 AIコーチが生音声の4軸を分析中…';
-        try { if (recognition) recognition.stop(); } catch (e) {}
+        status.textContent = '🧠 AIコーチが生音声の文字起こし＆4軸を分析中…';
 
         let audioBase64 = '';
         let mimeType = 'audio/webm';
@@ -1568,7 +1572,55 @@
 
       const clean = (s) => (s || '').toLowerCase().replace(/[^a-z0-9'\s]/g, '').split(/\s+/).filter(Boolean);
       const targetWords = (l.en || '').split(/\s+/).filter(Boolean);
-      const spokenWords = clean(transcript);
+
+      // Gemini Multimodal 4-Axis Evaluation + High-Precision Transcript (1 call)
+      let geminiResult = null;
+      let geminiErrorNote = state.geminiKey ? '' : 'Gemini APIキー未設定のためローカル推定';
+      if (state.geminiKey && (audioBase64 || clean(transcript).length > 0)) {
+        try {
+          const prevLog = (state.coachLogs || []).slice(0, 2).map(x => `Day${x.day}(${x.score}点): ${x.habit}`).join(' / ') || '初回診断';
+          const prompt = `あなたはシドニー在住で、日本人ビジネスパーソンの指導経験が豊富なプロ英語発音・コミュニケーションコーチです。
+まず添付された音声を正確に英語で文字起こし（"transcript"）したうえで、ただの文字起こし採点ではなく以下の観点で具体的かつ正直に（一言だけ・無音なら厳しめに低得点で）評価してください。
+- お手本フレーズ: "${l.en}"（対象地域: ${l.scope === 'au' ? 'オーストラリア限定' : (l.scope === 'ukau' ? '英豪寄り' : '世界共通')} / Day ${l.day}）
+- 過去の学習傾向: ${prevLog}
+
+必ず次のJSONのみ（マークダウン不要）で返してください:
+{
+  "transcript": "実際に聞こえた英語の文字起こし（無音なら空文字）",
+  "intonation": 0-100,
+  "accent": 0-100,
+  "rhythm": 0-100,
+  "linking": 0-100,
+  "good": "今回の発話で具体的に良かった点（1文）",
+  "habit": "日本人学習者特有の癖や、今回の具体的な改善点・言い直しポイント（1〜2文）",
+  "nuance": "オーストラリア英語としての自然さ／英米との違い／日本人が陥りやすいニュアンス差（1〜2文）",
+  "next": "次の1回で試すべき具体的なアクション（1文）"
+}`;
+          const parts = [{ text: prompt }];
+          if (audioBase64) parts.push({ inlineData: { mimeType, data: audioBase64 } });
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts }] })
+          });
+          if (!res.ok) {
+            geminiErrorNote = `Gemini APIエラー (HTTP ${res.status}) のためローカル推定`;
+          } else {
+            const data = await res.json();
+            const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const jsonStr = rawText.replace(/```json|```/g, '').trim();
+            geminiResult = JSON.parse(jsonStr);
+            geminiErrorNote = '';
+          }
+        } catch (e) {
+          geminiErrorNote = 'Gemini API解析失敗のためローカル推定';
+        }
+      }
+
+      const finalTranscript = (geminiResult && typeof geminiResult.transcript === 'string' && geminiResult.transcript.trim())
+        ? geminiResult.transcript.trim()
+        : (transcript || '');
+      const spokenWords = clean(finalTranscript);
       const spokenSet = new Set(spokenWords);
       const hasTranscript = spokenWords.length > 0;
       let matched = 0;
@@ -1590,10 +1642,10 @@
       const strictBase = hasTranscript ? Math.round(ratio * 100) : 0;
       const missedPreview = missed.slice(0, 3).map(w => `「${w}」`).join('・');
       const localGood = !hasTranscript
-        ? '音声認識で発話が十分に拾えませんでした。'
+        ? (audioBase64 && !state.geminiKey ? '音声は録音できました！' : '音声認識で発話が十分に拾えませんでした。')
         : (ratio >= 0.8 ? `全${targetWords.length}語中${matched}語をしっかり発話できています！` : `${matched}語はクリアに聞き取れています。まずは語句を揃えてみましょう。`);
       const localHabit = !hasTranscript
-        ? '声量やマイクとの距離、または録音時間を少し長めにして再度お試しください。'
+        ? (audioBase64 && !state.geminiKey ? 'プロフィール設定から Gemini API キーを設定すると、生音声の文字起こしと4軸診断が有効になります。' : '声量やマイクとの距離、または録音時間を少し長めにして再度お試しください。')
         : (missed.length ? `今回は ${missedPreview} あたりが抜けたか、弱く流れて聞き取れませんでした。` : '単語のカバー率は良好です。次は豪州英語らしいリズムとリンキングを意識しましょう。');
       const localNext = missed.length
         ? `赤い単語（${missedPreview}）を0.75xで1回聞いて、文全体をもう1回だけ通して言ってみましょう。`
@@ -1604,8 +1656,8 @@
         accent: hasTranscript ? Math.max(10, Math.min(98, strictBase - 3)) : 0,
         rhythm: hasTranscript ? Math.max(10, Math.min(98, strictBase)) : 0,
         linking: hasTranscript ? Math.max(10, Math.min(98, strictBase - 5)) : 0,
-        source: 'local',
-        sourceNote: state.geminiKey ? '' : 'Gemini APIキー未設定のためローカル推定',
+        source: geminiResult ? 'gemini' : 'local',
+        sourceNote: geminiErrorNote,
         good: localGood,
         habit: localHabit,
         nuance: l.scope === 'au'
@@ -1615,47 +1667,8 @@
             : '🌐 世界共通のビジネス英語ですが、オージー相手には語尾を少し柔らかく落とすと馴染みます。'),
         next: localNext
       };
-
-      // Gemini Multimodal 4-Axis Evaluation (Pro Australian English Coach Persona)
-      if (state.geminiKey && (audioBase64 || hasTranscript)) {
-        try {
-          const prevLog = (state.coachLogs || []).slice(0, 2).map(x => `Day${x.day}(${x.score}点): ${x.habit}`).join(' / ') || '初回診断';
-          const prompt = `あなたはシドニー在住で、日本人ビジネスパーソンの指導経験が豊富なプロ英語発音・コミュニケーションコーチです。
-ただの文字起こし採点ではなく、以下の観点で具体的かつ正直に（一言だけ・無音なら厳しめに低得点で）評価してください。
-- お手本フレーズ: "${l.en}"（対象地域: ${l.scope === 'au' ? 'オーストラリア限定' : (l.scope === 'ukau' ? '英豪寄り' : '世界共通')} / Day ${l.day}）
-- 認識された文字起こし(補助): "${transcript || '(未認識)'}"
-- 過去の学習傾向: ${prevLog}
-
-必ず次の観点を含めて、すべて日本語のJSONのみ（マークダウン不要）で返してください:
-{
-  "intonation": 0-100,
-  "accent": 0-100,
-  "rhythm": 0-100,
-  "linking": 0-100,
-  "good": "今回の発話で具体的に良かった点（1文）",
-  "habit": "日本人学習者特有の癖や、今回の具体的な改善点・言い直しポイント（1〜2文）",
-  "nuance": "オーストラリア英語としての自然さ／英米との違い／日本人が陥りやすいニュアンス差（1〜2文）",
-  "next": "次の1回で試すべき具体的なアクション（1文）"
-}`;
-          const parts = [{ text: prompt }];
-          if (audioBase64) parts.push({ inlineData: { mimeType, data: audioBase64 } });
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts }] })
-          });
-          if (!res.ok) {
-            axis.sourceNote = `Gemini APIエラー (HTTP ${res.status}) のためローカル推定`;
-          } else {
-            const data = await res.json();
-            const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-            const jsonStr = rawText.replace(/```json|```/g, '').trim();
-            const parsed = JSON.parse(jsonStr);
-            axis = { ...axis, ...parsed, source: 'gemini', sourceNote: '' };
-          }
-        } catch (e) {
-          axis.sourceNote = 'Gemini API解析失敗のためローカル推定';
-        }
+      if (geminiResult) {
+        axis = { ...axis, ...geminiResult, source: 'gemini', sourceNote: '' };
       }
 
       const totalScore = Math.round((axis.intonation + axis.accent + axis.rhythm + axis.linking) / 4);
@@ -1687,10 +1700,10 @@
       resEl.innerHTML = `
         <div class="p-3.5 rounded-2xl bg-sand/60 border border-stone-200/70 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-slateink">📝 あなたの文字起こし（補助）</span>
+            <span class="text-xs font-extrabold text-slateink">📝 あなたの文字起こし${axis.source === 'gemini' ? '（AI高精度）' : '（補助）'}</span>
             <span class="text-xs font-extrabold text-eucalyptus">総合 ${totalScore}点</span>
           </div>
-          <p class="text-xs text-stone-500">${escapeHtml(transcript || '（音声のみ録音／文字起こし待機）')}</p>
+          <p class="text-xs text-stone-500">${escapeHtml(finalTranscript || (audioBase64 && !state.geminiKey ? '（音声は録音済み・Gemini APIキー設定で文字起こし）' : '（音声が聞き取れませんでした）'))}</p>
           <div class="flex flex-wrap gap-1 pt-1">${wordHtml}</div>
         </div>
 
