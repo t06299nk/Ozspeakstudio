@@ -134,6 +134,39 @@
       background-color: #1F1F20 !important;
     }
 
+    /* Tactile & Material-style micro-feedback */
+    button, summary, [role="button"] {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    button:active:not(:disabled), summary:active {
+      transform: scale(0.96);
+    }
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Smooth tab panel transition */
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-enter {
+      animation: tabFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Smooth Guide Carousel Track */
+    #guideTrack {
+      display: flex;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    #guideTrack.is-dragging {
+      transition: none !important;
+    }
+
     /* Motion & Micro-interactions */
     @keyframes harbourWave {
       0% { transform: scale(1); opacity: 0.55; }
@@ -174,7 +207,8 @@
       animation: floatUpFade 1.15s cubic-bezier(0.2, 0, 0, 1) forwards;
     }
     @media (prefers-reduced-motion: reduce) {
-      .animate-wave::after, .animate-breeze, .animate-ring-pop { animation: none !important; }
+      .animate-wave::after, .animate-breeze, .animate-ring-pop, .tab-enter { animation: none !important; }
+      #guideTrack, button, summary, [role="button"] { transition: none !important; }
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -651,12 +685,12 @@
     </div>
   </div>
 
-  <!-- 3-STEP GUIDE MODAL -->
+  <!-- 3-STEP GUIDE MODAL (SMOOTH CAROUSEL) -->
   <div id="guideModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-xl text-center">
-      <div class="text-3xl" id="guideEmoji">🎧</div>
-      <h3 class="text-base font-extrabold text-slateink" id="guideTitle">1. まずは耳で聞く</h3>
-      <p class="text-xs text-stone-500 leading-relaxed" id="guideDesc">オーストラリア英語（en-AU）のお手本を聞いて、リズムと音の繋がりを感じましょう。</p>
+    <div id="guideCard" class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-xl text-center select-none touch-pan-y overflow-hidden">
+      <div class="overflow-hidden -mx-5">
+        <div id="guideTrack"></div>
+      </div>
       <div class="flex items-center justify-center gap-1.5" id="guideDots"></div>
       <div class="flex gap-2 pt-1">
         <button type="button" onclick="closeGuideModal()" class="flex-1 py-2 rounded-full bg-sand text-xs font-bold">スキップ</button>
@@ -787,6 +821,9 @@
     let isPlayingAllToday = false;
     let isPlayingFavs = false;
     let guideStep = 0;
+    let guideTouchStartX = 0;
+    let guideTouchDeltaX = 0;
+    let isGuideDragging = false;
     let restoredFromLegacyKey = '';
 
     let chatHistory = [
@@ -1030,7 +1067,15 @@
       currentTab = tab;
       ['home', 'shadowing', 'phrases', 'chat', 'manual'].forEach(t => {
         const el = document.getElementById(`tab-${t}`);
-        if (el) el.classList.toggle('hidden', t !== tab);
+        if (el) {
+          const isCurrent = t === tab;
+          el.classList.toggle('hidden', !isCurrent);
+          if (isCurrent) {
+            el.classList.remove('tab-enter');
+            void el.offsetWidth;
+            el.classList.add('tab-enter');
+          }
+        }
       });
       document.querySelectorAll('[data-nav-btn]').forEach(btn => {
         const active = btn.getAttribute('data-nav-btn') === tab;
@@ -1811,36 +1856,96 @@
       }
     }
 
-    // --- GUIDE ---
+    // --- GUIDE (SMOOTH SLIDING CAROUSEL WITH FINGER-FOLLOWING DRAG) ---
     const GUIDE_STEPS = [
       { emoji: '🎧', title: '1. まずは耳で聞く', desc: 'オーストラリア英語（en-AU）のお手本を聞いて、リズムと音の繋がりを感じましょう。' },
       { emoji: '🎙', title: '2. 声に出して4軸診断', desc: '録音すると、AIコーチが抑揚・アクセント・リズム・リンキングを採点して癖を記録します。' },
       { emoji: '📘', title: '3. マイカルテで定着', desc: 'つまずいた単語は1タップでゆっくり再生＆そのままAI会話で使ってみましょう。' }
     ];
+    function buildGuideSlides() {
+      const track = document.getElementById('guideTrack');
+      if (!track || track.children.length === GUIDE_STEPS.length) return;
+      track.innerHTML = GUIDE_STEPS.map(s => `
+        <div class="w-full shrink-0 px-5 space-y-3">
+          <div class="text-4xl">${s.emoji}</div>
+          <h3 class="text-base font-extrabold text-slateink">${s.title}</h3>
+          <p class="text-xs text-stone-500 leading-relaxed">${s.desc}</p>
+        </div>
+      `).join('');
+    }
+    function updateGuideTransform(dragPx = 0) {
+      const track = document.getElementById('guideTrack');
+      if (!track) return;
+      track.style.transform = `translateX(calc(-${guideStep * 100}% + ${dragPx}px))`;
+    }
     function openGuideModal() {
       guideStep = 0;
+      buildGuideSlides();
       renderGuideStep();
       document.getElementById('guideModal').classList.remove('hidden');
     }
     function closeGuideModal() {
       document.getElementById('guideModal').classList.add('hidden');
     }
+    function goToGuideStep(idx) {
+      if (idx < 0 || idx >= GUIDE_STEPS.length) return;
+      guideStep = idx;
+      renderGuideStep();
+    }
     function renderGuideStep() {
-      const s = GUIDE_STEPS[guideStep];
-      safeSetText('guideEmoji', s.emoji);
-      safeSetText('guideTitle', s.title);
-      safeSetText('guideDesc', s.desc);
+      buildGuideSlides();
+      const track = document.getElementById('guideTrack');
+      if (track) track.classList.remove('is-dragging');
+      updateGuideTransform(0);
       safeSetText('guideNextBtn', guideStep === GUIDE_STEPS.length - 1 ? 'はじめる' : '次へ');
-      document.getElementById('guideDots').innerHTML = GUIDE_STEPS.map((_, i) => `<span class="w-2 h-2 rounded-full ${i === guideStep ? 'bg-eucalyptus' : 'bg-stone-200'}"></span>`).join('');
+      document.getElementById('guideDots').innerHTML = GUIDE_STEPS.map((_, i) => `<button type="button" onclick="goToGuideStep(${i})" aria-label="ステップ ${i + 1}" class="h-2 rounded-full transition-all duration-300 ${i === guideStep ? 'w-6 bg-eucalyptus' : 'w-2 bg-stone-200 hover:bg-stone-300'}"></button>`).join('');
     }
     function nextGuideStep() {
       if (guideStep < GUIDE_STEPS.length - 1) { guideStep++; renderGuideStep(); }
       else closeGuideModal();
     }
+    const guideCardEl = document.getElementById('guideCard');
+    if (guideCardEl) {
+      guideCardEl.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches.length) return;
+        isGuideDragging = true;
+        guideTouchStartX = e.touches[0].clientX;
+        guideTouchDeltaX = 0;
+        const track = document.getElementById('guideTrack');
+        if (track) track.classList.add('is-dragging');
+      }, { passive: true });
+      guideCardEl.addEventListener('touchmove', (e) => {
+        if (!isGuideDragging || !e.touches || !e.touches.length) return;
+        let dx = e.touches[0].clientX - guideTouchStartX;
+        // Edge resistance on first/last slide (rubber-band feel)
+        if ((guideStep === 0 && dx > 0) || (guideStep === GUIDE_STEPS.length - 1 && dx < 0)) {
+          dx = dx * 0.28;
+        }
+        guideTouchDeltaX = dx;
+        updateGuideTransform(dx);
+      }, { passive: true });
+      guideCardEl.addEventListener('touchend', () => {
+        if (!isGuideDragging) return;
+        isGuideDragging = false;
+        const track = document.getElementById('guideTrack');
+        if (track) track.classList.remove('is-dragging');
+        const threshold = 48;
+        if (guideTouchDeltaX < -threshold && guideStep < GUIDE_STEPS.length - 1) {
+          guideStep++;
+        } else if (guideTouchDeltaX > threshold && guideStep > 0) {
+          guideStep--;
+        }
+        guideTouchDeltaX = 0;
+        renderGuideStep();
+      }, { passive: true });
+    }
 
     // INIT
     loadState();
     applyTheme();
+    if (state.googleLinked) {
+      enterApp();
+    }
   </script>
 
   <!-- Firebase Auth & Firestore Sync Module -->
@@ -2016,7 +2121,12 @@
           await loadUserFromCloud();
           await syncUserToCloud();
           listenFamilyRanking();
-          if (typeof currentTab !== 'undefined' && currentTab === 'home') renderHome();
+          const landingEl = document.getElementById('landingScreen');
+          if (isGoogleUser && landingEl && !landingEl.classList.contains('hidden')) {
+            enterApp();
+          } else if (typeof currentTab !== 'undefined' && currentTab === 'home') {
+            renderHome();
+          }
         });
 
         // Wrap saveState to also push updates to Firestore
