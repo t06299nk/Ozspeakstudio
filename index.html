@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OzSpeak Studio v3.66 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.67 — Australian Native Fluency Engine</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#1E5E4F">
   <script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }</script>
@@ -272,7 +272,7 @@
         <div class="leading-tight min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.66</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.67</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70 truncate">Australian Native Fluency Engine</span>
         </div>
@@ -339,7 +339,7 @@
     </main>
 
     <footer class="text-center text-[11px] text-stone-400">
-      OzSpeak Studio v3.66 — Built for Global Business &amp; Australian Fluency
+      OzSpeak Studio v3.67 — Built for Global Business &amp; Australian Fluency
     </footer>
   </div>
 
@@ -352,7 +352,7 @@
           <div class="leading-tight min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-sm font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.66</span>
+              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.67</span>
             </div>
           </div>
         </button>
@@ -618,11 +618,23 @@
       <!-- TAB 5: MY KARTE -->
       <section id="tab-manual" class="hidden space-y-4">
         <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-3">
-          <div>
-            <h2 class="text-base font-extrabold text-slateink">📘 マイカルテ（成長と弱点ノート）</h2>
-            <p class="text-[11px] text-stone-500">生音声AI診断の平均スコアと、よくつまずく単語を自動集計します</p>
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-slateink">📘 マイカルテ（成長と弱点ノート）</h2>
+              <p class="text-[11px] text-stone-500">生音声AI診断の平均スコアと、よくつまずく単語を自動集計します</p>
+            </div>
+            <span class="text-[10px] font-bold text-stone-400 whitespace-nowrap">80+ 自然 / 60–79 あと一歩</span>
           </div>
-          <div id="manualAxisGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          <div id="manualAxisGrid" class="space-y-2.5"></div>
+          <details class="pt-1 border-t border-stone-100">
+            <summary class="text-[11px] font-extrabold text-eucalyptus cursor-pointer select-none">ⓘ 4つの評価基準とスコア目安を見る</summary>
+            <ul class="mt-2 space-y-1.5 text-[11px] text-stone-500 leading-relaxed">
+              <li><b>抑揚：</b>声の上下・感情の波。棒読みを避けて、大事な語だけ少し高く読むと見違えます。</li>
+              <li><b>アクセント：</b>単語内の強弱の位置。強く読む母音だけ「長く・大きく」発音します。</li>
+              <li><b>リズム：</b>強弱の拍と間の取り方。機能語（to / of / the）を小さく速く流すのがコツ。</li>
+              <li><b>リンキング：</b>単語と単語の音の繋がり。子音＋母音（check it など）を1語のように繋ぎます。</li>
+            </ul>
+          </details>
         </div>
 
         <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-3">
@@ -2736,12 +2748,35 @@
     function renderManual() {
       const hist = state.axisHistory || [];
       const avg = (key) => hist.length ? Math.round(hist.reduce((a, b) => a + (b[key] || 0), 0) / hist.length) : 0;
-      const metrics = [{ label: '抑揚', val: avg('intonation') }, { label: 'アクセント', val: avg('accent') }, { label: 'リズム', val: avg('rhythm') }, { label: 'リンキング', val: avg('linking') }];
-      document.getElementById('manualAxisGrid').innerHTML = metrics.map(m => `
-        <div class="p-3 rounded-2xl bg-eucalyptus-soft/60 border border-eucalyptus/20 text-center">
-          <div class="text-[11px] font-bold text-stone-500">${m.label}</div>
-          <div class="text-xl font-extrabold text-eucalyptus tabular-nums mt-0.5">${m.val ? m.val : '--'}</div>
-        </div>`).join('');
+      const metrics = [
+        { label: '抑揚', val: avg('intonation'), desc: '声の上下・感情の波', tip: '大事な語だけ少し高めに、文末はスッと下げるのがコツ' },
+        { label: 'アクセント', val: avg('accent'), desc: '単語内の強弱の位置', tip: '強く読む母音だけ「長く・大きく」発音してみよう' },
+        { label: 'リズム', val: avg('rhythm'), desc: '強弱の拍・間の取り方', tip: '機能語（to / of / the）を小さく速く流すのがコツ' },
+        { label: 'リンキング', val: avg('linking'), desc: '単語同士の音の繋がり', tip: '子音＋母音（check it等）を1語のように繋げてみよう' }
+      ];
+      const hasAnyScore = metrics.some(m => m.val > 0);
+      const minVal = hasAnyScore ? Math.min(...metrics.filter(m => m.val > 0).map(m => m.val)) : -1;
+      let focusMarked = false;
+      document.getElementById('manualAxisGrid').innerHTML = metrics.map(m => {
+        const isFocus = hasAnyScore && !focusMarked && m.val === minVal;
+        if (isFocus) focusMarked = true;
+        const barColor = m.val >= 80 ? 'bg-eucalyptus' : (m.val >= 60 ? 'bg-amber-500' : 'bg-red-400');
+        return `
+        <div class="p-3 rounded-2xl ${isFocus ? 'bg-amber-50/70 border-amber-200/80' : 'bg-eucalyptus-soft/50 border-eucalyptus/20'} border space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-xs font-extrabold text-slateink">${m.label}</span>
+              <span class="text-[10px] font-bold text-stone-500 truncate">${m.desc}</span>
+              ${isFocus ? `<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-amber-500 text-white shrink-0">🎯 次の重点</span>` : ''}
+            </div>
+            <span class="text-sm font-extrabold ${isFocus ? 'text-amber-700' : 'text-eucalyptus'} tabular-nums shrink-0">${m.val ? m.val : '--'}</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/80 overflow-hidden">
+            <div class="h-full ${m.val ? barColor : 'bg-stone-200'} rounded-full transition-all duration-300" style="width:${m.val ? Math.min(100, m.val) : 0}%"></div>
+          </div>
+          ${isFocus ? `<p class="text-[10px] font-bold text-amber-800">┗ コツ：${m.tip}</p>` : ''}
+        </div>`;
+      }).join('');
 
       const done = Object.keys(state.bestScores || {}).length;
       const mastered = LESSONS.filter(l => (state.bestScores[l.id] || 0) >= 80).length;
