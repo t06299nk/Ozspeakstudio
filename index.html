@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OzSpeak Studio v3.67 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.68 — Australian Native Fluency Engine</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#1E5E4F">
   <script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }</script>
@@ -272,7 +272,7 @@
         <div class="leading-tight min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.67</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.68</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70 truncate">Australian Native Fluency Engine</span>
         </div>
@@ -339,7 +339,7 @@
     </main>
 
     <footer class="text-center text-[11px] text-stone-400">
-      OzSpeak Studio v3.67 — Built for Global Business &amp; Australian Fluency
+      OzSpeak Studio v3.68 — Built for Global Business &amp; Australian Fluency
     </footer>
   </div>
 
@@ -352,7 +352,7 @@
           <div class="leading-tight min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-sm font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.67</span>
+              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.68</span>
             </div>
           </div>
         </button>
@@ -392,6 +392,8 @@
 
           <!-- ① 昨日のリベンジ1語（記録があるときだけ1行出現） -->
           <div id="homeRevengeRow" class="hidden"></div>
+
+          <div id="homeNextDayRow" class="hidden"></div>
 
           <div id="homeTodayLessons" class="space-y-2.5"></div>
 
@@ -1422,6 +1424,7 @@
       xp: 45,
       streak: 1,
       lastStudyDate: new Date().toISOString().slice(0, 10),
+      lastCompletedDayDate: '',
       activityDays: [new Date().toISOString().slice(0, 10)],
       bestScores: {},
       favorites: ['d1-1', 'd1-3'],
@@ -1584,9 +1587,34 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
+    // --- SMART DAY PROGRESSION ---
+    function getTodayIsoLocal() {
+      return new Date().toISOString().slice(0, 10);
+    }
+    function advanceDayIfNeeded() {
+      const todayIso = getTodayIsoLocal();
+      const todayLessons = LESSONS.filter(l => l.day === (state.currentDay || 1));
+      const doneCount = todayLessons.filter(l => (state.bestScores[l.id] || 0) >= 60).length;
+      if (doneCount === 3 && state.lastCompletedDayDate && state.lastCompletedDayDate < todayIso && (state.currentDay || 1) < 90) {
+        state.currentDay = Math.min(90, (state.currentDay || 1) + 1);
+        currentLessonId = `d${state.currentDay}-1`;
+        saveState();
+      }
+    }
+    function advanceToNextDay() {
+      if ((state.currentDay || 1) >= 90) {
+        showMicroToast('🎉', 'Day 90まで完走済みです！', 2000);
+        return;
+      }
+      state.currentDay = Math.min(90, (state.currentDay || 1) + 1);
+      currentLessonId = `d${state.currentDay}-1`;
+      triggerHaptic(12); playChime('micro');
+      saveState();
+      renderHome();
+      showMicroToast('✨', `Day ${state.currentDay} を開きました！`, 1800);
+    }
     function getDisplayName() {
-      const nick = (state.userNickname || '').trim();
-      return nick || (state.userName || 'ゲスト').trim() || 'ゲスト';
+      return (state.userNickname || '').trim() || state.userName || 'ゲスト';
     }
     function formatCallName(name) {
       const n = (name || '').trim();
@@ -1796,6 +1824,7 @@
     function enterApp() {
       document.getElementById('landingScreen').classList.add('hidden');
       document.getElementById('appScreen').classList.remove('hidden');
+      advanceDayIfNeeded();
       updateHeaderIdentity();
       safeSetText('headerStreak', `${state.streak || 1}日`);
       switchTab('home');
@@ -1879,107 +1908,144 @@
         }
       }
 
-      const scopeBadge = { global: '🌐 世界共通', ukau: '🇬🇧🇦🇺 英豪寄り', au: '🇦🇺 豪州限定' };
-      document.getElementById('homeTodayLessons').innerHTML = todayLessons.map(l => {
-        const sc = state.bestScores[l.id] || 0;
-        const done = sc >= 60;
-        return `
-          <button type="button" onclick="openLesson('${l.id}')" class="w-full text-left p-3.5 rounded-2xl bg-sand/60 hover:bg-eucalyptus-soft/70 border border-stone-200/70 transition-colors flex items-center justify-between gap-3">
-            <div class="min-w-0 space-y-0.5">
-              <div class="flex items-center gap-1.5">
-                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-white text-eucalyptus border border-eucalyptus/20">Lesson ${l.lessonIdx}</span>
-                <span class="text-[10px] font-bold text-stone-500">${scopeBadge[l.scope]}</span>
-              </div>
-              <p class="text-xs font-extrabold text-slateink truncate">${escapeHtml(l.en)}</p>
-              <p class="text-[11px] text-stone-500 truncate">${escapeHtml(l.jp)}</p>
-            </div>
-            <span class="text-xs font-extrabold shrink-0 ${done ? 'text-eucalyptus' : 'text-stone-400'}">${done ? `✓ ${sc}%` : '開始 →'}</span>
-          </button>`;
-      }).join('');
-
-      const days = [];
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date(); d.setDate(d.getDate() - i);
-        const iso = d.toISOString().slice(0, 10);
-        days.push({ wd: ['日', '月', '火', '水', '木', '金', '土'][d.getDay()], num: d.getDate(), active: (state.activityDays || []).includes(iso) });
-      }
-      safeSetText('weeklyActiveCount', `${days.filter(d => d.active).length} / 7 日`);
-      document.getElementById('weeklyCalendar').innerHTML = days.map(d => `
-        <div class="py-2 rounded-2xl border ${d.active ? 'bg-eucalyptus-soft border-eucalyptus/30 text-eucalyptus' : 'bg-sand/40 border-stone-200/60 text-stone-400'}">
-          <div class="text-[10px] font-bold">${d.wd}</div>
-          <div class="text-xs font-extrabold mt-0.5">${d.active ? '✓' : d.num}</div>
-        </div>`).join('');
-
-      const syncPill = document.getElementById('rankingSyncPill');
-      const syncText = document.getElementById('rankingSyncText');
-      if (syncPill && syncText) {
-        if (state.googleLinked) {
-          syncText.textContent = '同期中';
-          syncPill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-eucalyptus-soft border border-eucalyptus/25 text-[10px] font-extrabold text-eucalyptus whitespace-nowrap shrink-0';
+      const nextDayEl = document.getElementById('homeNextDayRow');
+      if (nextDayEl) {
+        if (doneCount === 3 && (state.currentDay || 1) < 90) {
+          nextDayEl.classList.remove('hidden');
+          nextDayEl.innerHTML = `<button type="button" onclick="advanceToNextDay()" class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-eucalyptus-soft border border-eucalyptus/30 text-eucalyptus text-xs font-extrabold hover:bg-eucalyptus hover:text-white transition-colors"><span>🎉 今日の3/3完走済み！</span><span>Day ${(state.currentDay || 1) + 1} へ進む →</span></button>`;
         } else {
-          syncText.textContent = '未連携';
-          syncPill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sand border border-stone-200/80 text-[10px] font-bold text-stone-500 hover:border-eucalyptus transition-colors whitespace-nowrap shrink-0';
+          nextDayEl.classList.add('hidden');
+          nextDayEl.innerHTML = '';
         }
       }
 
-      const members = [...(state.familyMembers || [])];
-      const active = members.find(m => m.id === state.activeMemberId);
-      if (active) { active.xp = state.xp || 0; active.name = getDisplayName(); if (state.userPhotoURL) active.photoURL = state.userPhotoURL; }
-      members.sort((a, b) => (b.xp || 0) - (a.xp || 0));
-      const miniGBadge = `<span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-white border border-stone-200 shadow-xs absolute -bottom-0.5 -right-1" title="Google連携済み"><svg class="w-2.5 h-2.5" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg></span>`;
-      document.getElementById('familyRankingList').innerHTML = members.map((m, i) => `
-        <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-sand/60 border border-stone-200/60">
-          <div class="flex items-center gap-2 text-xs font-extrabold text-slateink">
-            <span class="w-5 text-center">${i === 0 ? '🥇' : i === 1 ? '🥈' : '🥉'}</span>
-            <span class="relative inline-flex items-center justify-center w-6 h-6 text-base">${renderAvatarInner(m.avatar, m.photoURL, 'w-6 h-6')}${m.googleLinked || (state.googleLinked && m.id === state.activeMemberId) ? miniGBadge : ''}</span>
-            <span>${escapeHtml(m.name)}</span>
-          </div>
-          <span class="text-xs font-extrabold text-ochre tabular-nums">${m.xp || 0} XP</span>
-        </div>`).join('');
+      const scopeBadge = { global: '🌐 世界共通', ukau: '🇬🇧🇦🇺 英豪寄り', au: '🇦🇺 豪州限定' };
 
-      const phaseNames = [
-        { p: 1, title: 'Phase 1（Day 1–30）：瞬発力の基礎', desc: '前提共有・意見・締めの型を反射で出す' },
-        { p: 2, title: 'Phase 2（Day 31–60）：説得と調整', desc: '非制限which・譲歩・柔らかい反論を自在に' },
-        { p: 3, title: 'Phase 3（Day 61–90）：合意形成と現地感覚', desc: '英豪・オージー表現を交えて会議を主導' }
-      ];
-      document.getElementById('roadmapPhases').innerHTML = phaseNames.map(ph => {
-        const list = LESSONS.filter(l => l.phase === ph.p);
-        const mastered = list.filter(l => (state.bestScores[l.id] || 0) >= 80).length;
-        return `
-          <div class="p-3 rounded-2xl bg-sand/60 border border-stone-200/60 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-extrabold text-slateink">${ph.title}</div>
-              <span class="text-[11px] font-extrabold text-eucalyptus tabular-nums">${mastered}/${list.length}</span>
+      // Render today's 3 lessons
+      const todayEl = document.getElementById('homeTodayLessons');
+      if (todayEl) {
+        todayEl.innerHTML = todayLessons.map(item => {
+          const sc = state.bestScores[item.id] || 0;
+          const statusBadge = sc >= 80
+            ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ ${sc}%</span>`
+            : (sc >= 60 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">クリア ${sc}%</span>` : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sand text-stone-400">未挑戦</span>`);
+          return `
+            <div class="p-3 rounded-2xl bg-sand/60 border border-stone-200/70 flex items-center justify-between gap-2.5">
+              <button type="button" onclick="openLesson('${item.id}')" class="flex-1 min-w-0 text-left space-y-0.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[10px] font-extrabold text-eucalyptus">L${item.lessonIdx}</span>
+                  <span class="text-[10px] text-stone-500">${scopeBadge[item.scope] || '🌐 世界共通'}</span>
+                  ${statusBadge}
+                </div>
+                <p class="text-xs font-extrabold text-slateink truncate">${escapeHtml(item.en)}</p>
+                <p class="text-[11px] text-stone-500 truncate">${escapeHtml(item.jp)}</p>
+              </button>
+              <button type="button" onclick="speakLessonById('${item.id}', true)" class="w-9 h-9 rounded-full bg-white border border-stone-200 text-eucalyptus text-sm font-bold shrink-0 hover:bg-eucalyptus-soft" title="再生 (+1 XP)">🔊</button>
+            </div>`;
+        }).join('');
+      }
+
+      // Render weekly calendar
+      const calEl = document.getElementById('weeklyCalendar');
+      if (calEl) {
+        const dayNames = ['日', '月', '火', '水', '木', '金', '土'];
+        const activeSet = new Set(state.activityDays || []);
+        let activeCount = 0;
+        const cells = [];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const iso = d.toISOString().slice(0, 10);
+          const ok = activeSet.has(iso);
+          if (ok) activeCount++;
+          cells.push(`
+            <div class="p-2 rounded-2xl border ${ok ? 'bg-eucalyptus-soft border-eucalyptus/30 text-eucalyptus' : 'bg-sand/50 border-stone-200/60 text-stone-400'}">
+              <div class="text-[10px] font-bold">${dayNames[d.getDay()]}</div>
+              <div class="text-xs font-extrabold mt-0.5">${ok ? '✓' : d.getDate()}</div>
+            </div>`);
+        }
+        calEl.innerHTML = cells.join('');
+        safeSetText('weeklyActiveCount', `${activeCount} / 7 日`);
+      }
+
+      // Render family ranking
+      const rankEl = document.getElementById('familyRankingList');
+      if (rankEl) {
+        safeSetText('rankingSyncText', state.googleLinked ? '同期中' : '未連携');
+        const rows = [...(state.familyMembers || [])].sort((a, b) => (b.xp || 0) - (a.xp || 0));
+        rankEl.innerHTML = rows.map((m, idx) => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl ${m.id === state.activeMemberId ? 'bg-eucalyptus-soft/70 border border-eucalyptus/25' : 'bg-sand/50 border border-stone-200/60'}">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-5 text-center text-xs font-extrabold text-stone-500">${idx + 1}</span>
+              <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center overflow-hidden text-sm shrink-0">${renderAvatarInner(m.avatar, m.photoURL, 'w-7 h-7')}</span>
+              <span class="text-xs font-extrabold text-slateink truncate">${escapeHtml(m.name)}</span>
             </div>
-            <p class="text-[11px] text-stone-500">${ph.desc}</p>
-            <div class="w-full h-1.5 rounded-full bg-white overflow-hidden">
-              <div class="h-full bg-eucalyptus rounded-full" style="width:${Math.round((mastered / list.length) * 100)}%"></div>
-            </div>
-          </div>`;
-      }).join('');
+            <div class="text-[11px] font-extrabold text-eucalyptus tabular-nums shrink-0">${m.xp || 0} XP · 🔥${m.streak || 1}</div>
+          </div>`).join('');
+      }
+
+      // Render 90-day roadmap phases
+      const roadmapEl = document.getElementById('roadmapPhases');
+      if (roadmapEl) {
+        const phases = [
+          { p: 1, title: 'Phase 1（Day 1–30）：瞬発・骨格づくり', start: 1, end: 30 },
+          { p: 2, title: 'Phase 2（Day 31–60）：説得・複文トレーニング', start: 31, end: 60 },
+          { p: 3, title: 'Phase 3（Day 61–90）：余裕・リーダーシップ', start: 61, end: 90 }
+        ];
+        roadmapEl.innerHTML = phases.map(ph => {
+          const phLessons = LESSONS.filter(x => x.phase === ph.p);
+          const done = phLessons.filter(x => (state.bestScores[x.id] || 0) >= 60).length;
+          const pct = Math.round((done / phLessons.length) * 100);
+          return `
+            <div class="p-3 rounded-2xl bg-sand/50 border border-stone-200/60 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <button type="button" onclick="openLesson('d${ph.start}-1')" class="font-extrabold text-slateink hover:text-eucalyptus text-left">${ph.title}</button>
+                <span class="font-extrabold text-eucalyptus tabular-nums shrink-0">${done}/${phLessons.length}</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-white overflow-hidden">
+                <div class="h-full bg-eucalyptus rounded-full transition-all duration-300" style="width:${pct}%"></div>
+              </div>
+            </div>`;
+        }).join('');
+      }
     }
+
     function openLesson(id) {
-      currentLessonId = id;
       const l = LESSONS.find(x => x.id === id);
-      if (l) state.currentDay = l.day;
+      if (!l) return;
+      currentLessonId = l.id;
+      state.currentDay = l.day;
+      const coachEl = document.getElementById('coachResult');
+      if (coachEl) coachEl.classList.add('hidden');
       switchTab('shadowing');
     }
+
     function togglePlayAllToday() {
-      if (isPlayingAllToday) { isPlayingAllToday = false; window.speechSynthesis.cancel(); safeSetText('playAllTodayBtn', '▶ 今日の3レッスンを連続再生'); return; }
-      isPlayingAllToday = true; safeSetText('playAllTodayBtn', '⏹ 再生を停止');
-      const list = LESSONS.filter(l => l.day === state.currentDay);
-      let idx = 0;
+      if (isPlayingAllToday) {
+        isPlayingAllToday = false;
+        window.speechSynthesis.cancel();
+        safeSetText('playAllTodayBtn', '▶ 今日の3レッスンを連続再生');
+        return;
+      }
+      const today = LESSONS.filter(l => l.day === state.currentDay);
+      if (!today.length) return;
+      isPlayingAllToday = true;
+      safeSetText('playAllTodayBtn', '⏹ 停止');
+      let i = 0;
       const next = () => {
-        if (!isPlayingAllToday || idx >= list.length) { isPlayingAllToday = false; safeSetText('playAllTodayBtn', '▶ 今日の3レッスンを連続再生'); return; }
-        speakText(list[idx].en, state.audioRate, () => { idx++; setTimeout(next, 650); });
+        if (!isPlayingAllToday || i >= today.length) {
+          isPlayingAllToday = false;
+          safeSetText('playAllTodayBtn', '▶ 今日の3レッスンを連続再生');
+          return;
+        }
+        speakText(today[i].en, state.audioRate, () => { i++; setTimeout(next, 600); });
       };
       next();
     }
 
-    // --- LESSON / SHADOWING ---
     function renderLesson() {
       const l = LESSONS.find(x => x.id === currentLessonId) || LESSONS[0];
-      currentLessonId = l.id;
+      if (!l) return;
       const scopeBadge = { global: '🌐 世界共通', ukau: '🇬🇧🇦🇺 英豪寄り', au: '🇦🇺 豪州限定' };
       safeSetText('lessonDayTag', `Day ${l.day}`);
       safeSetText('lessonBadge', scopeBadge[l.scope] || '🌐 世界共通');
@@ -2233,6 +2299,10 @@
       }
 
       const todayDone = LESSONS.filter(x => x.day === state.currentDay && (state.bestScores[x.id] || 0) >= 60).length;
+      if (todayDone === 3) {
+        state.lastCompletedDayDate = todayIso;
+        saveState();
+      }
       const resEl = document.getElementById('coachResult');
       resEl.classList.remove('hidden');
       resEl.innerHTML = `
