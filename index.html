@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OzSpeak Studio v3.74 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.75 — Australian Native Fluency Engine</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#1E5E4F">
   <script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }</script>
@@ -66,16 +66,6 @@
       --border-soft: rgba(245, 230, 211, 0.14);
       --accent: #E8AE68;
       --accent-soft: rgba(232, 174, 104, 0.16);
-    }
-    body.theme-bedtime {
-      --bg-app: #1A1612;
-      --bg-card: #26201A;
-      --bg-nav: rgba(26, 22, 18, 0.96);
-      --text-main: #F5E6D3;
-      --text-sub: #C7B299;
-      --border-soft: rgba(245, 230, 211, 0.14);
-      --accent: #E09F56;
-      --accent-soft: rgba(224, 159, 86, 0.16);
     }
 
     body.theme-dark .bg-white,
@@ -318,7 +308,7 @@
         <div class="leading-tight min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.74</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.75</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70 truncate">Australian Native Fluency Engine</span>
         </div>
@@ -385,7 +375,7 @@
     </main>
 
     <footer class="text-center text-[11px] text-stone-400">
-      OzSpeak Studio v3.74 — Built for Global Business &amp; Australian Fluency
+      OzSpeak Studio v3.75 — Built for Global Business &amp; Australian Fluency
     </footer>
   </div>
 
@@ -398,7 +388,7 @@
           <div class="leading-tight min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-sm font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.74</span>
+              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.75</span>
             </div>
           </div>
         </button>
@@ -425,7 +415,7 @@
               <p id="greetingBanner" class="text-xs font-bold text-eucalyptus">G’day! ☕ 朝のフラットホワイト感覚で1レッスンどう？</p>
               <h2 class="text-lg sm:text-xl font-extrabold text-slateink">Day <span id="homeDayNum">1</span> のトレーニング</h2>
               <p id="homeTopicBanner" class="text-[11px] font-extrabold text-harbour"></p>
-              <p id="homeGoalHint" class="text-xs text-eucalyptus font-bold">あと3レッスンで今日の3/3完走！</p>
+              <p id="homeGoalHint" class="text-xs text-eucalyptus font-bold">あと3レッスンで今日の3/3完走！（60点以上でクリア）</p>
               <p id="homeAussieTrivia" class="text-[11px] text-stone-500 leading-relaxed pt-0.5"></p>
             </div>
             <div id="dailyRingWrap" class="relative w-14 h-14 shrink-0 flex items-center justify-center">
@@ -437,11 +427,8 @@
             </div>
           </div>
 
-          <!-- ① 昨日のリベンジ1語（記録があるときだけ1行出現） -->
           <div id="homeRevengeRow" class="hidden"></div>
-
           <div id="homeNextDayRow" class="hidden"></div>
-
           <div id="homeTodayLessons" class="space-y-2.5"></div>
 
           <div class="flex flex-wrap items-center gap-2 pt-1">
@@ -493,7 +480,7 @@
 
       <!-- TAB 2: SHADOWING / DAILY TRAINING -->
       <section id="tab-shadowing" class="hidden space-y-4">
-        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-4">
+        <div id="lessonSwipeCard" class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-4 touch-pan-y">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-100">
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="stepPracticeDay(-1)" class="px-2.5 py-1 rounded-full bg-sand text-xs font-bold hover:border-eucalyptus border border-transparent">← 前の日</button>
@@ -545,13 +532,14 @@
             <button type="button" id="recordBtn" onclick="toggleRecording()" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-red-600 text-white text-sm font-extrabold shadow-md hover:bg-red-700 transition-all">
               🎙 録音して生音声AIコーチ診断
             </button>
-            <p id="recordStatus" class="text-[11px] font-medium text-stone-500 text-center">① 押して話す → ② もう1回押して診断</p>
+            <p id="recordStatus" class="text-[11px] font-medium text-stone-500 text-center">① 押して話す → ② もう1回押して診断（60点以上でクリア）</p>
           </div>
 
           <div id="coachResult" class="hidden space-y-3 pt-2 border-t border-stone-100"></div>
 
           <div class="flex items-center justify-between pt-2 border-t border-stone-100">
             <button type="button" onclick="stepLessonInDay(-1)" class="px-3.5 py-1.5 rounded-full bg-sand text-xs font-extrabold text-slateink">← 前のレッスン</button>
+            <span class="text-[10px] font-bold text-stone-400">← スワイプ切替 →</span>
             <button type="button" onclick="stepLessonInDay(1)" class="px-3.5 py-1.5 rounded-full bg-eucalyptus-soft text-eucalyptus text-xs font-extrabold">次のレッスン →</button>
           </div>
         </div>
@@ -824,21 +812,21 @@
     </div>
   </div>
 
-  <!-- 3-STEP GUIDE MODAL -->
-  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+  <!-- 3-STEP GUIDE MODAL (iOS / Android両対応：背景タップ＋ボタン除外) -->
+  <div id="guideModal" onclick="if (event.target === this) closeGuideModal()" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
     <div id="guideCard" class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-xl text-center select-none touch-pan-y overflow-hidden">
       <div class="overflow-hidden -mx-5">
         <div id="guideTrack"></div>
       </div>
       <div class="flex items-center justify-center gap-1.5" id="guideDots"></div>
       <div class="flex gap-2 pt-1">
-        <button type="button" onclick="closeGuideModal()" class="flex-1 py-2 rounded-full bg-sand text-xs font-bold">スキップ</button>
-        <button type="button" onclick="nextGuideStep()" id="guideNextBtn" class="flex-1 py-2 rounded-full bg-eucalyptus text-white text-xs font-extrabold">次へ</button>
+        <button type="button" onclick="closeGuideModal()" class="flex-1 py-2.5 rounded-full bg-sand text-xs font-bold">スキップ</button>
+        <button type="button" onclick="nextGuideStep()" id="guideNextBtn" class="flex-1 py-2.5 rounded-full bg-eucalyptus text-white text-xs font-extrabold">次へ</button>
       </div>
     </div>
   </div>
 
-  <!-- ③ 記録を守るログイン誘導（未ログインで完走・自己ベスト更新時だけ1行表示） -->
+  <!-- ③ 記録を守るログイン誘導 -->
   <div id="loginNudgeBar" class="hidden fixed bottom-28 left-1/2 -translate-x-1/2 z-40 px-3.5 py-2 rounded-full bg-white border border-eucalyptus/30 shadow-lg flex items-center gap-2.5 whitespace-nowrap">
     <span class="text-[11px] font-bold text-slateink">☁️ この記録を消さないよう保存</span>
     <button type="button" onclick="signInWithGoogle()" class="px-2.5 py-1 rounded-full bg-eucalyptus text-white text-[10px] font-extrabold hover:bg-eucalyptus-light">Googleで保存 →</button>
@@ -1381,7 +1369,6 @@
     function extractCoreChunk(enStr) {
       const s = String(enStr || '');
       const known = [
-        // Generic frame / syntax patterns (no topic-specific nouns)
         'given that ...', 'what matters most is ...', 'i see where you’re coming from',
         'before we dive into ...', 'as long as ...', 'keep in mind that ...',
         'worth double-checking', 'get the appeal of ...', 'even if ...',
@@ -1392,7 +1379,6 @@
         'pencil in', 'all squared away', 'close of play', 'drop me a line',
         'keep you posted', 'i wonder whether ...', 'get bogged down in ...',
         'talk past each other', 'stretched thin', 'take that away',
-        // Idioms & collocations
         'caught off guard', 'slip through the cracks', 'turnaround time', 'walk me through',
         'by end of day', 'out of scope', 'further down the track',
         'give it a crack', 'give us a shout', 'have a quick squiz', 'knock off',
@@ -1415,7 +1401,6 @@
       }
       const m = /\b(in which|through which|with which|for which|without which|to which|on which|by which|from which)\b/i.exec(s);
       if (m) return `${m[1].toLowerCase()} ...`;
-      // Final fallback: strip any topic-specific phrase from GLOBAL_TOPICS so only the frame remains
       let cleaned = s.split(/[,—]/)[0].trim();
       for (const item of GLOBAL_TOPICS) {
         if (item && item.t) {
@@ -1942,7 +1927,7 @@
       const ringWrap = document.getElementById('dailyRingWrap');
       if (ringWrap) ringWrap.classList.toggle('ring-complete-glow', doneCount === 3);
       safeSetText('dailyRingText', doneCount === 3 ? '✓ 3/3' : `${doneCount}/3`);
-      safeSetText('homeGoalHint', 3 - doneCount > 0 ? `あと${3 - doneCount}レッスンで今日の3/3完走！` : '🎆 Ripper! 今日の3/3完走済み！');
+      safeSetText('homeGoalHint', 3 - doneCount > 0 ? `あと${3 - doneCount}レッスンで今日の3/3完走！（60点以上でクリア）` : '🎆 Ripper! 今日の3/3完走済み！（翌日自動で次のDayへ）');
       const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
       safeSetText('homeAussieTrivia', AUSSIE_TRIVIA[Math.abs(dayOfYear) % AUSSIE_TRIVIA.length]);
 
@@ -1973,14 +1958,14 @@
       const scopeBadge = { global: '🌐 世界共通', ukau: '🇬🇧🇦🇺 英豪寄り', au: '🇦🇺 豪州限定' };
       const roleLabel = { 1: '全体会議', 2: '部門調整', 3: '1on1雑談' };
 
-      // Render today's 3 lessons
       const todayEl = document.getElementById('homeTodayLessons');
       if (todayEl) {
         todayEl.innerHTML = todayLessons.map(item => {
           const sc = state.bestScores[item.id] || 0;
           const statusBadge = sc >= 80
-            ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ ${sc}%</span>`
-            : (sc >= 60 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">クリア ${sc}%</span>` : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sand text-stone-400">未挑戦</span>`);
+            ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">★ マスター ${sc}%</span>`
+            : (sc >= 60 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">✓ クリア ${sc}%</span>`
+              : (sc > 0 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-200">あと${60 - sc}点</span>` : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sand text-stone-400">未挑戦</span>`));
           return `
             <div class="p-3 rounded-2xl bg-sand/60 border border-stone-200/70 flex items-center justify-between gap-2.5">
               <button type="button" onclick="openLesson('${item.id}')" class="flex-1 min-w-0 text-left space-y-0.5">
@@ -1997,7 +1982,6 @@
         }).join('');
       }
 
-      // Render weekly calendar
       const calEl = document.getElementById('weeklyCalendar');
       if (calEl) {
         const dayNames = ['日', '月', '火', '水', '木', '金', '土'];
@@ -2020,7 +2004,6 @@
         safeSetText('weeklyActiveCount', `${activeCount} / 7 日`);
       }
 
-      // Render family ranking
       const rankEl = document.getElementById('familyRankingList');
       if (rankEl) {
         safeSetText('rankingSyncText', state.googleLinked ? '同期中' : '未連携');
@@ -2036,7 +2019,6 @@
           </div>`).join('');
       }
 
-      // Render 90-day roadmap phases
       const roadmapEl = document.getElementById('roadmapPhases');
       if (roadmapEl) {
         const phases = [
@@ -2160,6 +2142,34 @@
       document.getElementById('coachResult').classList.add('hidden');
       renderLesson();
     }
+    function attachLessonSwipe() {
+      const card = document.getElementById('lessonSwipeCard');
+      if (!card) return;
+      let sx = 0, sy = 0, dx = 0, locked = false, isHoriz = false;
+      card.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches.length) return;
+        if (e.target && e.target.closest('button, input, summary, a')) return;
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+        dx = 0; locked = false; isHoriz = false;
+      }, { passive: true });
+      card.addEventListener('touchmove', (e) => {
+        if (!sx || !e.touches || !e.touches.length) return;
+        const cdx = e.touches[0].clientX - sx;
+        const cdy = e.touches[0].clientY - sy;
+        if (!locked) {
+          if (Math.abs(cdx) < 8 && Math.abs(cdy) < 8) return;
+          locked = true; isHoriz = Math.abs(cdx) > Math.abs(cdy);
+        }
+        if (isHoriz) dx = cdx;
+      }, { passive: true });
+      card.addEventListener('touchend', () => {
+        if (locked && isHoriz) {
+          if (dx < -55) { triggerHaptic(8); stepLessonInDay(1); }
+          else if (dx > 55) { triggerHaptic(8); stepLessonInDay(-1); }
+        }
+        sx = 0; dx = 0; locked = false; isHoriz = false;
+      }, { passive: true });
+    }
     function startWeakReview() {
       const weak = LESSONS.find(l => (state.bestScores[l.id] || 0) > 0 && (state.bestScores[l.id] || 0) < 70);
       if (weak) { openLesson(weak.id); showMicroToast('🔁', '苦手フレーズを出題します！'); }
@@ -2258,7 +2268,7 @@
           }
         }
         await runCoachDiagnosis(liveTranscript, audioBase64, mimeType);
-        status.textContent = '診断完了！下のアドバイスを確認しましょう';
+        status.textContent = '診断完了！下のアドバイスを確認しましょう（60点以上でクリア）';
       }
     }
 
@@ -2366,12 +2376,18 @@
       }
       const resEl = document.getElementById('coachResult');
       resEl.classList.remove('hidden');
+      const passNote = totalScore >= 80
+        ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">★ マスター達成！</span>'
+        : (totalScore >= 60
+          ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">✓ クリア（80点でマスター）</span>'
+          : `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-200">あと${60 - totalScore}点でクリア</span>`);
       resEl.innerHTML = `
         <div class="p-3.5 rounded-2xl bg-sand/60 border border-stone-200/70 space-y-2">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
             <span class="text-xs font-extrabold text-slateink">📝 あなたの文字起こし${axis.source === 'gemini' ? '（AI高精度）' : '（補助）'}</span>
-            <span class="text-xs font-extrabold text-eucalyptus">総合 ${totalScore}点</span>
+            <div class="flex items-center gap-1.5">${passNote}<span class="text-xs font-extrabold text-eucalyptus">総合 ${totalScore}点</span></div>
           </div>
+          <p class="text-[10px] font-bold text-stone-400">進捗の基準：60点以上でクリア（次のDayへカウント） ／ 80点以上でマスター</p>
           <p class="text-xs text-stone-500">${escapeHtml(finalTranscript || '（音声が聞き取れませんでした）')}</p>
           <div class="flex flex-wrap gap-1 pt-1">${wordHtml}</div>
         </div>
@@ -2474,7 +2490,7 @@
                 <button type="button" onclick="togglePhraseReaction('${l.id}', 'knew')" class="px-3.5 py-1.5 rounded-full text-[11px] font-extrabold border transition-colors ${reaction === 'knew' ? 'bg-eucalyptus text-white border-eucalyptus' : 'phrase-card-btn'}">✨ 知ってた</button>
                 <button type="button" onclick="togglePhraseReaction('${l.id}', 'want')" class="px-3.5 py-1.5 rounded-full text-[11px] font-extrabold border transition-colors ${reaction === 'want' ? 'bg-amber-500 text-white border-amber-500' : 'phrase-card-btn'}">🔥 使いたい！</button>
               </div>
-              ${sc > 0 ? `<div class="pt-0.5"><span class="inline-flex text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${sc >= 80 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">${sc >= 80 ? `✓ マスター ${sc}%` : `練習中 ${sc}%`}</span></div>` : ''}
+              ${sc > 0 ? `<div class="pt-0.5"><span class="inline-flex text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${sc >= 80 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">${sc >= 80 ? `★ マスター ${sc}%` : `練習中 ${sc}%`}</span></div>` : ''}
               ${triviaHtml}
             </div>
             <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-200/60">
@@ -2676,7 +2692,7 @@
           header = `<div class="text-[11px] font-extrabold text-eucalyptus pt-2 pb-1 px-1">Phase ${l.phase}（Day ${(l.phase - 1) * 30 + 1}–${l.phase * 30}）</div>`;
         }
         const sc = state.bestScores[l.id] || 0;
-        const badge = sc >= 80 ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ ${sc}%</span>` : (sc > 0 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">練習中 ${sc}%</span>` : '');
+        const badge = sc >= 80 ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">★ ${sc}%</span>` : (sc > 0 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">練習中 ${sc}%</span>` : '');
         const fav = state.favorites.includes(l.id);
         const chunk = extractCoreChunk(l.en);
         const contrast = getRegisterContrast(l);
@@ -3076,7 +3092,7 @@
       } catch (e) { status.textContent = `❌ 通信エラーが発生しました (${e?.message || 'unknown'})`; }
     }
 
-    // --- GUIDE MODAL ---
+    // --- GUIDE MODAL (iOS Safari / Android Chrome 両対応) ---
     const GUIDE_STEPS = [
       { emoji: '🎧', title: '1. まずは耳で聞く', desc: 'オーストラリア英語（en-AU）のお手本を聞いて、リズムと音の繋がりを感じましょう。' },
       { emoji: '🎙', title: '2. 声に出して4軸診断', desc: '録音すると、AIコーチが抑揚・アクセント・リズム・リンキングを採点して癖を記録します。' },
@@ -3107,6 +3123,8 @@
     if (guideCardEl) {
       guideCardEl.addEventListener('touchstart', (e) => {
         if (!e.touches || !e.touches.length) return;
+        // iOS Safari / Android Chrome 両対応：ボタンやドット上のタップはスワイプ判定から除外
+        if (e.target && e.target.closest('button, a, input, [role="button"]')) return;
         isGuideDragging = true; guideTouchStartX = e.touches[0].clientX; guideTouchDeltaX = 0;
         const track = document.getElementById('guideTrack'); if (track) track.classList.add('is-dragging');
       }, { passive: true });
@@ -3129,6 +3147,7 @@
     // INIT
     loadState();
     applyTheme();
+    attachLessonSwipe();
     if (state.googleLinked) enterApp();
   </script>
 
