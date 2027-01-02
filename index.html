@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OzSpeak Studio v3.75 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.78 — Australian Native Fluency Engine</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#1E5E4F">
   <script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }</script>
@@ -308,7 +308,7 @@
         <div class="leading-tight min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.75</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.78</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70 truncate">Australian Native Fluency Engine</span>
         </div>
@@ -375,7 +375,7 @@
     </main>
 
     <footer class="text-center text-[11px] text-stone-400">
-      OzSpeak Studio v3.75 — Built for Global Business &amp; Australian Fluency
+      OzSpeak Studio v3.78 — Built for Global Business &amp; Australian Fluency
     </footer>
   </div>
 
@@ -388,7 +388,7 @@
           <div class="leading-tight min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-sm font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.75</span>
+              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.78</span>
             </div>
           </div>
         </button>
@@ -498,10 +498,7 @@
               <span id="lessonPhaseTag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sand text-stone-500">Phase 1</span>
               <button type="button" id="lessonSyntaxTag" onclick="jumpToPhraseTag(this.textContent)" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-harbour border border-sky-200/80 hover:bg-sky-100 transition-colors" title="この構文タグでフレーズ帳を検索">#前提共有</button>
             </div>
-            <div class="inline-flex bg-sand rounded-full p-0.5 border border-stone-200/70">
-              <button type="button" id="modeShadowBtn" onclick="setPracticeMode('shadow')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-colors">シャドーイング</button>
-              <button type="button" id="modeCompBtn" onclick="setPracticeMode('comp')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-colors">口頭英作文</button>
-            </div>
+            <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-eucalyptus-soft/70 text-eucalyptus">🎙 シャドーイング専用</span>
           </div>
 
           <div class="rounded-2xl bg-sand/60 p-4 space-y-2.5 border border-stone-200/60">
@@ -511,7 +508,6 @@
               <div id="lessonDistinctionRow" class="pt-1.5 flex flex-wrap items-center gap-1.5"></div>
             </div>
             <p id="lessonJp" class="text-xs sm:text-sm font-medium text-stone-500 leading-relaxed pt-2 border-t border-stone-200/50"></p>
-            <button type="button" id="revealEnBtn" onclick="toggleRevealEn()" class="hidden text-xs font-extrabold text-eucalyptus underline">英文を表示する</button>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -604,13 +600,58 @@
         </div>
       </section>
 
-      <!-- TAB 4: AI PRACTICE CHAT -->
+      <!-- TAB 4: INSTANT ORAL COMP DRILL (STANDALONE) -->
+      <section id="tab-drill" class="hidden space-y-4">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-slateink">⚡ 瞬発英作（ノーヒント5問）</h2>
+              <p class="text-[11px] text-stone-500">どの場面でも使える短い表現を、ノーヒントでパッと口に出そう</p>
+            </div>
+            <span id="drillProgressBadge" class="px-2.5 py-1 rounded-full bg-eucalyptus-soft text-eucalyptus text-xs font-extrabold tabular-nums">1 / 5</span>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-sand overflow-hidden">
+            <div id="drillTimerBar" class="h-full bg-amber-500 rounded-full transition-all duration-1000 linear" style="width: 100%"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-sand/60 border border-stone-200/70 space-y-3 text-center">
+            <p id="drillPromptJp" class="text-base sm:text-lg font-extrabold text-slateink leading-relaxed"></p>
+            <div class="flex items-center justify-center">
+              <button type="button" id="drillHintToggleBtn" onclick="toggleDrillHint()" class="px-3 py-1 rounded-full bg-sky-50 text-harbour border border-sky-200/70 text-[11px] font-extrabold hover:bg-sky-100 transition-colors">
+                💡 ヒントを見る（チャンク）
+              </button>
+              <span id="drillChunkHint" class="hidden inline-flex px-2.5 py-0.5 rounded-full bg-sky-50 text-harbour border border-sky-200/70 text-[11px] font-extrabold"></span>
+            </div>
+            <div id="drillAnswerBox" class="hidden pt-2 border-t border-stone-200/60 space-y-1">
+              <p id="drillModelEn" class="text-sm font-extrabold text-eucalyptus"></p>
+              <button type="button" onclick="speakCurrentDrillModel()" class="text-[11px] font-bold text-harbour hover:underline">🔊 お手本を聞く</button>
+            </div>
+          </div>
+
+          <p id="drillFeedback" class="hidden text-xs font-extrabold text-center py-2 px-3 rounded-2xl"></p>
+
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button type="button" id="drillSpeakBtn" onclick="toggleDrillVoice()" class="flex-1 min-w-[160px] py-3 rounded-2xl bg-eucalyptus text-white text-xs sm:text-sm font-extrabold shadow-sm hover:bg-eucalyptus-light">
+              🎙 英語で答える
+            </button>
+            <button type="button" onclick="revealDrillAnswer()" class="px-4 py-3 rounded-2xl bg-sand border border-stone-200 text-xs font-extrabold text-slateink">答えを見る</button>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-stone-100">
+            <button type="button" onclick="startDrillSet()" class="text-[11px] font-bold text-stone-400 hover:text-eucalyptus">🔄 新しい5問</button>
+            <button type="button" onclick="nextDrillQuestion()" class="px-4 py-2 rounded-full bg-eucalyptus-soft text-eucalyptus text-xs font-extrabold">次の問題 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: AI CHAT (STANDALONE) -->
       <section id="tab-chat" class="hidden space-y-4">
-        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm flex flex-col gap-3 min-h-[460px]">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm flex flex-col gap-3 min-h-[440px]">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-2.5">
             <div class="min-w-0">
               <h2 class="text-base font-extrabold text-slateink">💬 AI実践会話（<span id="chatPersonaLabel">シドニーの同僚</span>）</h2>
-              <p class="text-[11px] text-stone-500">相手に合わせて音声アクセント＆言い換え提案が切り替わります</p>
+              <p class="text-[11px] text-stone-500">今日のテーマ連動・相手に合わせて音声と挨拶が変わります</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <span id="chatRallyBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-[10px] font-extrabold text-amber-700" title="3往復でラリー達成！">ラリー <span id="chatRallyDots">○○○</span></span>
@@ -654,7 +695,7 @@
         </div>
       </section>
 
-      <!-- TAB 5: MY KARTE -->
+      <!-- TAB 6: MY KARTE -->
       <section id="tab-manual" class="hidden space-y-4">
         <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm space-y-3">
           <div class="flex flex-wrap items-start justify-between gap-2">
@@ -725,21 +766,24 @@
     </main>
 
     <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-stone-200/80 pb-[env(safe-area-inset-bottom)]">
-      <div class="max-w-3xl mx-auto grid grid-cols-5 h-16">
-        <button type="button" onclick="switchTab('home')" data-nav-btn="home" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold whitespace-nowrap transition-colors">
-          <span class="text-lg">🏠</span><span>ホーム</span>
+      <div class="max-w-3xl mx-auto grid grid-cols-6 h-16">
+        <button type="button" onclick="switchTab('home')" data-nav-btn="home" class="flex flex-col items-center justify-center gap-0.5 text-[9px] sm:text-[10px] font-extrabold whitespace-nowrap transition-colors">
+          <span class="text-base sm:text-lg">🏠</span><span>ホーム</span>
         </button>
-        <button type="button" onclick="switchTab('shadowing')" data-nav-btn="shadowing" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold whitespace-nowrap transition-colors">
-          <span class="text-lg">🎙</span><span>今日の1トレ</span>
+        <button type="button" onclick="switchTab('shadowing')" data-nav-btn="shadowing" class="flex flex-col items-center justify-center gap-0.5 text-[9px] sm:text-[10px] font-extrabold whitespace-nowrap transition-colors">
+          <span class="text-base sm:text-lg">🎙</span><span>今日トレ</span>
         </button>
-        <button type="button" onclick="switchTab('phrases')" data-nav-btn="phrases" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold whitespace-nowrap transition-colors">
-          <span class="text-lg">📚</span><span>フレーズ</span>
+        <button type="button" onclick="switchTab('phrases')" data-nav-btn="phrases" class="flex flex-col items-center justify-center gap-0.5 text-[9px] sm:text-[10px] font-extrabold whitespace-nowrap transition-colors">
+          <span class="text-base sm:text-lg">📚</span><span>フレーズ</span>
         </button>
-        <button type="button" onclick="switchTab('chat')" data-nav-btn="chat" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold whitespace-nowrap transition-colors">
-          <span class="text-lg">💬</span><span>AI会話</span>
+        <button type="button" onclick="switchTab('drill')" data-nav-btn="drill" class="flex flex-col items-center justify-center gap-0.5 text-[9px] sm:text-[10px] font-extrabold whitespace-nowrap transition-colors">
+          <span class="text-base sm:text-lg">⚡</span><span>瞬発英作</span>
         </button>
-        <button type="button" onclick="switchTab('manual')" data-nav-btn="manual" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold whitespace-nowrap transition-colors">
-          <span class="text-lg">📘</span><span>マイカルテ</span>
+        <button type="button" onclick="switchTab('chat')" data-nav-btn="chat" class="flex flex-col items-center justify-center gap-0.5 text-[9px] sm:text-[10px] font-extrabold whitespace-nowrap transition-colors">
+          <span class="text-base sm:text-lg">💬</span><span>AI会話</span>
+        </button>
+        <button type="button" onclick="switchTab('manual')" data-nav-btn="manual" class="flex flex-col items-center justify-center gap-0.5 text-[9px] sm:text-[10px] font-extrabold whitespace-nowrap transition-colors">
+          <span class="text-base sm:text-lg">📘</span><span>カルテ</span>
         </button>
       </div>
     </nav>
@@ -1365,6 +1409,40 @@
       LESSONS.push({ id: `d${day}-3`, day, lessonIdx: 3, phase, scope: 'au', scene: aFrame.scene, syntaxTag: aFrame.tag, jp: aExp.jp, en: aExp.en, note: aFrame.note });
     }
 
+    // --- STANDALONE QUICK DRILLS (SHORT & GENERALIZABLE) ---
+    const QUICK_DRILLS = [
+      { jp: '時間が厳しいので、先に確認しましょう。', en: 'Given that time is tight, let’s confirm first.', chunk: 'given that ...' },
+      { jp: '大丈夫、ランチの後に見ておくよ。', en: 'No drama — I’ll check it after lunch.', chunk: 'no drama' },
+      { jp: '言いたいことは分かるけど、少しずつ進めよう。', en: 'I see where you’re coming from, though let’s go slowly.', chunk: 'i see where you’re coming from' },
+      { jp: '念のため、今日中にもう一度見直します。', en: 'Just to be safe, I’ll double-check it today.', chunk: 'double-check' },
+      { jp: '順を追って説明してもらえますか？', en: 'Could you walk me through how this works?', chunk: 'walk me through' },
+      { jp: 'まずは試してみて、後で調整しよう。', en: 'Let’s give it a crack and adjust as we go.', chunk: 'give it a crack' },
+      { jp: '何かあったら気軽に声をかけてね。', en: 'Just give us a shout if anything comes up.', chunk: 'give us a shout' },
+      { jp: '今日のうちは私に任せてください。', en: 'Leave it with me for today.', chunk: 'leave it with me' },
+      { jp: '来週の頭で軽く仮押さえしましょうか？', en: 'Shall we pencil in a quick chat next week?', chunk: 'pencil in' },
+      { jp: '見落としがないよう、次を決めましょう。', en: 'Let’s lock in the next step so nothing slips.', chunk: 'lock in' },
+      { jp: '今朝はバタバタしていたんだ。', en: 'I’ve been flat out this morning.', chunk: 'flat out' },
+      { jp: '終わったらすぐサッと送るね。', en: 'I’ll flick you an update once it’s done.', chunk: 'flick you an update' },
+      { jp: 'こちら側は今のところ問題なしだよ。', en: 'All good from my end so far.', chunk: 'all good from my end' },
+      { jp: '一番大事なのは、今できることを決めること。', en: 'What matters most is deciding what we can do now.', chunk: 'what matters most is ...' },
+      { jp: '議論に入る前に、目的を揃えよう。', en: 'Before we dive in, let’s align on the goal.', chunk: 'before we dive in' },
+      { jp: 'もう少しシンプルに保てないかな？', en: 'Can we keep this nice and simple?', chunk: 'nice and simple' },
+      { jp: 'あとで不意を突かれないよう早めに共有しよう。', en: 'Let’s flag this early so we aren’t caught off guard.', chunk: 'caught off guard' },
+      { jp: '本日中に短いまとめを送りますね。', en: 'I’ll send a brief recap by end of day.', chunk: 'by end of day' },
+      { jp: 'その進め方で問題ありません。', en: 'I’m comfortable moving forward with that.', chunk: 'moving forward' },
+      { jp: 'そこは少し慎重に見守っておこう。', en: 'Let’s keep a close eye on that for now.', chunk: 'keep a close eye on' },
+      { jp: 'お安い御用だよ、すぐ片付けるね。', en: 'Too easy — I’ll sort it out right away.', chunk: 'too easy' },
+      { jp: '正直、今は急がなくて大丈夫だよ。', en: 'Honestly, there’s no rush on this.', chunk: 'no rush' },
+      { jp: 'いい指摘だね！完全に抜けてたよ。', en: 'Good shout — that totally slipped my mind.', chunk: 'good shout' },
+      { jp: '一晩寝かせて明日また考えよう。', en: 'Let’s sleep on it and revisit tomorrow.', chunk: 'sleep on it' },
+      { jp: 'ちょっと立ち止まって、引きの目で見よう。', en: 'Let’s step back and look at the big picture.', chunk: 'step back' },
+      { jp: 'あとで連絡するので、そのままにしておいて。', en: 'I’ll keep you posted, so leave it for now.', chunk: 'keep you posted' },
+      { jp: 'その点については賛成だよ。', en: 'Fair call — I agree with you on that.', chunk: 'fair call' },
+      { jp: '準備ができたら、次に進みましょう。', en: 'Once we’re ready, let’s move to the next item.', chunk: 'once we’re ready' },
+      { jp: '今は範囲を絞って始めよう。', en: 'Let’s keep the scope small for now.', chunk: 'keep the scope small' },
+      { jp: '今日はここまでにして、また続きをやろう。', en: 'Let’s call it there and pick it up tomorrow.', chunk: 'pick it up' }
+    ];
+
     // --- DISTINCTION HELPERS (CHUNK EXTRACTION & REGISTER SHIFT) ---
     function extractCoreChunk(enStr) {
       const s = String(enStr || '');
@@ -1501,6 +1579,12 @@
     let chatRecognition = null;
     let chatLiveTranscript = '';
     let chatRallyCount = 0;
+    let drillQueue = [];
+    let drillIdx = 0;
+    let drillTimer = null;
+    let drillTimeLeft = 8;
+    let isDrillListening = false;
+    let drillRecognition = null;
 
     // --- GEMINI DYNAMIC MODEL RESOLVER ---
     async function getGeminiCandidateModels(key) {
@@ -1596,6 +1680,30 @@
         ]
       }
     };
+
+    // --- DAILY TOPIC-SYNCED CHAT GREETING (270 VARIATIONS!) ---
+    function getDailyChatGreeting(personaKey, day) {
+      const topic = GLOBAL_TOPICS[((day || 1) - 1) % GLOBAL_TOPICS.length];
+      const tVar = varyTopicForScope(topic, personaKey === 'au' ? 'au' : (personaKey === 'uk' ? 'ukau' : 'global'));
+      const tEn = tVar.t;
+      const tJp = topic.jp;
+      if (personaKey === 'au') {
+        return {
+          text: `Hey, quick one — we’re looking at ${tEn} this arvo. Reckon we’re still in good shape?`,
+          tip: `今日のテーマ「${tJp}」の1言目です。例："Yeah, all good so far — just one thing to check."`
+        };
+      }
+      if (personaKey === 'uk') {
+        return {
+          text: `Hi there, just before our sync — how comfortable are you feeling about ${tEn}?`,
+          tip: `今日のテーマ「${tJp}」の1言目です。例："Broadly comfortable, though I’d like to double-check one detail."`
+        };
+      }
+      return {
+        text: `Hi! Before we dive in, could you share a quick update on ${tEn}?`,
+        tip: `今日のテーマ「${tJp}」の1言目です。例："Sure! Overall it’s on track, with one risk to flag."`
+      };
+    }
 
     let chatHistory = [{ role: 'ai', text: CHAT_PERSONAS.au.greeting, tip: CHAT_PERSONAS.au.greetingTip }];
 
@@ -1874,7 +1982,8 @@
     }
     function switchTab(tab) {
       currentTab = tab;
-      ['home', 'shadowing', 'phrases', 'chat', 'manual'].forEach(t => {
+      if (tab !== 'drill' && drillTimer) { clearInterval(drillTimer); drillTimer = null; }
+      ['home', 'shadowing', 'phrases', 'drill', 'chat', 'manual'].forEach(t => {
         const el = document.getElementById(`tab-${t}`);
         if (el) {
           const isCurrent = t === tab;
@@ -1890,7 +1999,18 @@
       if (tab === 'home') renderHome();
       if (tab === 'shadowing') renderLesson();
       if (tab === 'phrases') renderPhrases();
-      if (tab === 'chat') { renderChatStarterChips(); renderChat(); }
+      if (tab === 'drill') {
+        if (!drillQueue.length) startDrillSet();
+        else renderDrillQuestion();
+      }
+      if (tab === 'chat') {
+        const dailyG = getDailyChatGreeting(state.chatPersona || 'au', state.currentDay || 1);
+        if (chatHistory.length === 1 && chatHistory[0].role === 'ai') {
+          chatHistory[0] = { role: 'ai', text: dailyG.text, tip: dailyG.tip };
+        }
+        renderChatStarterChips();
+        renderChat();
+      }
       if (tab === 'manual') renderManual();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2105,18 +2225,6 @@
       document.getElementById('lessonInDayPills').innerHTML = LESSONS.filter(x => x.day === l.day).map(item => `
         <button type="button" onclick="openLesson('${item.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${item.id === l.id ? 'bg-eucalyptus text-white' : 'bg-sand text-stone-500'}">L${item.lessonIdx}</button>`).join('');
 
-      const isComp = state.practiceMode === 'comp';
-      document.getElementById('modeShadowBtn').className = `px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-colors ${!isComp ? 'bg-white text-eucalyptus shadow-sm' : 'text-stone-500'}`;
-      document.getElementById('modeCompBtn').className = `px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-colors ${isComp ? 'bg-white text-eucalyptus shadow-sm' : 'text-stone-500'}`;
-      document.getElementById('lessonEnWrap').classList.toggle('hidden', isComp);
-      document.getElementById('revealEnBtn').classList.toggle('hidden', !isComp);
-      const jpEl = document.getElementById('lessonJp');
-      if (jpEl) {
-        jpEl.className = isComp
-          ? 'text-base sm:text-lg font-extrabold text-slateink leading-relaxed'
-          : 'text-xs sm:text-sm font-medium text-stone-500 leading-relaxed pt-2 border-t border-stone-200/50';
-      }
-
       document.querySelectorAll('[data-rate-btn]').forEach(btn => {
         const active = Number(btn.getAttribute('data-rate-btn')) === state.audioRate;
         btn.classList.toggle('bg-white', active);
@@ -2124,8 +2232,6 @@
         btn.classList.toggle('shadow-sm', active);
       });
     }
-    function setPracticeMode(m) { state.practiceMode = m; saveState(); renderLesson(); }
-    function toggleRevealEn() { document.getElementById('lessonEnWrap').classList.remove('hidden'); document.getElementById('revealEnBtn').classList.add('hidden'); }
     function setAudioRate(r) { state.audioRate = r; saveState(); renderLesson(); }
     function playCurrentLesson() { speakLessonById(currentLessonId, false); }
     function toggleCurrentFav() { toggleFavById(currentLessonId); renderLesson(); }
@@ -2719,6 +2825,116 @@
       document.getElementById('phrasesMoreWrap').classList.toggle('hidden', filtered.length <= phraseDisplayLimit);
     }
 
+    // --- STANDALONE INSTANT ORAL COMP DRILL (SHORT, GENERAL, NO HINT BY DEFAULT) ---
+    function startDrillSet() {
+      if (drillTimer) { clearInterval(drillTimer); drillTimer = null; }
+      const shuffled = [...QUICK_DRILLS].sort(() => Math.random() - 0.5);
+      drillQueue = shuffled.slice(0, 5);
+      drillIdx = 0;
+      renderDrillQuestion();
+    }
+    function renderDrillQuestion() {
+      const q = drillQueue[drillIdx];
+      if (!q) return;
+      if (drillTimer) { clearInterval(drillTimer); drillTimer = null; }
+      const chunk = q.chunk || extractCoreChunk(q.en);
+      safeSetText('drillProgressBadge', `${drillIdx + 1} / ${drillQueue.length}`);
+      safeSetText('drillPromptJp', q.jp);
+      safeSetText('drillModelEn', q.en);
+      safeSetText('drillChunkHint', `💡 チャンク：${chunk}`);
+      const hintBtn = document.getElementById('drillHintToggleBtn');
+      const hintEl = document.getElementById('drillChunkHint');
+      if (hintBtn) hintBtn.classList.remove('hidden');
+      if (hintEl) hintEl.classList.add('hidden');
+      const ans = document.getElementById('drillAnswerBox');
+      if (ans) ans.classList.add('hidden');
+      const fb = document.getElementById('drillFeedback');
+      if (fb) { fb.classList.add('hidden'); fb.textContent = ''; }
+      drillTimeLeft = 8;
+      const bar = document.getElementById('drillTimerBar');
+      if (bar) bar.style.width = '100%';
+      drillTimer = setInterval(() => {
+        drillTimeLeft = Math.max(0, drillTimeLeft - 1);
+        if (bar) bar.style.width = `${(drillTimeLeft / 8) * 100}%`;
+        if (drillTimeLeft <= 0) { clearInterval(drillTimer); drillTimer = null; }
+      }, 1000);
+    }
+    function toggleDrillHint() {
+      const hintBtn = document.getElementById('drillHintToggleBtn');
+      const hintEl = document.getElementById('drillChunkHint');
+      if (hintBtn) hintBtn.classList.add('hidden');
+      if (hintEl) hintEl.classList.remove('hidden');
+    }
+    function revealDrillAnswer() {
+      if (drillTimer) { clearInterval(drillTimer); drillTimer = null; }
+      toggleDrillHint();
+      const ans = document.getElementById('drillAnswerBox');
+      if (ans) ans.classList.remove('hidden');
+    }
+    function speakCurrentDrillModel() {
+      const q = drillQueue[drillIdx];
+      if (q) speakText(q.en, state.audioRate);
+    }
+    function nextDrillQuestion() {
+      if (drillIdx + 1 >= drillQueue.length) {
+        state.xp = (state.xp || 0) + 30;
+        saveState(); safeSetText('homeXp', state.xp); popXpElement();
+        triggerBigReward('⚡ 瞬発英作5問完走！', 30);
+        startDrillSet();
+        return;
+      }
+      drillIdx++;
+      renderDrillQuestion();
+    }
+    function toggleDrillVoice() {
+      unlockAudioContext();
+      const btn = document.getElementById('drillSpeakBtn');
+      const fb = document.getElementById('drillFeedback');
+      const q = drillQueue[drillIdx];
+      if (!q) return;
+      if (!isDrillListening) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { revealDrillAnswer(); showMicroToast('ℹ️', '音声認識未対応のため答えを表示しました', 2000); return; }
+        let heard = '';
+        try {
+          drillRecognition = new SR();
+          drillRecognition.lang = 'en-AU';
+          drillRecognition.interimResults = true;
+          drillRecognition.onresult = (e) => {
+            let t = '';
+            for (let i = 0; i < e.results.length; i++) t += (e.results[i][0]?.transcript || '') + ' ';
+            heard = t.trim();
+          };
+          drillRecognition.onend = () => {
+            isDrillListening = false;
+            if (btn) btn.textContent = '🎙 英語で答える';
+            const chunk = (q.chunk || extractCoreChunk(q.en)).replace(/\s*\.\.\.$/, '').toLowerCase();
+            const keyWord = chunk.split(/\s+/).filter(w => w.length >= 3)[0] || '';
+            const ok = heard && (heard.toLowerCase().includes(chunk) || (keyWord && heard.toLowerCase().includes(keyWord)));
+            revealDrillAnswer();
+            if (fb) {
+              fb.classList.remove('hidden');
+              if (ok) {
+                fb.className = 'text-xs font-extrabold text-center py-2 px-3 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200';
+                fb.textContent = `◎ ナイス瞬発力！「${heard}」(+10 XP)`;
+                state.xp = (state.xp || 0) + 10;
+                saveState(); safeSetText('homeXp', state.xp); popXpElement();
+                playChime('mini');
+              } else {
+                fb.className = 'text-xs font-extrabold text-center py-2 px-3 rounded-2xl bg-amber-50 text-amber-800 border border-amber-200';
+                fb.textContent = heard ? `惜しい！「${heard}」→ お手本を1回聞いてみよう` : '声が拾えませんでした。もう1回どうぞ！';
+              }
+            }
+          };
+          drillRecognition.start();
+          isDrillListening = true;
+          if (btn) btn.textContent = '⏹ 聞き取り中…（押して判定）';
+        } catch (e) { isDrillListening = false; }
+      } else {
+        if (drillRecognition) { try { drillRecognition.stop(); } catch (e) {} }
+      }
+    }
+
     // --- AI CHAT ---
     function getActiveChatPersona() { return CHAT_PERSONAS[state.chatPersona] || CHAT_PERSONAS.au; }
     function updateChatAutoSpeakUI() {
@@ -2737,7 +2953,8 @@
       if (!CHAT_PERSONAS[key]) return;
       state.chatPersona = key; saveState();
       const p = CHAT_PERSONAS[key];
-      chatHistory = [{ role: 'ai', text: p.greeting, tip: p.greetingTip }];
+      const dailyG = getDailyChatGreeting(key, state.currentDay || 1);
+      chatHistory = [{ role: 'ai', text: dailyG.text, tip: dailyG.tip }];
       renderChat();
       if (state.chatAutoSpeak !== false) speakChatMessage(0);
       showMicroToast('🎙', `相手を「${p.label}」に切り替えました`, 1800);
@@ -2897,9 +3114,10 @@
       if (state.chatAutoSpeak !== false) speakChatMessage(chatHistory.length - 1);
     }
     function resetChat() {
-      const p = getActiveChatPersona();
+      const pKey = state.chatPersona || 'au';
+      const dailyG = getDailyChatGreeting(pKey, state.currentDay || 1);
       chatRallyCount = 0;
-      chatHistory = [{ role: 'ai', text: p.resetText, tip: p.greetingTip }];
+      chatHistory = [{ role: 'ai', text: dailyG.text, tip: dailyG.tip }];
       renderChat();
       if (state.chatAutoSpeak !== false) speakChatMessage(0);
     }
@@ -3003,7 +3221,7 @@
             </div>
             <p class="text-[11px] text-slateink">🧠 ${escapeHtml(log.habit)}</p>
           </div>`).join('')
-        : `<p class="text-xs text-stone-400">まだ診断ログがありません。「今日の1トレ」で録音するとここに蓄積されます。</p>`;
+        : `<p class="text-xs text-stone-400">まだ診断ログがありません。「今日トレ」で録音するとここに蓄積されます。</p>`;
 
       const missedTop = Object.entries(state.missedWordCounts || {}).sort((a, b) => b[1] - a[1]).slice(0, 12);
       document.getElementById('manualMissedWords').innerHTML = missedTop.length
