@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OzSpeak Studio v3.73 — Australian Native Fluency Engine</title>
+  <title>OzSpeak Studio v3.74 — Australian Native Fluency Engine</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#1E5E4F">
   <script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }</script>
@@ -52,10 +52,20 @@
       --bg-card: #1E293B;
       --bg-nav: rgba(15, 23, 42, 0.96);
       --text-main: #F1F5F9;
-      --text-sub: #94A3B8;
+      --text-sub: #B0BEC5;
       --border-soft: rgba(148, 163, 184, 0.18);
-      --accent: #34D399;
-      --accent-soft: rgba(52, 211, 153, 0.14);
+      --accent: #4FD1B5;
+      --accent-soft: rgba(79, 209, 181, 0.14);
+    }
+    body.theme-bedtime {
+      --bg-app: #1A1612;
+      --bg-card: #26201A;
+      --bg-nav: rgba(26, 22, 18, 0.96);
+      --text-main: #F5E6D3;
+      --text-sub: #D8C6B0;
+      --border-soft: rgba(245, 230, 211, 0.14);
+      --accent: #E8AE68;
+      --accent-soft: rgba(232, 174, 104, 0.16);
     }
     body.theme-bedtime {
       --bg-app: #1A1612;
@@ -96,6 +106,34 @@
     body.theme-bedtime .text-stone-500,
     body.theme-bedtime .text-stone-400 {
       color: var(--text-sub) !important;
+    }
+    body.theme-dark .text-eucalyptus { color: #4FD1B5 !important; }
+    body.theme-dark .text-harbour { color: #7DD3FC !important; }
+    body.theme-dark .text-ochre { color: #FBBF24 !important; }
+    body.theme-dark .bg-eucalyptus-soft,
+    body.theme-dark .bg-eucalyptus-soft\/50,
+    body.theme-dark .bg-eucalyptus-soft\/60,
+    body.theme-dark .bg-eucalyptus-soft\/70 {
+      background-color: rgba(79, 209, 181, 0.14) !important;
+    }
+    body.theme-dark .bg-sky-50,
+    body.theme-dark .bg-sky-50\/70,
+    body.theme-dark .bg-sky-100\/80 {
+      background-color: rgba(56, 189, 248, 0.16) !important;
+    }
+    body.theme-bedtime .text-eucalyptus { color: #E8AE68 !important; }
+    body.theme-bedtime .text-harbour { color: #93C5FD !important; }
+    body.theme-bedtime .text-ochre { color: #F4C078 !important; }
+    body.theme-bedtime .bg-eucalyptus-soft,
+    body.theme-bedtime .bg-eucalyptus-soft\/50,
+    body.theme-bedtime .bg-eucalyptus-soft\/60,
+    body.theme-bedtime .bg-eucalyptus-soft\/70 {
+      background-color: rgba(232, 174, 104, 0.16) !important;
+    }
+    body.theme-bedtime .bg-sky-50,
+    body.theme-bedtime .bg-sky-50\/70,
+    body.theme-bedtime .bg-sky-100\/80 {
+      background-color: rgba(147, 197, 253, 0.16) !important;
     }
     body.theme-dark .border-stone-200,
     body.theme-dark .border-stone-200\/70,
@@ -280,7 +318,7 @@
         <div class="leading-tight min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.73</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.74</span>
           </div>
           <span class="block text-[10px] font-medium opacity-70 truncate">Australian Native Fluency Engine</span>
         </div>
@@ -347,7 +385,7 @@
     </main>
 
     <footer class="text-center text-[11px] text-stone-400">
-      OzSpeak Studio v3.73 — Built for Global Business &amp; Australian Fluency
+      OzSpeak Studio v3.74 — Built for Global Business &amp; Australian Fluency
     </footer>
   </div>
 
@@ -360,7 +398,7 @@
           <div class="leading-tight min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-sm font-extrabold tracking-tight group-hover:text-eucalyptus transition-colors whitespace-nowrap">OzSpeak <span class="text-eucalyptus">Studio</span></span>
-              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.73</span>
+              <span class="hidden sm:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-eucalyptus-soft text-eucalyptus border border-eucalyptus/20 shrink-0">v3.74</span>
             </div>
           </div>
         </button>
@@ -386,6 +424,7 @@
             <div class="space-y-1">
               <p id="greetingBanner" class="text-xs font-bold text-eucalyptus">G’day! ☕ 朝のフラットホワイト感覚で1レッスンどう？</p>
               <h2 class="text-lg sm:text-xl font-extrabold text-slateink">Day <span id="homeDayNum">1</span> のトレーニング</h2>
+              <p id="homeTopicBanner" class="text-[11px] font-extrabold text-harbour"></p>
               <p id="homeGoalHint" class="text-xs text-eucalyptus font-bold">あと3レッスンで今日の3/3完走！</p>
               <p id="homeAussieTrivia" class="text-[11px] text-stone-500 leading-relaxed pt-0.5"></p>
             </div>
@@ -463,6 +502,8 @@
             </div>
             <div class="flex items-center gap-1" id="lessonInDayPills"></div>
           </div>
+
+          <p id="lessonTopicBanner" class="text-[11px] font-extrabold text-harbour"></p>
 
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
@@ -1190,79 +1231,48 @@
       { city: 'ケアンズ', minXp: 1000 }
     ];
     const SYNTAX_TAGS = ['#前提共有', '#非制限which', '#名詞節・後置修飾', '#譲歩・対比', '#深掘り', '#柔らか反論', '#締め・合意', '#職場スラング', '#ビジネス略語', '#相槌・クッション', '#文末確認'];
+    const INTENT_TAGS = [
+      { id: 'premise', label: '前提', tags: ['#前提共有', '#名詞節・後置修飾'] },
+      { id: 'probe', label: '確認・深掘り', tags: ['#深掘り', '#文末確認'] },
+      { id: 'counter', label: '譲歩・反論', tags: ['#譲歩・対比', '#柔らか反論', '#非制限which'] },
+      { id: 'close', label: '合意・締め', tags: ['#締め・合意'] },
+      { id: 'rapport', label: '距離感・雑談', tags: ['#職場スラング', '#ビジネス略語', '#相槌・クッション'] }
+    ];
 
-    const LESSONS = [];
-    const PHASE_MODIFIERS = {
-      global: {
-        1: [
-          (t) => `, which keeps ${t} predictable for everyone.`,
-          (t) => `, giving the team clearer focus right away.`,
-          (t) => ` so everyone can move forward without guesswork.`,
-          (t) => `, protecting the standards our customers rely on.`,
-          (t) => `, preventing small gaps from slowing us down.`,
-          (t) => `, which makes the next step easy to back.`
-        ],
-        2: [
-          (t) => `, an area in which early alignment prevents costly rework later.`,
-          (t) => `, the framework through which we turn strategy into clear outcomes.`,
-          (t) => `, which clarifies the standards to which each team is accountable.`,
-          (t) => `, creating a rhythm by which blockers surface well before launch.`,
-          (t) => `, offering a clear lens with which to weigh trade-offs calmly.`
-        ],
-        3: [
-          (t) => ` — proving the discipline with which this team delivers clarity in complex moments.`,
-          (t) => `, a milestone toward which every team contributed, anchoring our commitments in real substance.`,
-          (t) => `, setting a steady benchmark by which enduring teams outlast short-term noise.`,
-          (t) => `, reflecting the rare rigor with which we turn ambiguity around ${t} into strength.`,
-          (t) => `, the principled standard without which rapid growth quickly erodes long-term trust.`
-        ]
-      },
-      ukau: {
-        1: [
-          (t) => `, which gives everyone a clearer sense of direction.`,
-          (t) => ` so our partner teams aren’t left guessing.`,
-          (t) => `, covering the finer points stakeholders watch closely.`,
-          (t) => `, keeping everything comfortably on track this month.`,
-          (t) => `, sparing colleagues from awkward last-minute surprises.`
-        ],
-        2: [
-          (t) => `, a principle to which we return whenever priorities compete for attention.`,
-          (t) => `, reflecting the care on which lasting client trust is quietly built.`,
-          (t) => `, giving the committee measured context in which to weigh trade-offs calmly.`,
-          (t) => `, shaping a tidy cadence by which regional leads align before sign-off.`,
-          (t) => `, underpinning the quiet confidence with which we present plans externally.`
-        ],
-        3: [
-          (t) => ` — achieving a standard of governance to which other regions can genuinely look.`,
-          (t) => `, setting the precedent by which future committees will judge disciplined expansion.`,
-          (t) => `, embodying the calm rigor in which clarity and respect reinforce one another.`,
-          (t) => `, illustrating the conviction with which seasoned leaders protect institutional trust.`,
-          (t) => `, proving that the integrity with which we keep agreements matches our pace.`
-        ]
-      },
-      au: {
-        1: [
-          (t) => `, keeping the whole crew on the front foot.`,
-          (t) => ` — just the simple detail that keeps a busy week smooth.`,
-          (t) => `, which really helps mates juggling heaps right now.`,
-          (t) => `, giving us clean breathing room before Friday arvo.`,
-          (t) => `, a big help for the Sydney and Brisbane crew.`
-        ],
-        2: [
-          (t) => `, which is exactly how good teams stay calm under real pressure.`,
-          (t) => ` — the difference between a plan on paper and work we’re proud of.`,
-          (t) => `, giving the crew breathing room so nobody burns out carrying the load.`,
-          (t) => `, meaning we aren’t chasing our tails when things get hectic next week.`,
-          (t) => `, the straightforward teamwork on which genuine workplace trust is built.`
-        ],
-        3: [
-          (t) => ` — and seriously, mate, you should know how proud I am of the crew on ${t}.`,
-          (t) => `, proving why the culture around ${t} is the thing other teams admire most.`,
-          (t) => `, leaving us with a track record of which everyone here can be stoked.`,
-          (t) => `, showing the grit and good humour with which we tackle ${t} every day.`,
-          (t) => `, reminding us it’s steady mateship on which every big milestone quietly depends.`
-        ]
+    function varyTopicForScope(topic, scope) {
+      if (!topic || scope === 'global') return topic;
+      let t = topic.t || '';
+      if (scope === 'ukau') {
+        t = t
+          .replace(/\bthe release timeline\b/gi, 'the launch window')
+          .replace(/\btimeline\b/gi, 'schedule')
+          .replace(/\bbudget allocation\b/gi, 'spend plan')
+          .replace(/\bstrategy\b/gi, 'commercial approach')
+          .replace(/\btargets\b/gi, 'milestones')
+          .replace(/\bcompliance\b/gi, 'governance')
+          .replace(/\bnegotiations\b/gi, 'discussions')
+          .replace(/\bapproval\b/gi, 'sign-off')
+          .replace(/\bpriorities\b/gi, 'focus areas')
+          .replace(/\broadmaps\b/gi, 'forward plans');
+      } else if (scope === 'au') {
+        t = t
+          .replace(/\bthe release timeline\b/gi, 'our rollout plan')
+          .replace(/\btimeline\b/gi, 'timing')
+          .replace(/\bbudget allocation\b/gi, 'the budget')
+          .replace(/\bstrategy\b/gi, 'game plan')
+          .replace(/\btargets\b/gi, 'goals')
+          .replace(/\bcompliance\b/gi, 'the checks')
+          .replace(/\bnegotiations\b/gi, 'chats')
+          .replace(/\bapproval\b/gi, 'the green light')
+          .replace(/\bpriorities\b/gi, 'what’s up first')
+          .replace(/\broadmaps\b/gi, 'the plan');
       }
+      return { t, jp: topic.jp };
+    }
+    const PHASE_MODIFIERS = {
+      global: { 1: [], 2: [], 3: [] },
+      ukau: { 1: [], 2: [], 3: [] },
+      au: { 1: [], 2: [], 3: [] }
     };
     const PHASE_JP_MODIFIERS = {
       global: {
@@ -1348,16 +1358,20 @@
         jp: `${baseJp}${mJp}`
       };
     }
+    const LESSONS = [];
     for (let day = 1; day <= 90; day++) {
       const phase = day <= 30 ? 1 : (day <= 60 ? 2 : 3);
       const dayInPhase = (day - 1) % 30;
       const topic = GLOBAL_TOPICS[day - 1];
+      const topicGlobal = varyTopicForScope(topic, 'global');
+      const topicUkau = varyTopicForScope(topic, 'ukau');
+      const topicAu = varyTopicForScope(topic, 'au');
       const gFrame = GLOBAL_FRAMES_BY_PHASE[phase][dayInPhase % GLOBAL_FRAMES_BY_PHASE[phase].length];
       const uFrame = UKAU_FRAMES_BY_PHASE[phase][dayInPhase % UKAU_FRAMES_BY_PHASE[phase].length];
       const aFrame = AU_TEMPLATES_BY_PHASE[phase][dayInPhase % AU_TEMPLATES_BY_PHASE[phase].length];
-      const gExp = expandLessonText(gFrame.en(topic.t), gFrame.jp(topic.jp), 'global', phase, dayInPhase, topic);
-      const uExp = expandLessonText(uFrame.en(topic.t), uFrame.jp(topic.jp), 'ukau', phase, dayInPhase, topic);
-      const aExp = expandLessonText(aFrame.en(topic.t), aFrame.jp(topic.jp), 'au', phase, dayInPhase, topic);
+      const gExp = expandLessonText(gFrame.en(topicGlobal.t), gFrame.jp(topicGlobal.jp), 'global', phase, dayInPhase, topicGlobal);
+      const uExp = expandLessonText(uFrame.en(topicUkau.t), uFrame.jp(topicUkau.jp), 'ukau', phase, dayInPhase, topicUkau);
+      const aExp = expandLessonText(aFrame.en(topicAu.t), aFrame.jp(topicAu.jp), 'au', phase, dayInPhase, topicAu);
       LESSONS.push({ id: `d${day}-1`, day, lessonIdx: 1, phase, scope: 'global', scene: gFrame.scene, syntaxTag: gFrame.tag, jp: gExp.jp, en: gExp.en, note: gFrame.note });
       LESSONS.push({ id: `d${day}-2`, day, lessonIdx: 2, phase, scope: 'ukau', scene: uFrame.scene, syntaxTag: uFrame.tag, jp: uExp.jp, en: uExp.en, note: uFrame.note });
       LESSONS.push({ id: `d${day}-3`, day, lessonIdx: 3, phase, scope: 'au', scene: aFrame.scene, syntaxTag: aFrame.tag, jp: aExp.jp, en: aExp.en, note: aFrame.note });
@@ -1480,6 +1494,7 @@
     let phrasePhase = 'all';
     let phraseScope = 'all';
     let phraseScene = 'all';
+    let phraseIntent = 'all';
     let phraseDisplayLimit = 60;
     let phraseViewMode = 'card';
     let phraseCardIdx = 0;
@@ -1912,6 +1927,8 @@
       const nameTag = callName ? `, ${callName}` : '';
       safeSetText('greetingBanner', h < 11 ? `G’day${nameTag}! ☕ 朝のフラットホワイト感覚で1レッスンどう？` : (h < 18 ? `Good arvo${nameTag}! 午後のひと息に5分だけ` : `Evening${nameTag}! おやすみ前に耳だけ1フレーズ`));
       safeSetText('homeDayNum', state.currentDay);
+      const dayTopic = GLOBAL_TOPICS[(state.currentDay || 1) - 1];
+      safeSetText('homeTopicBanner', dayTopic ? `🎯 今日のテーマ：${dayTopic.jp}（3つの距離感で言い分け）` : '');
       safeSetText('homeXp', state.xp || 0);
       safeSetText('headerStreak', `${state.streak || 1}日`);
 
@@ -1954,6 +1971,7 @@
       }
 
       const scopeBadge = { global: '🌐 世界共通', ukau: '🇬🇧🇦🇺 英豪寄り', au: '🇦🇺 豪州限定' };
+      const roleLabel = { 1: '全体会議', 2: '部門調整', 3: '1on1雑談' };
 
       // Render today's 3 lessons
       const todayEl = document.getElementById('homeTodayLessons');
@@ -1967,7 +1985,7 @@
             <div class="p-3 rounded-2xl bg-sand/60 border border-stone-200/70 flex items-center justify-between gap-2.5">
               <button type="button" onclick="openLesson('${item.id}')" class="flex-1 min-w-0 text-left space-y-0.5">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[10px] font-extrabold text-eucalyptus">L${item.lessonIdx}</span>
+                  <span class="text-[10px] font-extrabold text-eucalyptus">L${item.lessonIdx}・${roleLabel[item.lessonIdx] || ''}</span>
                   <span class="text-[10px] text-stone-500">${scopeBadge[item.scope] || '🌐 世界共通'}</span>
                   ${statusBadge}
                 </div>
@@ -2081,6 +2099,9 @@
       const l = LESSONS.find(x => x.id === currentLessonId) || LESSONS[0];
       if (!l) return;
       const scopeBadge = { global: '🌐 世界共通', ukau: '🇬🇧🇦🇺 英豪寄り', au: '🇦🇺 豪州限定' };
+      const roleLabel = { 1: '全体会議', 2: '部門調整', 3: '1on1雑談' };
+      const dayTopic = GLOBAL_TOPICS[(l.day || 1) - 1];
+      safeSetText('lessonTopicBanner', dayTopic ? `🎯 今日のテーマ：${dayTopic.jp}（L${l.lessonIdx}：${roleLabel[l.lessonIdx] || ''}）` : '');
       safeSetText('lessonDayTag', `Day ${l.day}`);
       safeSetText('lessonBadge', scopeBadge[l.scope] || '🌐 世界共通');
       safeSetText('lessonPhaseTag', `Phase ${l.phase}`);
@@ -2386,8 +2407,8 @@
     function setPhrasePhase(p) { phrasePhase = p; phraseDisplayLimit = 60; phraseCardIdx = 0; renderPhrases(); }
     function setPhraseScope(s) { phraseScope = s; phraseDisplayLimit = 60; phraseCardIdx = 0; renderPhrases(); }
     function setPhraseScene(sc) { phraseScene = sc; phraseDisplayLimit = 60; phraseCardIdx = 0; renderPhrases(); }
-    function clearPhraseSearch() { document.getElementById('phraseSearch').value = ''; phraseDisplayLimit = 60; phraseCardIdx = 0; renderPhrases(); }
-    function setPhraseViewMode(mode) { phraseViewMode = mode === 'card' ? 'card' : 'list'; renderPhrases(); }
+    function setPhraseIntent(intentId) { phraseIntent = phraseIntent === intentId ? 'all' : intentId; phraseDisplayLimit = 60; phraseCardIdx = 0; renderPhrases(); }
+    function clearPhraseSearch() { document.getElementById('phraseSearch').value = ''; phraseIntent = 'all'; phraseDisplayLimit = 60; phraseCardIdx = 0; renderPhrases(); }
     function togglePhraseReaction(id, type) {
       if (!state.phraseReactions) state.phraseReactions = {};
       triggerHaptic(10); playChime('micro');
@@ -2608,17 +2629,19 @@
       });
 
       const q = (document.getElementById('phraseSearch').value || '').trim().toLowerCase();
-      document.getElementById('syntaxTagBar').innerHTML = SYNTAX_TAGS.map(tag => {
-        const active = q === tag.toLowerCase();
-        return `<button type="button" onclick="jumpToPhraseTag('${tag}')" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 border ${active ? 'bg-sky-600 text-white border-sky-600' : 'bg-sky-50 text-harbour border-sky-200/70'}">${tag}</button>`;
+      document.getElementById('syntaxTagBar').innerHTML = INTENT_TAGS.map(it => {
+        const active = phraseIntent === it.id;
+        return `<button type="button" onclick="setPhraseIntent('${it.id}')" class="px-3 py-1 rounded-full text-[11px] font-bold shrink-0 border transition-colors ${active ? 'bg-sky-600 text-white border-sky-600' : 'bg-sky-50 text-harbour border-sky-200/70'}">${it.label}</button>`;
       }).join('');
 
+      const activeIntentObj = phraseIntent !== 'all' ? INTENT_TAGS.find(x => x.id === phraseIntent) : null;
       const filtered = LESSONS.filter(l => {
         if (phrasePhase !== 'all' && l.phase !== phrasePhase) return false;
         if (phraseScope === 'fav' && !state.favorites.includes(l.id)) return false;
         if (phraseScope === 'want' && (state.phraseReactions || {})[l.id] !== 'want') return false;
         if (phraseScope !== 'all' && phraseScope !== 'fav' && phraseScope !== 'want' && l.scope !== phraseScope) return false;
         if (phraseScene !== 'all' && l.scene !== phraseScene) return false;
+        if (activeIntentObj && !activeIntentObj.tags.includes(l.syntaxTag)) return false;
         if (q && !(`${l.en} ${l.jp} ${l.syntaxTag} ${l.note}`.toLowerCase().includes(q))) return false;
         return true;
       });
